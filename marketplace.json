@@ -1,0 +1,13 @@
+{
+  "name": "godw-zcode-plugins",
+  "description": "Godw 自定义 ZCode 插件市场",
+  "plugins": [
+    {
+      "name": "business-atlas",
+      "source": "./plugins/business-atlas",
+      "description": "业务能力版图工作台：功能版图、用户旅程，以及模块、微服务、接口之间的双向反查；数据保存在本地目录。",
+      "version": "0.1.0",
+      "tags": ["版图", "用户旅程", "微服务", "接口", "影响分析"]
+    }
+  ]
+}

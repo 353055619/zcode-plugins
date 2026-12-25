@@ -1,0 +1,977 @@
+{
+  "main": {
+    "ranAt": "2026-12-25T19:29:00.252Z",
+    "passed": 93,
+    "failed": 0,
+    "results": [
+      {
+        "id": "J1-1",
+        "name": "教师发布后挑战状态为开放领取",
+        "ok": true,
+        "detail": "published"
+      },
+      {
+        "id": "J1-2",
+        "name": "学生大厅能看到新发布的挑战",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J1-3",
+        "name": "领取后生成项目并自动进入诊断",
+        "ok": true,
+        "detail": {
+          "status": "active",
+          "diag": "completed"
+        }
+      },
+      {
+        "id": "J1-4",
+        "name": "诊断按维度打分，答错的维度得分 < 1",
+        "ok": true,
+        "detail": {
+          "framing": 1,
+          "evidence": 0.5,
+          "tradeoff": 1,
+          "transfer": 0
+        }
+      },
+      {
+        "id": "J1-5",
+        "name": "薄弱维度生成了个性化学习计划",
+        "ok": true,
+        "detail": [
+          "先验证，再裁决",
+          "用突发情境做一次压力测试",
+          "固定一版方案准备提交"
+        ]
+      },
+      {
+        "id": "J1-6",
+        "name": "学习计划已写入学生今日任务",
+        "ok": true,
+        "detail": [
+          "固定一版方案准备提交",
+          "用突发情境做一次压力测试",
+          "先验证，再裁决",
+          "完成起点诊断"
+        ]
+      },
+      {
+        "id": "J1-7",
+        "name": "诊断任务完成后标记为已完成",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J1-8",
+        "name": "诊断题里使用主题的业务名词",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J2-1",
+        "name": "研究员产出带依据引用且标明本地模拟模型",
+        "ok": true,
+        "detail": "local-simulated@1.0"
+      },
+      {
+        "id": "J2-2",
+        "name": "研究员的对照实验数字来自真实沙盘计算",
+        "ok": true,
+        "detail": [
+          "客流结构：12:00–12:30 是全天高峰，日均 1223",
+          "现状的剩余餐食每周约 4032 份，12:00–12:30 ",
+          "对照实验：只把备餐预测方式从「按历史平均」改成「按近 7 天",
+          "对照实验：备餐系数从 1.08 下调到 1.02，常规周剩余",
+          "数据里有一次突发记录——第 3 周周三曾突发 +35%：社团"
+        ]
+      },
+      {
+        "id": "J2-3",
+        "name": "质疑者提出反例并附验证方法",
+        "ok": true,
+        "detail": [
+          "方案不会对突发做出反应",
+          "没有任何机动余量",
+          "排队余量很薄",
+          "平均数掩盖了峰值日",
+          "现状为什么剩这么多"
+        ]
+      },
+      {
+        "id": "J2-4",
+        "name": "策略师方案在常规周满足全部约束",
+        "ok": true,
+        "detail": {
+          "demand": 18582,
+          "served": 18557,
+          "waste": 1728,
+          "wasteCost": 10714,
+          "wasteReductionPct": 57.1,
+          "avgWaitMin": 2.1,
+          "maxWaitMin": 7.1,
+          "unserved": 25,
+          "unservedPct": 0.13,
+          "cost": 137715,
+          "costDeltaPct": -9.6,
+          "satisfactionPct": 100,
+          "reserveActivations": 0,
+          "costPerHundred": 742
+        }
+      },
+      {
+        "id": "J2-5",
+        "name": "同一方案在突发周突破约束（可被证据反驳）",
+        "ok": true,
+        "detail": {
+          "unservedPct": 6.14
+        }
+      },
+      {
+        "id": "J2-6",
+        "name": "学生驳回并附理由与证据，记录为关键判断",
+        "ok": true,
+        "detail": {
+          "agent": "strategist",
+          "taskType": "optimize",
+          "verdict": "reject",
+          "evidenceCount": 1,
+          "scenariosChecked": [
+            "surge"
+          ],
+          "model": "local-simulated@1.0",
+          "theme": "canteen"
+        }
+      },
+      {
+        "id": "J2-7",
+        "name": "裁决的证据指向真实运行记录",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J2-8",
+        "name": "时间线完整记录假设、三次委托与裁决",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J2-9",
+        "name": "无证据采纳被允许，但作为过程数据如实记录",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J3-1",
+        "name": "v1 在突发周出现约束冲突",
+        "ok": true,
+        "detail": [
+          "未就餐人数占比 ≤ 1.5%",
+          "满意度 ≥ 80%"
+        ]
+      },
+      {
+        "id": "J3-2",
+        "name": "修订必须写原因（不写会被拒）",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J3-3",
+        "name": "v2 在三个情境下全部满足约束",
+        "ok": true,
+        "detail": {
+          "normal": true,
+          "surge": true,
+          "supply": true
+        }
+      },
+      {
+        "id": "J3-4",
+        "name": "两版对比：v1 突发周失败、v2 通过，且标注来源为真实运行",
+        "ok": true,
+        "detail": [
+          "run",
+          "run",
+          "run"
+        ]
+      },
+      {
+        "id": "J3-5",
+        "name": "修订体现取舍：突发周缺餐下降，常规周浪费减幅收窄",
+        "ok": true,
+        "detail": {
+          "v1Surge": 6.14,
+          "v2Surge": 0.01,
+          "v1NormalWaste": 57.1,
+          "v2SurgeWaste": 37.4
+        }
+      },
+      {
+        "id": "J4-1",
+        "name": "班级误区里识别出学生三\"未验证即采纳\"",
+        "ok": true,
+        "detail": [
+          "s3"
+        ]
+      },
+      {
+        "id": "J4-2",
+        "name": "同时识别出\"只看表面数据\"（采纳策略师但没查突发周）",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J4-3",
+        "name": "教师发起针对性微任务，记录干预前基线",
+        "ok": true,
+        "detail": {
+          "at": 1798226889471,
+          "activeCount": 1,
+          "studentCount": 1,
+          "byStudent": {
+            "s3": 1
+          }
+        }
+      },
+      {
+        "id": "J4-4",
+        "name": "学生三的今日任务里出现教师微任务",
+        "ok": true,
+        "detail": [
+          "教师微任务：采纳之前先验证",
+          "固定一版方案准备提交",
+          "先验证，再裁决",
+          "用突发情境做一次压力测试",
+          "三个情境各跑一遍再定方案",
+          "把假设写成可度量的版本",
+          "完成起点诊断"
+        ]
+      },
+      {
+        "id": "J4-5",
+        "name": "学生看到题目但看不到正确答案",
+        "ok": true,
+        "detail": [
+          "id",
+          "className",
+          "code",
+          "title",
+          "taskText",
+          "question",
+          "options",
+          "status",
+          "createdBy",
+          "createdByName",
+          "createdAt",
+          "closedAt"
+        ]
+      },
+      {
+        "id": "J4-6",
+        "name": "答错不通过、可重试；答对后任务完成",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J4-7",
+        "name": "教师看到变化：完成数与班级仍在误区的人数下降",
+        "ok": true,
+        "detail": {
+          "total": 1,
+          "done": 1,
+          "inProgress": 0,
+          "notStarted": 0,
+          "stillActiveInClass": 0
+        }
+      },
+      {
+        "id": "J4-8",
+        "name": "班级视图里该误区从\"仍在\"变为\"已消除\"",
+        "ok": true,
+        "detail": {
+          "active": 0,
+          "resolved": 1
+        }
+      },
+      {
+        "id": "J4-9",
+        "name": "学生今日任务里的微任务同步完成",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J5-0",
+        "name": "不附沙盘证据不能提交",
+        "ok": true,
+        "detail": "提交作品必须附至少一条沙盘证据（运行记录）"
+      },
+      {
+        "id": "J5-1",
+        "name": "提交后进入待评审，项目阶段变为已提交",
+        "ok": true,
+        "detail": {
+          "round": 2
+        }
+      },
+      {
+        "id": "J5-2",
+        "name": "教师退回后项目变为已退回，并写明意见",
+        "ok": true,
+        "detail": "方案说明没有解释为什么选 30% 机动产能，请补充依据并重交。"
+      },
+      {
+        "id": "J5-3",
+        "name": "学生收到\"修改并重新提交\"任务",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J5-4",
+        "name": "重交后复核通过，项目进入评审通过",
+        "ok": true,
+        "detail": "reviewed"
+      },
+      {
+        "id": "J5-5",
+        "name": "复核通过后出现新情境答辩任务",
+        "ok": true,
+        "detail": [
+          "参加新情境答辩",
+          "先验证，再裁决",
+          "按教师意见修改并重新提交",
+          "固定一版方案准备提交",
+          "用突发情境做一次压力测试",
+          "完成起点诊断"
+        ]
+      },
+      {
+        "id": "J6-0",
+        "name": "作品未通过评审不能开始答辩",
+        "ok": true,
+        "detail": "请先提交作品并通过评审"
+      },
+      {
+        "id": "J6-1",
+        "name": "答辩开启后 AI 辅助关闭：委托被拒绝",
+        "ok": true,
+        "detail": "答辩期间 AI 辅助已关闭，不能委托 Agent，请独立完成"
+      },
+      {
+        "id": "J6-2",
+        "name": "答辩题不向学生暴露要点与正确项",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J6-3",
+        "name": "提交后按量规四个维度评分，每题列出要点命中",
+        "ok": true,
+        "detail": [
+          "问题界定:4",
+          "证据推理:4",
+          "约束权衡:4",
+          "迁移应用:4"
+        ]
+      },
+      {
+        "id": "J6-4",
+        "name": "整体水平达到\"熟练运用\"及以上（回答完整时）",
+        "ok": true,
+        "detail": 4
+      },
+      {
+        "id": "J6-5",
+        "name": "教师端待签发列表里能看到这场答辩",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "J6-6",
+        "name": "教师签发能力凭证，编号可公开核验",
+        "ok": true,
+        "detail": "FL-2026-0001-CDX"
+      },
+      {
+        "id": "J6-7",
+        "name": "签发后项目阶段变为已签发",
+        "ok": true,
+        "detail": "credentialed"
+      },
+      {
+        "id": "J6-8",
+        "name": "能力档案：四维有前测与后测，含凭证与误区",
+        "ok": true,
+        "detail": [
+          "问题界定 100->100",
+          "证据推理 50->93",
+          "约束权衡 100->92",
+          "迁移应用 0->85"
+        ]
+      },
+      {
+        "id": "J6-9",
+        "name": "能力档案给出下一次挑战推荐（跳过已完成主题）",
+        "ok": true,
+        "detail": [
+          "图书馆座位:available",
+          "宿舍热水:available",
+          "校园食堂:done"
+        ]
+      },
+      {
+        "id": "J6-10",
+        "name": "教师可回放该学生的假设与决策证据",
+        "ok": true,
+        "detail": [
+          18
+        ]
+      },
+      {
+        "id": "J6-11",
+        "name": "教学总览有真实统计（学生、项目分布、凭证）",
+        "ok": true,
+        "detail": {
+          "credentialed": 1,
+          "active": 2
+        }
+      },
+      {
+        "id": "A-1",
+        "name": "学生不能发布挑战",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-2",
+        "name": "学生不能改评价量规",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-3",
+        "name": "学生不能看教学总览",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-4",
+        "name": "学生不能评审作品",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-5",
+        "name": "学生不能签发凭证",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-6",
+        "name": "学生不能看网关统计",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-7",
+        "name": "学生不能改路由表",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-8",
+        "name": "学生不能改数据字典",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-9",
+        "name": "教师不能以学生身份领取挑战",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（教师）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-10",
+        "name": "教师不能替学生写假设",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "这是学生的项目，教师只能查看和评审，不能代为操作"
+        }
+      },
+      {
+        "id": "A-11",
+        "name": "教师不能参加答辩",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（教师）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-12",
+        "name": "教师不能改路由表",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（教师）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-13",
+        "name": "学生四不能读学生一的项目",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "只能查看自己的项目"
+        }
+      },
+      {
+        "id": "A-14",
+        "name": "学生四不能裁决学生一的 Agent 委托",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "只能操作自己的项目"
+        }
+      },
+      {
+        "id": "A-15",
+        "name": "学生四指定别人也只拿到自己的能力档案",
+        "ok": true,
+        "detail": "s4"
+      },
+      {
+        "id": "A-15b",
+        "name": "学生四不能读教师端的学生回放",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "当前身份（学生）无权执行此操作"
+        }
+      },
+      {
+        "id": "A-16",
+        "name": "不带令牌被拒",
+        "ok": true,
+        "detail": {
+          "got": 401,
+          "want": 401,
+          "msg": "请先登录"
+        }
+      },
+      {
+        "id": "A-17",
+        "name": "篡改令牌被拒",
+        "ok": true,
+        "detail": {
+          "got": 401,
+          "want": 401,
+          "msg": "请先登录"
+        }
+      },
+      {
+        "id": "A-18",
+        "name": "绕过网关直连业务端口同样被拒",
+        "ok": true,
+        "detail": {
+          "got": 401,
+          "want": 401
+        }
+      },
+      {
+        "id": "A-19",
+        "name": "内部接口没有服务口令被拒",
+        "ok": true,
+        "detail": {
+          "got": 401,
+          "want": 401
+        }
+      },
+      {
+        "id": "A-18b",
+        "name": "学生令牌直连教师接口同样被拒",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403
+        }
+      },
+      {
+        "id": "A-20",
+        "name": "路由目标只能是已知服务",
+        "ok": true,
+        "detail": {
+          "got": 400,
+          "want": 400,
+          "msg": "目标服务只能是本项目已知服务：common、learn、assess"
+        }
+      },
+      {
+        "id": "A-21",
+        "name": "教师可读学生项目过程（用于回放）",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "B-1",
+        "name": "学生能看到教师设置的 AI 使用边界",
+        "ok": true,
+        "detail": {
+          "challengeId": "ch_library",
+          "challengeTitle": "期末月：等位更短，空座更少",
+          "allowResearcher": true,
+          "allowQuestioner": true,
+          "allowStrategist": false,
+          "maxDelegations": 3,
+          "requireEvidenceOnVerdict": true,
+          "notes": "本周练习：禁用策略师，裁决必须带证据。",
+          "updatedBy": "t1",
+          "updatedByName": "王慧",
+          "updatedAt": 1798226889966,
+          "default": false
+        }
+      },
+      {
+        "id": "B-2",
+        "name": "被关闭的角色不能委托",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "教师在「AI 使用边界」里关闭了策略师，本次委托被拒绝"
+        }
+      },
+      {
+        "id": "B-3",
+        "name": "允许的角色仍可委托，产出带依据",
+        "ok": true,
+        "detail": 3
+      },
+      {
+        "id": "B-4",
+        "name": "开启\"裁决必须带证据\"后，无证据采纳被拒",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "按本挑战的 AI 使用边界，裁决前必须至少附一条沙盘证据"
+        }
+      },
+      {
+        "id": "B-5",
+        "name": "超过委托次数上限后被拒",
+        "ok": true,
+        "detail": {
+          "got": 403,
+          "want": 403,
+          "msg": "本挑战最多可委托 3 次，已经用完。请自己完成判断，或请教师调整边界"
+        }
+      },
+      {
+        "id": "G-1",
+        "name": "按日统计记录了真实接口调用（经网关的请求 > 100）",
+        "ok": true,
+        "detail": 128
+      },
+      {
+        "id": "G-2",
+        "name": "接口按模板聚合（ID 段归一化为 {id}）",
+        "ok": true,
+        "detail": [
+          "POST /api/learn/projects/{id}/agent-tasks",
+          "GET /api/learn/projects/{id}",
+          "GET /api/learn/challenges/{id}",
+          "GET /api/assess/diagnostics/{id}"
+        ]
+      },
+      {
+        "id": "G-3",
+        "name": "统计覆盖三个业务服务",
+        "ok": true,
+        "detail": [
+          "learn:76",
+          "assess:42",
+          "common:10"
+        ]
+      },
+      {
+        "id": "G-4",
+        "name": "每个接口有调用量、错误数与平均耗时",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "G-5",
+        "name": "凭请求 ID 可查到该次调用（服务、状态、耗时、用户）",
+        "ok": true,
+        "detail": {
+          "id": 111,
+          "request_id": "req-my3dv0dl-32zv7ae",
+          "log_day": "2026-12-26",
+          "method": "GET",
+          "path": "/api/learn/projects/prj_s3edhres/timeline",
+          "path_tpl": "/api/learn/projects/{id}/timeline",
+          "route_id": "rt_learn",
+          "service": "learn",
+          "user_id": "t1",
+          "user_role": "teacher",
+          "status": 200,
+          "duration_ms": 7,
+          "error": null,
+          "created_at": 1798226889904
+        }
+      },
+      {
+        "id": "G-6",
+        "name": "可按用户筛选请求列表",
+        "ok": true,
+        "detail": 49
+      },
+      {
+        "id": "R-1",
+        "name": "新增路由前 /api/study 不可达",
+        "ok": true,
+        "detail": 404
+      },
+      {
+        "id": "R-2",
+        "name": "网关在轮询后动态加载新路由（无需重启）",
+        "ok": true,
+        "detail": {
+          "version": 1798226890070,
+          "prefixes": [
+            "/api/assess",
+            "/api/common",
+            "/api/learn",
+            "/api/study"
+          ]
+        }
+      },
+      {
+        "id": "R-3",
+        "name": "可查询某个路径会被转发到哪个已知服务",
+        "ok": true,
+        "detail": {
+          "matched": true,
+          "route": {
+            "id": "rt_7uxkw88c",
+            "name": "学习服务别名",
+            "prefix": "/api/study",
+            "targetService": "learn",
+            "stripPrefix": true,
+            "sortOrder": 0
+          },
+          "targetPath": "/tasks/mine",
+          "willForwardTo": "known-service:learn",
+          "tableVersion": 1798226890070
+        }
+      },
+      {
+        "id": "R-4",
+        "name": "删除路由后网关停止转发该前缀",
+        "ok": true,
+        "detail": 404
+      },
+      {
+        "id": "R-5",
+        "name": "停用路由后评估服务接口经网关不可达",
+        "ok": true,
+        "detail": 404
+      },
+      {
+        "id": "R-6",
+        "name": "重新启用后恢复",
+        "ok": true,
+        "detail": 200
+      },
+      {
+        "id": "D-1",
+        "name": "业务用到的字典已预置（任务类型、误区、阶段等）",
+        "ok": true,
+        "detail": [
+          "challenge.status",
+          "challenge.theme",
+          "challenge.level",
+          "project.status",
+          "task.kind",
+          "agent.role",
+          "verdict",
+          "misconception",
+          "submission.status",
+          "defense.scenario"
+        ]
+      },
+      {
+        "id": "D-2",
+        "name": "改字典后学生端读到的标签立即变化",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "D-3",
+        "name": "字典新增难度后，教师可用该难度创建挑战（后端以字典校验）",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "D-4",
+        "name": "字典删除该难度后，同样的创建请求被拒",
+        "ok": true,
+        "detail": "难度「expert」不在数据字典 challenge.level 中，请到工服控制台维护或改选已有难度"
+      }
+    ]
+  },
+  "down": {
+    "ranAt": "2026-12-25T19:29:00.564Z",
+    "passed": 3,
+    "failed": 0,
+    "results": [
+      {
+        "id": "F-1",
+        "name": "评估服务停止时，委托被明确拒绝（503）而不是放行",
+        "ok": true,
+        "detail": {
+          "ok": false,
+          "code": "UNAVAILABLE",
+          "message": "评估服务暂不可用，无法核对 AI 使用边界，请稍后再试",
+          "data": null,
+          "requestId": "req-my3dw3gl-2q3g2st"
+        }
+      },
+      {
+        "id": "F-2",
+        "name": "评估服务停止时经网关返回 502 并带请求 ID",
+        "ok": true,
+        "detail": {
+          "ok": false,
+          "code": "BAD_GATEWAY",
+          "message": "服务 assess 暂时无法访问（ConnectException），请稍后重试",
+          "data": null,
+          "requestId": "req-my3dw3gs-3t6mbmo"
+        }
+      },
+      {
+        "id": "F-3",
+        "name": "学习服务自身不受影响",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  "persist": {
+    "ranAt": "2026-12-25T19:29:10.767Z",
+    "passed": 9,
+    "failed": 0,
+    "results": [
+      {
+        "id": "P-1",
+        "name": "重启后能力凭证仍在",
+        "ok": true,
+        "detail": [
+          "FL-2026-0001-CDX"
+        ]
+      },
+      {
+        "id": "P-2",
+        "name": "重启后项目阶段与方案版本仍在",
+        "ok": true,
+        "detail": [
+          "食堂浪费减三成，排队不变长:credentialed"
+        ]
+      },
+      {
+        "id": "P-3",
+        "name": "重启后关键判断与 Agent 产出可回放",
+        "ok": true,
+        "detail": 18
+      },
+      {
+        "id": "P-4",
+        "name": "重启后误区与干预结果仍在",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "id": "P-5",
+        "name": "重启后网关访问日志仍在（按日调用量未清零）",
+        "ok": true,
+        "detail": 181
+      },
+      {
+        "id": "P-6",
+        "name": "重启后仍可按请求 ID 追溯",
+        "ok": true,
+        "detail": "req-my3dwb4h-2dh3yhn"
+      },
+      {
+        "id": "P-7",
+        "name": "重启后路由表仍在且别名已删除",
+        "ok": true,
+        "detail": [
+          "/api/common",
+          "/api/learn",
+          "/api/assess"
+        ]
+      },
+      {
+        "id": "P-8",
+        "name": "网关启动时重新从工服加载了路由表",
+        "ok": true,
+        "detail": {
+          "version": 1798226903429,
+          "n": 3
+        }
+      },
+      {
+        "id": "P-9",
+        "name": "重启后字典修改保留",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "business-atlas",
+  "version": "0.1.0",
+  "description": "业务能力版图工作台：功能版图、用户旅程，以及模块、微服务、接口之间的双向反查；数据保存在用户选择的本地目录。",
+  "description_i18n": {
+    "en": "Business Atlas workbench: capability map, user journeys, and two-way lookup between modules, microservices and APIs, stored in a local directory.",
+    "zh-CN": "业务能力版图工作台：功能版图、用户旅程，以及模块、微服务、接口之间的双向反查；数据保存在用户选择的本地目录。"
+  },
+  "author": {
+    "name": "Godw"
+  },
+  "license": "MIT",
+  "mcpServers": {
+    "business-atlas": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/dist/server.mjs"],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "ZCODE_ATLAS_DATA": "${ZCODE_PLUGIN_DATA}"
+      }
+    }
+  },
+  "ui": {
+    "surfaces": [
+      {
+        "id": "atlas",
+        "title": {
+          "en": "Business Atlas",
+          "zh-CN": "业务能力版图"
+        },
+        "icon": "layers",
+        "server": "business-atlas",
+        "resourceUri": "ui://business-atlas/app.html",
+        "availability": "session"
+      }
+    ]
+  }
+}

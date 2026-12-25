@@ -1,0 +1,40 @@
+server:
+  port: ${ATLAS_PORT:18110}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: atlas-common
+  datasource:
+    url: jdbc:h2:file:${atlas.data-dir}/common;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 3600
+
+atlas:
+  auth-secret: ${ATLAS_AUTH_SECRET:atlas-lab-dev-secret-change-me}
+  internal-token: ${ATLAS_INTERNAL_TOKEN:atlas-lab-internal-token}
+  data-dir: ${ATLAS_DATA_DIR:./data}
+  services:
+    common: ${ATLAS_COMMON_URL:http://127.0.0.1:18110}
+    gateway: ${ATLAS_GATEWAY_URL:http://127.0.0.1:18100}
+    learn: ${ATLAS_LEARN_URL:http://127.0.0.1:18120}
+    assess: ${ATLAS_ASSESS_URL:http://127.0.0.1:18130}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

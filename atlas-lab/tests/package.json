@@ -1,0 +1,7 @@
+{
+  "name": "atlas-lab-tests",
+  "private": true,
+  "type": "module",
+  "description": "atlas-lab 验收脚本依赖（API 级端到端 + 浏览器巡检）",
+  "devDependencies": { "playwright-core": "^1.49.1" }
+}

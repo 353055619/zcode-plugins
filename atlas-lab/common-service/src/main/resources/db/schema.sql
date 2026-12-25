@@ -1,0 +1,52 @@
+CREATE TABLE IF NOT EXISTS app_user (
+  id VARCHAR(32) PRIMARY KEY,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  password_hash VARCHAR(128) NOT NULL,
+  salt VARCHAR(32) NOT NULL,
+  name VARCHAR(64) NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  class_name VARCHAR(64),
+  student_no VARCHAR(32),
+  title VARCHAR(128),
+  created_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS gateway_route (
+  id VARCHAR(32) PRIMARY KEY,
+  name VARCHAR(64) NOT NULL,
+  prefix VARCHAR(128) NOT NULL,
+  target_service VARCHAR(32) NOT NULL,
+  strip_prefix BOOLEAN NOT NULL DEFAULT TRUE,
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order INT NOT NULL DEFAULT 0,
+  remark VARCHAR(255),
+  updated_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS config_state (
+  k VARCHAR(32) PRIMARY KEY,
+  v VARCHAR(64) NOT NULL,
+  updated_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS dict_type (
+  code VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(64) NOT NULL,
+  remark VARCHAR(255),
+  sort_order INT NOT NULL DEFAULT 0,
+  updated_at BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS dict_item (
+  id VARCHAR(32) PRIMARY KEY,
+  type_code VARCHAR(64) NOT NULL,
+  code VARCHAR(64) NOT NULL,
+  label VARCHAR(64) NOT NULL,
+  color VARCHAR(16),
+  sort_order INT NOT NULL DEFAULT 0,
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  updated_at BIGINT NOT NULL
+);
+
+-- 每次提交立即落盘，异常终止也不丢数据
+SET WRITE_DELAY 0;

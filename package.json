@@ -1,0 +1,14 @@
+{
+  "name": "godw-zcode-plugins",
+  "private": true,
+  "type": "module",
+  "description": "Godw 自定义 ZCode 插件市场。插件源码在 ui-plugins/<name>/，安装产物在 plugins/<name>/。",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test && pnpm -r run test:artifacts",
+    "test:artifacts": "pnpm -r run test:artifacts",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && python3 scripts/validate.py"
+  }
+}

@@ -1,0 +1,145 @@
+# 容器编排：四个 Java 后端 + 业务前端，全部只发布到本机回环地址。
+#   启动：docker compose up -d --build
+#   入口：业务前端 http://127.0.0.1:18180  工服控制台 http://127.0.0.1:18110/admin/
+#   重置：docker compose down -v 后再 up（-v 会删除数据卷）
+# 数据保存在命名卷 atlas-lab-data（H2 文件），重建容器不丢。
+# 注意：本机没有安装 Docker，这份文件只做了 YAML 语法校验，没有实际构建运行过。
+name: atlas-lab
+
+x-java-env: &java-env
+  # 容器里必须监听 0.0.0.0，否则端口映射访问不到
+  SERVER_ADDRESS: 0.0.0.0
+  ATLAS_DATA_DIR: /data
+  ATLAS_AUTH_SECRET: ${ATLAS_AUTH_SECRET:-atlas-lab-dev-secret-change-me}
+  ATLAS_INTERNAL_TOKEN: ${ATLAS_INTERNAL_TOKEN:-atlas-lab-internal-token}
+  # 服务之间用 compose 里的主机名互访
+  ATLAS_COMMON_URL: http://common:18110
+  ATLAS_GATEWAY_URL: http://gateway:18100
+  ATLAS_LEARN_URL: http://learn:18120
+  ATLAS_ASSESS_URL: http://assess:18130
+
+x-java-health: &java-health
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 60s
+
+services:
+  common:
+    build:
+      context: .
+      dockerfile: deploy/docker/CommonService.Dockerfile
+    image: atlas-lab/common:1.0.0
+    container_name: atlas-common
+    environment:
+      <<: *java-env
+      ATLAS_PORT: "18110"
+    volumes:
+      - atlas-lab-data:/data
+    ports:
+      - "127.0.0.1:18110:18110"
+    healthcheck:
+      <<: *java-health
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:18110/actuator/health | grep -q '\"UP\"'"]
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/docker/JavaService.Dockerfile
+      args:
+        SERVICE: gateway
+    image: atlas-lab/gateway:1.0.0
+    container_name: atlas-gateway
+    environment:
+      <<: *java-env
+      ATLAS_PORT: "18100"
+    volumes:
+      - atlas-lab-data:/data
+    ports:
+      - "127.0.0.1:18100:18100"
+    depends_on:
+      common:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-health
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:18100/actuator/health | grep -q '\"UP\"'"]
+    restart: unless-stopped
+
+  learn:
+    build:
+      context: .
+      dockerfile: deploy/docker/JavaService.Dockerfile
+      args:
+        SERVICE: learn-service
+    image: atlas-lab/learn:1.0.0
+    container_name: atlas-learn
+    environment:
+      <<: *java-env
+      ATLAS_PORT: "18120"
+      # local = 本地模拟 Agent（无需外部密钥）；remote = OpenAI 兼容接口
+      ATLAS_AGENT_BACKEND: ${ATLAS_AGENT_BACKEND:-local}
+      ATLAS_AGENT_REMOTE_URL: ${ATLAS_AGENT_REMOTE_URL:-}
+      ATLAS_AGENT_MODEL: ${ATLAS_AGENT_MODEL:-}
+      ATLAS_AGENT_API_KEY: ${ATLAS_AGENT_API_KEY:-}
+    volumes:
+      - atlas-lab-data:/data
+    ports:
+      - "127.0.0.1:18120:18120"
+    depends_on:
+      common:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-health
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:18120/actuator/health | grep -q '\"UP\"'"]
+    restart: unless-stopped
+
+  assess:
+    build:
+      context: .
+      dockerfile: deploy/docker/JavaService.Dockerfile
+      args:
+        SERVICE: assess-service
+    image: atlas-lab/assess:1.0.0
+    container_name: atlas-assess
+    environment:
+      <<: *java-env
+      ATLAS_PORT: "18130"
+    volumes:
+      - atlas-lab-data:/data
+    ports:
+      - "127.0.0.1:18130:18130"
+    depends_on:
+      common:
+        condition: service_healthy
+    healthcheck:
+      <<: *java-health
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:18130/actuator/health | grep -q '\"UP\"'"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/docker/Frontend.Dockerfile
+    image: atlas-lab/frontend:1.0.0
+    container_name: atlas-frontend
+    environment:
+      ATLAS_PORT: "18180"
+      ATLAS_BIND: 0.0.0.0
+      ATLAS_GATEWAY_URL: http://gateway:18100
+    ports:
+      - "127.0.0.1:18180:18180"
+    depends_on:
+      gateway:
+        condition: service_started
+    healthcheck:
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:18180/healthz | grep -q '\"ok\":true'"]
+    restart: unless-stopped
+
+volumes:
+  atlas-lab-data:
+    name: atlas-lab-data

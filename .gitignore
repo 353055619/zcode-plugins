@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!**/.env.example
+node_modules/
+*.log
+
+# 构建产物与工具状态（安装产物在 plugins/<name>/dist，需要提交）
+out/
+__pycache__/
+.video_agent/
+ui-plugins/*/dist/
+ui-plugins/*/dist-preview/

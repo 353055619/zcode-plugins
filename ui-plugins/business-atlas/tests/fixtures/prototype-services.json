@@ -1,0 +1,905 @@
+{
+  "modules": [
+    "课程编辑器",
+    "发布中心",
+    "资源库",
+    "审核工作台",
+    "排课管理",
+    "班级管理",
+    "消息中心",
+    "账号管理",
+    "权限管理",
+    "课程广场",
+    "选课中心",
+    "学习记录"
+  ],
+  "services": [
+    {
+      "id": "s0",
+      "name": "课程服务",
+      "code": "course-service",
+      "links": [
+        0,
+        1,
+        9
+      ],
+      "apis": [
+        {
+          "id": "a0-0",
+          "method": "GET",
+          "path": "/courses/{id}",
+          "refs": [
+            0,
+            1,
+            9
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 14382,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 14526,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 12225,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 15101,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 12800,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 15676,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 13375,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a0-1",
+          "method": "PUT",
+          "path": "/courses/{id}",
+          "refs": [
+            0
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 982,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 1031,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 874,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 1070,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 913,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 1110,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 953,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a0-2",
+          "method": "POST",
+          "path": "/courses/publish",
+          "refs": [
+            1
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 318,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 347,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 296,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 359,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 308,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 258,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 321,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a0-3",
+          "method": "GET",
+          "path": "/courses",
+          "refs": [
+            9
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 29508,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 33344,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 28623,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 23901,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 29803,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 25082,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 30983,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "name": "教学资源服务",
+      "code": "asset-service",
+      "links": [
+        0,
+        2
+      ],
+      "apis": [
+        {
+          "id": "a1-0",
+          "method": "POST",
+          "path": "/assets",
+          "refs": [
+            0,
+            2
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 807,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 847,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 718,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 880,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 751,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 912,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 783,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a1-1",
+          "method": "GET",
+          "path": "/assets/{id}",
+          "refs": [
+            2
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 12560,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 13690,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 11681,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 14193,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 12183,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 10174,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 12686,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "审批服务",
+      "code": "approval-service",
+      "links": [
+        1,
+        3
+      ],
+      "apis": [
+        {
+          "id": "a2-0",
+          "method": "POST",
+          "path": "/reviews",
+          "refs": [
+            1
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 318,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 347,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 296,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 359,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 308,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 258,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 321,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a2-1",
+          "method": "GET",
+          "path": "/reviews",
+          "refs": [
+            3
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 870,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 983,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 844,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 705,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 879,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 740,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 914,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a2-2",
+          "method": "PATCH",
+          "path": "/reviews/{id}",
+          "refs": [
+            3
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 309,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 250,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 312,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 263,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 324,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 275,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 337,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "教务服务",
+      "code": "academic-service",
+      "links": [
+        4,
+        5
+      ],
+      "apis": [
+        {
+          "id": "a3-0",
+          "method": "GET",
+          "path": "/classes",
+          "refs": [
+            4,
+            5
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 6250,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 7063,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 6063,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 5063,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 6313,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 5313,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 6563,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a3-1",
+          "method": "POST",
+          "path": "/schedules",
+          "refs": [
+            4
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 578,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 468,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 584,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 491,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 607,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 514,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 630,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a3-2",
+          "method": "GET",
+          "path": "/classes/{id}/members",
+          "refs": [
+            5
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 391,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 332,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 411,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 348,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 426,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 364,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 442,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "消息服务",
+      "code": "message-service",
+      "links": [
+        6,
+        3,
+        10
+      ],
+      "apis": [
+        {
+          "id": "a4-0",
+          "method": "POST",
+          "path": "/messages/send",
+          "refs": [
+            3,
+            6,
+            10
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 12560,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 10174,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 12686,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 10676,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 13188,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 11178,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 13690,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a4-1",
+          "method": "GET",
+          "path": "/messages",
+          "refs": [
+            6
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 26849,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 22822,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 28191,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 23896,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 29265,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 24970,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 30339,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a4-2",
+          "method": "GET",
+          "path": "/messages/{id}/status",
+          "refs": [
+            6,
+            3
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 4230,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 3765,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 4611,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 3934,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 4780,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 4103,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 3426,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "name": "用户服务",
+      "code": "identity-service",
+      "links": [
+        6,
+        7,
+        8
+      ],
+      "apis": [
+        {
+          "id": "a5-0",
+          "method": "GET",
+          "path": "/users/{id}",
+          "refs": [
+            6,
+            7,
+            8
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 9462,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 8043,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 9935,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 8421,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 10314,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 8800,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 10692,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a5-1",
+          "method": "POST",
+          "path": "/users",
+          "refs": [
+            7
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 526,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 468,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 573,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 489,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 594,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 510,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 426,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a5-2",
+          "method": "PATCH",
+          "path": "/users/{id}/roles",
+          "refs": [
+            8
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 378,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 352,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 427,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 367,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 306,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 382,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 321,
+              "sample": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "name": "学习服务",
+      "code": "learning-service",
+      "links": [
+        10,
+        11
+      ],
+      "apis": [
+        {
+          "id": "a6-0",
+          "method": "POST",
+          "path": "/enrollments",
+          "refs": [
+            10
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 6740,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 5999,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 7347,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 6268,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 7616,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 6538,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 5459,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a6-1",
+          "method": "GET",
+          "path": "/progress",
+          "refs": [
+            11
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 18945,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 17619,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 21408,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 18377,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 15345,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 19134,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 16103,
+              "sample": true
+            }
+          }
+        },
+        {
+          "id": "a6-2",
+          "method": "PUT",
+          "path": "/progress",
+          "refs": [
+            11
+          ],
+          "days": {
+            "2026-12-25": {
+              "count": 8924,
+              "sample": true
+            },
+            "2026-12-24": {
+              "count": 8656,
+              "sample": true
+            },
+            "2026-12-23": {
+              "count": 7228,
+              "sample": true
+            },
+            "2026-12-22": {
+              "count": 9013,
+              "sample": true
+            },
+            "2026-12-21": {
+              "count": 7585,
+              "sample": true
+            },
+            "2026-12-20": {
+              "count": 9370,
+              "sample": true
+            },
+            "2026-12-19": {
+              "count": 7942,
+              "sample": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

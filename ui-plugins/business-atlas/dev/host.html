@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>业务能力版图 · 宿主联调页</title>
+    <style>
+      body {
+        margin: 0;
+        font: 14px/1.5 -apple-system, "PingFang SC", sans-serif;
+        color: #171522;
+        background: #f3f2f7;
+      }
+      header {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 18px;
+        background: #fff;
+        border-bottom: 1px solid #e5e3ed;
+      }
+      header b {
+        color: #712bee;
+      }
+      #status {
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: #f3edff;
+        color: #4d1c9e;
+        font-size: 13px;
+      }
+      header small {
+        color: #69657a;
+      }
+      iframe {
+        display: block;
+        width: 1280px;
+        height: 760px;
+        margin: 16px;
+        border: 1px solid #d8d6e3;
+        border-radius: 12px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>宿主联调页</b>
+      <span id="status">连接中…</span>
+      <small>这不是 ZCode 本体：用官方 AppBridge 加载真实构建产物，工具调用转发给真实的插件服务端。</small>
+    </header>
+    <iframe id="app" title="业务能力版图" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

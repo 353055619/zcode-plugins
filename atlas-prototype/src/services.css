@@ -1,0 +1,329 @@
+.atlas header {
+  gap: 16px;
+  height: 70px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.02em;
+}
+.identity svg {
+  color: var(--purple);
+  width: 27px;
+  height: 27px;
+}
+.atlas header .primary,
+.services .primary {
+  min-width: 0;
+  font-size: 15px;
+  height: 40px;
+}
+.atlas header .search {
+  flex: 1;
+  max-width: 380px;
+  min-width: 140px;
+  height: 40px;
+  font-size: 15px;
+  background: #fafafd;
+}
+.atlas header .picker {
+  margin-left: auto;
+}
+.atlas header .picker select {
+  font-size: 15px;
+  height: 40px;
+}
+.atlas .tools {
+  margin: 0;
+  gap: 7px;
+}
+.atlas .tools input {
+  width: 8vw;
+}
+.atlas header button svg,
+.picker svg {
+  width: 18px;
+  height: 18px;
+}
+.preview {
+  font-size: 15px;
+  padding: 10px;
+  color: var(--purple);
+}
+.atlas aside {
+  width: 30.5%;
+  padding-left: 2vw;
+}
+.atlas aside .related {
+  border: 0;
+  margin-top: 0;
+}
+.atlas aside h3 {
+  margin: 20px 0 8px;
+  font-size: 16px;
+}
+.atlas aside .related button {
+  padding: 13px 10px;
+}
+.atlas .stage {
+  margin-top: 20px;
+}
+.atlas .legend {
+  font-size: 15px;
+  color: #514963;
+  font-weight: 550;
+}
+.atlas .tile:not(.moved) {
+  max-height: 126px;
+}
+.atlas .metrics {
+  width: 100%;
+  padding: 16px 12px;
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  background: #f7f6fc;
+  color: #625978;
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+.atlas .metrics:hover {
+  background: #f0ebff;
+}
+.metrics b {
+  display: block;
+  font:
+    650 20px/1.25 -apple-system,
+    sans-serif;
+  color: #2b243d;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.metrics svg {
+  color: var(--purple);
+}
+.atlas dialog.detail {
+  width: min(680px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.detail article {
+  padding: 26px 30px;
+}
+.detail .heading i {
+  width: 44px;
+}
+.detail .heading h2 {
+  font-size: 22px;
+}
+.subtabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin: 13px 0 20px;
+}
+.subtabs button {
+  height: 46px;
+  border-radius: 0;
+  font-size: 15px;
+}
+.subtabs .on {
+  color: var(--purple);
+  box-shadow: 0 2px var(--purple);
+}
+.services {
+  font-size: 14px;
+}
+.services h3,
+.detail h3 {
+  font-size: 17px;
+}
+.services .bar,
+.services .totals,
+.services .fields,
+.services footer,
+.services .check,
+.services .catalogRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.services input:not([type="checkbox"]),
+.services select {
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid #d9d6e2;
+  background: white;
+  font-size: 14px;
+}
+.services input[type="checkbox"] {
+  accent-color: var(--purple);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.services .bar a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.services .outlined {
+  padding: 0 12px;
+  font-size: 14px;
+  height: 38px;
+}
+.services .totals {
+  padding: 14px 17px;
+  background: var(--soft);
+  border-radius: 9px;
+  margin: 16px 0 10px;
+  justify-content: space-between;
+  color: #625877;
+}
+.totals b {
+  font-size: 18px;
+  color: #432780;
+  margin-left: 6px;
+}
+.services p,
+.services small {
+  font-size: 13px;
+  color: #706982;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.services section {
+  padding: 20px 0 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.services .bar b {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.services .bar button {
+  flex: none;
+}
+.services .push,
+.services .back {
+  color: var(--purple);
+}
+.services .push {
+  margin-left: auto;
+}
+.services .api {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 112px 28px;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #eeeef3;
+  padding: 11px 4px;
+}
+.services .api input {
+  margin-left: 6px;
+}
+.services .api button:first-of-type {
+  justify-content: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.services .api span:nth-child(3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.services .api em {
+  font-size: 11px;
+  background: var(--soft);
+  border-radius: 5px;
+  padding: 4px 6px;
+}
+.services .caption {
+  color: #767181;
+  margin-top: 10px;
+  background: #f9f9fb;
+  font-size: 12px;
+  padding-block: 8px;
+}
+.services label {
+  display: block;
+  font-weight: 550;
+  margin: 14px 0;
+}
+.services label input:not([type="checkbox"]),
+.services label select {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  font-weight: 400;
+}
+.services .fields label:last-child {
+  flex: 1;
+}
+.services .fields {
+  align-items: start;
+}
+.services .back {
+  margin: 20px 0 12px;
+}
+.services footer {
+  justify-content: end;
+  gap: 22px;
+  margin-top: 24px;
+}
+.services .catalogRow {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  padding: 11px;
+  overflow-wrap: anywhere;
+}
+.catalogRow svg:last-child {
+  margin-left: auto;
+}
+.catalogRow + .outlined {
+  margin-top: 20px;
+}
+.services p[role="alert"] {
+  color: #b5203d;
+}
+@media (max-height: 810px) {
+  .atlas aside h3 {
+    margin: 12px 0 6px;
+  }
+  .atlas .metrics {
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .atlas aside .related button {
+    padding: 9px;
+  }
+  .atlas .stage {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 1120px) {
+  .atlas header {
+    gap: 10px;
+  }
+  .atlas .tools input {
+    width: 58px;
+  }
+  .atlas .search {
+    padding: 0 8px;
+  }
+  .atlas header .primary {
+    padding: 0 11px;
+  }
+  .atlas .metrics {
+    font-size: 12px;
+  }
+  .atlas aside {
+    padding-left: 14px;
+  }
+}

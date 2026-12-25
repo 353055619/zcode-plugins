@@ -1,0 +1,19 @@
+{
+  "name": "atlas-lab-admin-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "工服控制台 — 路由表、数据字典与账号的独立管理界面（构建产物由 common-service 自己提供）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7"
+  }
+}

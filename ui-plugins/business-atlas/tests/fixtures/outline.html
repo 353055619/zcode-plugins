@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <title>功能地图</title>
+  <script>
+    // 这段脚本不该被当成目录：<li>脚本里的假目录</li>
+    var fake = "<ul><li>不是条目</li></ul>";
+  </script>
+  <style>
+    /* <li>样式里的假条目</li> */
+  </style>
+</head>
+<body>
+  <!-- 注释里的 <li>注释假条目</li> 也要忽略 -->
+  <h2>教学管理 &amp; 教务</h2>
+  <ul>
+    <li>
+      <a href="/courses">课程编辑器</a>
+      <ul>
+        <li><a href="/courses/list">课程列表</a></li>
+        <li><a href="/courses/preview">课程预览</a>
+        <li>没有链接的条目
+      </ul>
+    </li>
+    <li><a href="/publish">发布中心</a></li>
+  </ul>
+  <h2>公共服务</h2>
+  <ol>
+    <li><a href="/messages" title="消息">消息中心</a></li>
+    <li>账号管理 <small>管理账号</small></li>
+  </ol>
+  <h2>教学管理</h2>
+  <ul>
+    <li><a href="/courses">课程编辑器</a></li>
+  </ul>
+  <template><ul><li>模板里的假条目</li></ul></template>
+</body>
+</html>

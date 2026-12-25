@@ -1,0 +1,40 @@
+server:
+  port: ${ATLAS_PORT:18120}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: atlas-learn
+  datasource:
+    url: jdbc:h2:file:${atlas.data-dir}/learn;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
+atlas:
+  auth-secret: ${ATLAS_AUTH_SECRET:atlas-lab-dev-secret-change-me}
+  internal-token: ${ATLAS_INTERNAL_TOKEN:atlas-lab-internal-token}
+  data-dir: ${ATLAS_DATA_DIR:./data}
+  services:
+    common: ${ATLAS_COMMON_URL:http://127.0.0.1:18110}
+    gateway: ${ATLAS_GATEWAY_URL:http://127.0.0.1:18100}
+    assess: ${ATLAS_ASSESS_URL:http://127.0.0.1:18130}
+  agent:
+    # local = 本地模拟 Agent（默认，无需外部密钥）；remote = OpenAI 兼容接口（未在本次验收中验证）
+    backend: ${ATLAS_AGENT_BACKEND:local}
+    remote-url: ${ATLAS_AGENT_REMOTE_URL:}
+    remote-model: ${ATLAS_AGENT_MODEL:}
+    remote-api-key: ${ATLAS_AGENT_API_KEY:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
