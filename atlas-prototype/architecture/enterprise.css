@@ -1,0 +1,409 @@
+.enterprise header {
+  gap: 16px;
+  height: 62px;
+}
+.enterprise main {
+  height: calc(100dvh - 62px);
+}
+.environments,
+.infobar,
+.compare .cap,
+.connection .edge {
+  display: flex;
+  align-items: center;
+}
+.environments {
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  background: #f2f3f8;
+}
+.environments button {
+  font-size: 12px;
+  font-weight: 630;
+  color: #676e85;
+  height: 31px;
+  padding: 0 11px;
+}
+.environments button[aria-pressed="true"] {
+  color: #2357c6;
+  background: white;
+  box-shadow: 0 1px 4px #252f6720;
+}
+.environments button:nth-child(3)[aria-pressed="true"] {
+  color: #af5718;
+  background: #fff6e7;
+}
+.environments button:last-child {
+  border-left: 1px solid #dbdce6;
+  border-radius: 0 7px 7px 0;
+}
+.environments svg,
+.infobar svg {
+  width: 16px;
+  height: 16px;
+}
+.enterprise .context {
+  top: 10px;
+}
+.infobar {
+  position: absolute;
+  top: 53px;
+  left: 26px;
+  right: 26px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.infobar button {
+  font-size: 13px;
+  color: #50566a;
+  padding: 7px 10px;
+  gap: 6px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.infobar button:hover,
+.infobar .current {
+  color: #225bc1;
+  border-color: #a9c2f3;
+  background: #eef4ff;
+}
+.infobar .endpoint {
+  margin-left: auto;
+  font-weight: 450;
+  font-size: 13px;
+}
+.infobar .hint {
+  color: #7b8197;
+  font-size: 12px;
+  margin-left: 10px;
+}
+.infobar i,
+.connection i {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.enterprise .board {
+  top: 94px;
+}
+.enterprise .node {
+  border-radius: 10px;
+}
+.enterprise .node.compact {
+  gap: 9px;
+  padding: 0 10px;
+}
+.enterprise .node.compact i {
+  height: 32px;
+  width: 32px;
+}
+.enterprise .node.compact b {
+  font-size: 16px;
+  line-height: 1.22;
+}
+.enterprise .node.compact small {
+  font-size: 13px;
+  line-height: 1.23;
+}
+.enterprise .node.small {
+  padding: 0 6px;
+}
+.enterprise .tight .compact b {
+  font-size: 17px;
+}
+.enterprise .tight .compact small {
+  font-size: 14px;
+}
+.enterprise .tabs button {
+  padding: 0 13px;
+  font-size: 14px;
+}
+.enterprise .tabs {
+  white-space: nowrap;
+}
+.enterprise .routes {
+  gap: 8px;
+}
+.enterprise .routes button {
+  padding: 10px 12px;
+  font-size: 16px;
+}
+.enterprise .toggle {
+  gap: 1px;
+}
+.enterprise .toggle button {
+  white-space: nowrap;
+}
+.enterprise .stats {
+  margin: 12px 0;
+}
+.enterprise aside h2 {
+  font-size: 21px;
+}
+.connection .config {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  background: #f5f6fc;
+  border-radius: 10px;
+}
+.config b {
+  font-size: 13px;
+  color: #214c9c;
+}
+.config code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #444c61;
+  margin: 7px 0;
+}
+.config em {
+  color: #285ac5;
+}
+.connection h4 {
+  font-size: 14px;
+  margin: 18px 0 5px;
+}
+.connection .edge {
+  width: 100%;
+  padding: 10px 5px;
+  border-bottom: 1px solid #f0eff6;
+  font-size: 13px;
+  justify-content: flex-start;
+  gap: 7px;
+}
+.edge svg {
+  width: 13px;
+  color: #888a9d;
+}
+.edge svg:last-child {
+  margin-left: auto;
+}
+.edge em + svg:last-child {
+  margin-left: 0;
+}
+.compare {
+  width: min(920px, 94vw);
+  max-height: 88dvh;
+  padding: 0;
+  background: white;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 80px #11153032;
+  color: #1f2538;
+}
+.compare::backdrop {
+  background: #101b3447;
+}
+.compare section {
+  padding: 23px;
+}
+.compare .cap {
+  font-weight: 660;
+  font-size: 19px;
+  gap: 10px;
+}
+.compare .cap button {
+  margin-left: auto;
+  padding: 6px;
+}
+.compare select {
+  font: 500 14px inherit;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #dce0ed;
+  border-radius: 8px;
+  padding: 8px;
+  margin-left: 10px;
+}
+.compare p {
+  font-size: 13px;
+  color: #72798c;
+}
+.compare table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.compare th,
+.compare td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e9ebf3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.compare th:first-child {
+  width: 16%;
+}
+.compare thead th {
+  background: #f3f5f9;
+}
+.compare th button {
+  color: #295cb3;
+}
+.compare th svg {
+  width: 14px;
+  height: 14px;
+}
+.compare th .live {
+  background: #235bbb;
+  color: white;
+  padding: 4px 8px;
+}
+.compare td.active {
+  background: #f3f7ff;
+}
+.compare .cut th,
+.compare .cut td {
+  border-top: 2px solid #ccd3e4;
+}
+.compare .absent {
+  color: #999dae;
+}
+@media (max-width: 1250px) {
+  .enterprise .crumb {
+    display: none;
+  }
+  .enterprise .tip {
+    display: none;
+  }
+  .enterprise .tabs {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+}
+@media (max-width: 1100px) {
+  .infobar .hint {
+    display: none;
+  }
+  .enterprise .search {
+    width: 195px;
+  }
+  .enterprise .brand {
+    white-space: nowrap;
+  }
+  .enterprise header {
+    gap: 10px;
+  }
+  .infobar {
+    left: 15px;
+    right: 15px;
+  }
+  .enterprise .context {
+    gap: 6px;
+  }
+  .enterprise .preset {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 940px) {
+  .enterprise .count {
+    display: none;
+  }
+  .enterprise .demo {
+    font-size: 0;
+    gap: 0;
+    width: 38px;
+  }
+  .enterprise .search {
+    flex: 1;
+    min-width: 0;
+  }
+  .enterprise .tabs button {
+    padding: 0 9px;
+  }
+  .infobar {
+    overflow: auto;
+  }
+}
+@media (max-width: 760px) {
+  .enterprise .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .environments button {
+    padding: 0 5px;
+  }
+  .enterprise .tabs {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+.evidence .path {
+  background: #f1f5ff;
+  border-radius: 6px;
+  color: #20549e;
+  padding: 8px;
+  line-height: 1.65;
+  margin: 6px 0;
+}
+.enterprise .node.compact {
+  padding: 0 9px;
+}
+.enterprise .node.compact.small {
+  padding: 0 7px;
+}
+.enterprise .node.compact.small i {
+  display: none;
+}
+.enterprise .node.compact.small b {
+  font-size: 15px;
+}
+.enterprise .node.compact.small small {
+  font-size: 12.5px;
+}
+.enterprise .node.anchor {
+  border-color: var(--ink);
+}
+.enterprise .node.compact:hover {
+  border-width: 2px;
+}
+.enterprise .demo {
+  white-space: nowrap;
+}
+.enterprise .compare .cap select {
+  font-family: inherit;
+  font-weight: 500;
+}
+.enterprise .node.compact .host {
+  font-size: 12px;
+}
+.enterprise .label.wide {
+  font-size: 16px;
+}
+.enterprise .role {
+  font-weight: 600;
+}
+.enterprise .tag {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.enterprise .infobar .hint {
+  margin-right: auto;
+}
+.enterprise .board {
+  bottom: 80px;
+}
+@media (max-width: 980px) {
+  .enterprise .board {
+    bottom: 123px;
+  }
+}
+.environments button:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (max-width: 980px) {
+  .environments button span {
+    display: none;
+  }
+}

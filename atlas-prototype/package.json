@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:4a": "vite architecture --host 127.0.0.1 --port 5194 --strictPort",
+    "build:4a": "vite build architecture",
+    "test:4a": "node architecture/verify.mjs",
     "build": "vite build && node scripts/prepare-sites-build.mjs",
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs"
