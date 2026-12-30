@@ -11,5 +11,10 @@ frontend/dist/
 frontend/node_modules/
 admin-ui/node_modules/
 common-service/src/main/resources/static/admin/
+# 业务能力版图（atlas/）里由面板写入的备份、导出和变更记录；八个数据文件要提交
+atlas/backups/
+atlas/exports/
+atlas/changes.jsonl
+atlas/.atlas-*
 .env
 .DS_Store

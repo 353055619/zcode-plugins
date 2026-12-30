@@ -30,7 +30,24 @@ name_of()  { echo "${1%%:*}"; }
 
 pid_file() { echo "$RUN/$1.pid"; }
 
+# 容器方式运行（scripts/container.sh）：有标记，或者 atlas 容器还在（标记文件被清掉时），都按容器方式处理
+in_container_mode() {
+  [ -f "$RUN/container-mode" ] && return 0
+  command -v container >/dev/null 2>&1 && container list -a -q 2>/dev/null | grep -qx atlas-gateway
+}
+
 is_up() { curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$1/actuator/health" || return 1; }
+
+# 网关当前加载的路由（status 输出的最后一段）
+print_routes() {
+  curl -s --max-time 3 "http://127.0.0.1:$GATEWAY_PORT/gateway/routes" | python3 -c "
+import sys,json
+try:
+    d=json.load(sys.stdin)['data']
+    print('  版本', d['version'], '来源', d['source'], '更新于', __import__('datetime').datetime.fromtimestamp(d['loadedAt']/1000).strftime('%H:%M:%S'))
+    for r in d['rules']: print('  ', r['prefix'], '->', r['targetService'])
+except Exception as e: print('  网关未运行')" 2>/dev/null
+}
 
 # 按端口找占用进程（pid 文件失效时的兜底）
 pids_on_port() { lsof -ti "tcp:$1" -sTCP:LISTEN 2>/dev/null || true; }
@@ -52,6 +69,11 @@ start_java() {
 
 stop_one() {
   local name="$1" port="$2" pid=""
+  # 容器方式：停对应的容器。不能走下面按端口找进程的逻辑——端口是 container 自己的进程
+  if in_container_mode; then
+    container stop -t 10 "atlas-${name%-service}" >/dev/null 2>&1 || true
+    echo "$name 已停止"; return 0
+  fi
   [ -f "$(pid_file "$name")" ] && pid="$(cat "$(pid_file "$name")")"
   for p in $pid $(pids_on_port "$port"); do
     kill "$p" 2>/dev/null || true

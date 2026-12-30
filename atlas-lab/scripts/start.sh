@@ -1,9 +1,17 @@
 #!/bin/bash
 # 一键启动：四个 Java 后端 + Vue 前端微服务（需要先执行 scripts/build.sh）。
-#   scripts/start.sh            启动全部并等待就绪
+#   scripts/start.sh            启动全部并等待就绪；容器方式下（scripts/container.sh up 之后）启动的是容器
 #   scripts/start.sh --no-frontend  只启动后端
+#   scripts/start.sh --local    用本机 jar 启动，并从容器方式切回本机方式
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+
+if [ "${1:-}" = "--local" ]; then   # 明确切回本机方式：清掉容器方式的标记
+  rm -f "$RUN/container-mode"; shift
+elif in_container_mode; then        # 容器方式运行时转给 scripts/container.sh
+  exec "$(dirname "${BASH_SOURCE[0]}")/container.sh" up "$@"
+fi
+echo "运行方式：本机 jar"
 
 if [ "${1:-}" != "--no-frontend" ]; then
   missing=0

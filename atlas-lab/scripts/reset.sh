@@ -4,6 +4,10 @@
 #   scripts/reset.sh --seed     重置后再写入一套演示数据（若干学生做完不同阶段的真实流程）
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+
+# 容器方式运行时转给 scripts/container.sh（删除的是数据卷）
+if in_container_mode; then exec "$(dirname "${BASH_SOURCE[0]}")/container.sh" reset "$@"; fi
+
 "$(dirname "${BASH_SOURCE[0]}")/stop.sh"
 count=$(find "$ATLAS_DATA_DIR" -name '*.db' 2>/dev/null | wc -l | tr -d ' ')
 find "$ATLAS_DATA_DIR" -name '*.db' -delete 2>/dev/null

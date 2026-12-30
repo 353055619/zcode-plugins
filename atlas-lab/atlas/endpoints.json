@@ -1,0 +1,1232 @@
+{
+  "kind": "endpoints",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ep_frontend_get_healthz",
+      "serviceId": "svc_frontend",
+      "method": "GET",
+      "path": "/healthz",
+      "description": "前端健康检查，顺带探测网关是否正常。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": []
+    },
+    {
+      "id": "ep_gateway_get_gateway_health",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/health",
+      "description": "网关状态、当前加载的路由、各服务健康。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_routes",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/routes",
+      "description": "网关内存里的路由表快照：版本、加载时间、上次拉取结果。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_gateway_post_gateway_routes_refresh",
+      "serviceId": "svc_gateway",
+      "method": "POST",
+      "path": "/gateway/routes/refresh",
+      "description": "让网关立即去工服拉路由表，平时每 5 秒自动拉。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_routes_lookup",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/routes/lookup",
+      "description": "某个路径会匹配到哪条路由、转发到哪个服务，即路由匹配测试。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_stats_daily",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/stats/daily",
+      "description": "某天的调用量、错误数、平均耗时，按服务和按接口汇总。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_trace"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_stats_trend",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/stats/trend",
+      "description": "近几天的调用量。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_trace"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_stats_requests",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/stats/requests",
+      "description": "请求明细，可按日期、用户、服务、状态、路径片段筛选。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_trace"
+      ]
+    },
+    {
+      "id": "ep_gateway_get_gateway_stats_requests_requestid",
+      "serviceId": "svc_gateway",
+      "method": "GET",
+      "path": "/gateway/stats/requests/{requestId}",
+      "description": "单次请求的完整链路。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_trace"
+      ]
+    },
+    {
+      "id": "ep_common_get_admin_overview",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/admin/overview",
+      "description": "工服控制台总览：服务健康、路由版本与同步状态、数量统计。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_post_auth_login",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/auth/login",
+      "description": "登录，返回带签名和角色的令牌。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_login"
+      ]
+    },
+    {
+      "id": "ep_common_get_auth_me",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/auth/me",
+      "description": "当前登录用户。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_login"
+      ]
+    },
+    {
+      "id": "ep_common_get_dicts",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/dicts",
+      "description": "全部数据字典，业务页面直接读取。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_get_dicts_type",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/dicts/{type}",
+      "description": "某一类字典的启用项；学习服务直接向工服读取，缓存 30 秒。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_post_dicts",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/dicts",
+      "description": "新增字典类型。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_put_dicts_code",
+      "serviceId": "svc_common",
+      "method": "PUT",
+      "path": "/api/common/dicts/{code}",
+      "description": "重命名字典类型。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_delete_dicts_code",
+      "serviceId": "svc_common",
+      "method": "DELETE",
+      "path": "/api/common/dicts/{code}",
+      "description": "删除字典类型。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_post_dicts_code_items",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/dicts/{code}/items",
+      "description": "新增字典项。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_put_dicts_items_id",
+      "serviceId": "svc_common",
+      "method": "PUT",
+      "path": "/api/common/dicts/items/{id}",
+      "description": "修改字典项的名称、颜色、排序，启用或停用。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_delete_dicts_items_id",
+      "serviceId": "svc_common",
+      "method": "DELETE",
+      "path": "/api/common/dicts/items/{id}",
+      "description": "删除字典项。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_dicts"
+      ]
+    },
+    {
+      "id": "ep_common_get_internal_routes",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/internal/routes",
+      "description": "路由表；网关每 5 秒来拉一次。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_get_routes",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/routes",
+      "description": "路由表，含版本号。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_post_routes",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/routes",
+      "description": "新增路由，版本号递增；目标服务只能是已知服务。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_put_routes_id",
+      "serviceId": "svc_common",
+      "method": "PUT",
+      "path": "/api/common/routes/{id}",
+      "description": "修改路由。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_post_routes_id_toggle",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/routes/{id}/toggle",
+      "description": "启用或停用路由，版本号递增。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_delete_routes_id",
+      "serviceId": "svc_common",
+      "method": "DELETE",
+      "path": "/api/common/routes/{id}",
+      "description": "删除路由。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_gateway"
+      ]
+    },
+    {
+      "id": "ep_common_get_users",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/users",
+      "description": "账号列表。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "ep_common_post_users",
+      "serviceId": "svc_common",
+      "method": "POST",
+      "path": "/api/common/users",
+      "description": "新增账号，新建即可登录。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "ep_common_put_users_id",
+      "serviceId": "svc_common",
+      "method": "PUT",
+      "path": "/api/common/users/{id}",
+      "description": "改姓名、角色、班级；带 password 即重置密码。角色：管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "ep_common_get_users_students",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/users/students",
+      "description": "班级学生名单。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "ep_common_get_users_directory",
+      "serviceId": "svc_common",
+      "method": "GET",
+      "path": "/api/common/users/directory",
+      "description": "全部用户的姓名与角色；评估服务直接向工服读取，用来把用户编号换成姓名。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_agent_tasks",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/agent-tasks",
+      "description": "委托记录。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_learn_post_projects_id_agent_tasks",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/projects/{id}/agent-tasks",
+      "description": "发起委托 { agent, taskType, hypothesisId?, planId? }；先检查 AI 使用边界。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_learn_post_agent_tasks_id_verdict",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/agent-tasks/{id}/verdict",
+      "description": "裁决 { verdict: adopt|reject, reasoning, evidenceRunIds }；一条产出只能裁决一次，理由至少 10 个字。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_learn_get_challenges",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/challenges",
+      "description": "挑战列表；学生只看到已发布的，教师可按状态筛选。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin",
+        "m_challenge_hall"
+      ]
+    },
+    {
+      "id": "ep_learn_get_challenges_id",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/challenges/{id}",
+      "description": "挑战详情，含量规、主题参数与情境、合成数据摘要。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_hall"
+      ]
+    },
+    {
+      "id": "ep_learn_post_challenges",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/challenges",
+      "description": "新建挑战，初始为草稿。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin"
+      ]
+    },
+    {
+      "id": "ep_learn_put_challenges_id",
+      "serviceId": "svc_learn",
+      "method": "PUT",
+      "path": "/api/learn/challenges/{id}",
+      "description": "修改挑战；已归档的不能修改。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin"
+      ]
+    },
+    {
+      "id": "ep_learn_post_challenges_id_publish",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/challenges/{id}/publish",
+      "description": "发布挑战；关联的量规必须已发布。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin"
+      ]
+    },
+    {
+      "id": "ep_learn_post_challenges_id_archive",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/challenges/{id}/archive",
+      "description": "归档挑战。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_hypotheses",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/hypotheses",
+      "description": "项目的假设列表。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_learn_post_projects_id_hypotheses",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/projects/{id}/hypotheses",
+      "description": "记录一条假设：内容与度量口径。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_projects_id",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/projects/{id}",
+      "description": "项目详情；评估服务读取。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_submit",
+        "m_review",
+        "m_defense",
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_projects",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/projects",
+      "description": "项目列表，可按学生筛选；评估服务读取。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_projects_id_decisions",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/projects/{id}/decisions",
+      "description": "项目的关键判断记录；评估服务用来做评审、画像和误区识别。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_review",
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_decisions",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/decisions",
+      "description": "全部关键判断，可按时间筛选；评估服务用来识别共性误区。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_misconceptions"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_plans_id",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/plans/{id}",
+      "description": "方案版本详情；评估服务读取。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_submit",
+        "m_review"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_projects_id_timeline",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/projects/{id}/timeline",
+      "description": "项目过程记录；评估服务读取。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_review",
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_learn_get_internal_challenges",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/internal/challenges",
+      "description": "挑战列表，默认只取已发布的；评估服务读取。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": []
+    },
+    {
+      "id": "ep_learn_post_internal_projects_id_status",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/internal/projects/{id}/status",
+      "description": "更新项目状态，如诊断完成、评审退回、评审通过、答辩中；评估服务调用。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic",
+        "m_review",
+        "m_defense"
+      ]
+    },
+    {
+      "id": "ep_learn_post_internal_tasks",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/internal/tasks",
+      "description": "在学生的今日任务里新建任务，如学习计划任务、教师微任务；评估服务调用。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic",
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_learn_post_internal_tasks_id_done",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/internal/tasks/{id}/done",
+      "description": "把任务标记完成，如微任务答对之后；评估服务调用。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_plans",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/plans",
+      "description": "方案版本列表。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_plans"
+      ]
+    },
+    {
+      "id": "ep_learn_post_projects_id_plans",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/projects/{id}/plans",
+      "description": "新建方案版本；服务端在三个情境下检查约束，第二版起必须写修订原因。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_plans"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_plans_compare",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/plans/compare",
+      "description": "两版方案在三个情境下的指标对比。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_plans"
+      ]
+    },
+    {
+      "id": "ep_learn_post_projects_claim",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/projects/claim",
+      "description": "领取挑战，同时生成起点诊断与项目。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_claim"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_mine",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/mine",
+      "description": "我的项目。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_today",
+        "m_project_overview"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects",
+      "description": "全部项目，可按状态筛选。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_project_overview"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}",
+      "description": "项目详情：方案、假设、最近运行、当前方案。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_project_overview"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_timeline",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/timeline",
+      "description": "过程记录：假设、委托、裁决、方案、运行。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_today",
+        "m_project_overview"
+      ]
+    },
+    {
+      "id": "ep_learn_get_sandbox_themes",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/sandbox/themes",
+      "description": "全部沙盘主题：参数、情境、约束、现状基线。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin",
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "ep_learn_get_sandbox_themes_code",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/sandbox/themes/{code}",
+      "description": "某个主题的参数、情境、约束、现状基线。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "ep_learn_post_sandbox_run",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/sandbox/run",
+      "description": "运行沙盘 { projectId?, params, scenario, save?, planId?, label?, agentTaskId? }。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "ep_learn_get_projects_id_runs",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/projects/{id}/runs",
+      "description": "项目的运行历史。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "ep_learn_get_runs_id",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/runs/{id}",
+      "description": "单次运行详情。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "ep_learn_get_tasks_mine",
+      "serviceId": "svc_learn",
+      "method": "GET",
+      "path": "/api/learn/tasks/mine",
+      "description": "今日任务，可按状态筛选。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_today"
+      ]
+    },
+    {
+      "id": "ep_learn_post_tasks_id_done",
+      "serviceId": "svc_learn",
+      "method": "POST",
+      "path": "/api/learn/tasks/{id}/done",
+      "description": "标记任务完成。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_today"
+      ]
+    },
+    {
+      "id": "ep_assess_get_credentials",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/credentials",
+      "description": "某个学生的能力凭证。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense_review",
+        "m_profile"
+      ]
+    },
+    {
+      "id": "ep_assess_get_credentials_verify",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/credentials/verify",
+      "description": "凭编号核验能力凭证。无需登录。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense_review"
+      ]
+    },
+    {
+      "id": "ep_assess_post_defenses_start",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/defenses/start",
+      "description": "开启新情境答辩，之后 AI 辅助关闭。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense"
+      ]
+    },
+    {
+      "id": "ep_assess_post_defenses_id_submit",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/defenses/{id}/submit",
+      "description": "提交答辩 { answers }，本地评分器按量规逐维评分。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense"
+      ]
+    },
+    {
+      "id": "ep_assess_get_defenses_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/defenses/{id}",
+      "description": "答辩详情。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense"
+      ]
+    },
+    {
+      "id": "ep_assess_get_defenses_mine",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/defenses/mine",
+      "description": "我的答辩。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense"
+      ]
+    },
+    {
+      "id": "ep_assess_get_defenses",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/defenses",
+      "description": "全部答辩，可按状态筛选。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense_review"
+      ]
+    },
+    {
+      "id": "ep_assess_post_defenses_id_sign",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/defenses/{id}/sign",
+      "description": "签发能力凭证 { scores?: { 维度: 等级 }, note }。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_defense_review"
+      ]
+    },
+    {
+      "id": "ep_assess_post_diagnostics_id_submit",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/diagnostics/{id}/submit",
+      "description": "提交起点诊断 { answers }，生成分维度得分和个性化学习计划。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic"
+      ]
+    },
+    {
+      "id": "ep_assess_get_diagnostics_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/diagnostics/{id}",
+      "description": "诊断结果与学习计划。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic"
+      ]
+    },
+    {
+      "id": "ep_assess_get_diagnostics_project_projectid",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/diagnostics/project/{projectId}",
+      "description": "按项目查诊断结果与学习计划。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic",
+        "m_project_overview"
+      ]
+    },
+    {
+      "id": "ep_assess_get_diagnostics",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/diagnostics",
+      "description": "全部诊断。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_diagnostic"
+      ]
+    },
+    {
+      "id": "ep_assess_get_overview",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/overview",
+      "description": "教学总览：参与学生、项目阶段分布、待办与凭证数量；可按班级筛选。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_teaching_overview"
+      ]
+    },
+    {
+      "id": "ep_assess_get_insights_misconceptions",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/insights/misconceptions",
+      "description": "共性误区，以及每个误区下的学生；可按班级筛选。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_misconceptions"
+      ]
+    },
+    {
+      "id": "ep_assess_get_insights_templates",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/insights/templates",
+      "description": "可下发的微任务模板。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_interventions",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/interventions",
+      "description": "干预列表。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_interventions_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/interventions/{id}",
+      "description": "干预详情，含干预前后的对比。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_insights_students_studentid",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/insights/students/{studentId}",
+      "description": "某个学生的误区。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_misconceptions"
+      ]
+    },
+    {
+      "id": "ep_assess_get_internal_ai_policy",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/internal/ai-policy",
+      "description": "某个挑战的 AI 使用边界和答辩状态；学习服务每次委托前来查。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_ai_policy",
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_assess_get_internal_rubrics_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/internal/rubrics/{id}",
+      "description": "量规详情；学习服务在发布挑战、读取挑战详情时来查。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin"
+      ]
+    },
+    {
+      "id": "ep_assess_post_internal_diagnostics",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/internal/diagnostics",
+      "description": "为新领取的项目生成起点诊断；学习服务在领取时调用。服务之间调用，外部请求会被拒绝。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_claim"
+      ]
+    },
+    {
+      "id": "ep_assess_post_interventions",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/interventions",
+      "description": "下发微任务，同时进入学生的今日任务。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_post_interventions_id_close",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/interventions/{id}/close",
+      "description": "结束干预。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_micro_tasks_mine",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/micro-tasks/mine",
+      "description": "我的微任务。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_micro_tasks_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/micro-tasks/{id}",
+      "description": "微任务详情。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_post_micro_tasks_id_complete",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/micro-tasks/{id}/complete",
+      "description": "提交答案 { optionIndex, note }，答对才算完成。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_intervention"
+      ]
+    },
+    {
+      "id": "ep_assess_get_ai_policies",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/ai-policies",
+      "description": "全部 AI 使用边界。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_ai_policy"
+      ]
+    },
+    {
+      "id": "ep_assess_get_ai_policies_challengeid",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/ai-policies/{challengeId}",
+      "description": "某个挑战的 AI 使用边界：哪些 Agent 可用、最多委托几次、裁决是否必须附证据。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_ai_policy",
+        "m_agent"
+      ]
+    },
+    {
+      "id": "ep_assess_put_ai_policies_challengeid",
+      "serviceId": "svc_assess",
+      "method": "PUT",
+      "path": "/api/assess/ai-policies/{challengeId}",
+      "description": "保存某个挑战的 AI 使用边界。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_ai_policy"
+      ]
+    },
+    {
+      "id": "ep_assess_get_profile",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/profile",
+      "description": "能力档案：四个维度的起点、过程、答辩后表现与依据；带 studentId 看某个学生。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_students",
+        "m_profile"
+      ]
+    },
+    {
+      "id": "ep_assess_get_students",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/students",
+      "description": "学生画像列表。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_assess_get_students_studentid",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/students/{studentId}",
+      "description": "某个学生的画像与回放。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_students"
+      ]
+    },
+    {
+      "id": "ep_assess_get_rubrics",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/rubrics",
+      "description": "评价量规列表。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_challenge_admin",
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_get_rubrics_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/rubrics/{id}",
+      "description": "量规详情。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_post_rubrics",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/rubrics",
+      "description": "新建量规。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_put_rubrics_id",
+      "serviceId": "svc_assess",
+      "method": "PUT",
+      "path": "/api/assess/rubrics/{id}",
+      "description": "修改量规。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_post_rubrics_id_publish",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/rubrics/{id}/publish",
+      "description": "发布量规。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_post_rubrics_id_archive",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/rubrics/{id}/archive",
+      "description": "归档量规。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_rubric"
+      ]
+    },
+    {
+      "id": "ep_assess_post_submissions",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/submissions",
+      "description": "提交作品 { projectId, planId, evidenceRunIds, note }，至少附一条当前方案的运行。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_submit"
+      ]
+    },
+    {
+      "id": "ep_assess_get_submissions_mine",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/submissions/mine",
+      "description": "我的提交。角色：学生。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_submit"
+      ]
+    },
+    {
+      "id": "ep_assess_get_submissions",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/submissions",
+      "description": "作品列表，可按状态筛选待评审。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_review"
+      ]
+    },
+    {
+      "id": "ep_assess_get_submissions_id",
+      "serviceId": "svc_assess",
+      "method": "GET",
+      "path": "/api/assess/submissions/{id}",
+      "description": "提交详情，含方案、证据、关键判断。任意登录用户。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_submit",
+        "m_review"
+      ]
+    },
+    {
+      "id": "ep_assess_post_submissions_id_review",
+      "serviceId": "svc_assess",
+      "method": "POST",
+      "path": "/api/assess/submissions/{id}/review",
+      "description": "退回或通过 { decision: return|pass, note }。角色：教师、管理员。",
+      "doc": "atlas-lab/docs/api.md",
+      "moduleIds": [
+        "m_review"
+      ]
+    }
+  ]
+}

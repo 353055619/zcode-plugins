@@ -5,6 +5,7 @@ data
 logs
 run
 docs/screenshots
+atlas
 .git
 .DS_Store
 frontend/dist

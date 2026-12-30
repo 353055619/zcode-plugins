@@ -44,8 +44,13 @@ Agent 是**本地模拟**的：结论来自真实的数据计算与沙盘实验�
 | 接口级验收（会重置数据） | `scripts/e2e.sh` |
 | 浏览器走六条旅程（会重置数据） | `node tests/ui-journeys.mjs` |
 | 页面巡检截图 / 工服界面验收 | `node tests/ui-tour.mjs`、`node tests/admin-tour.mjs` |
+| 生成业务能力版图数据 | `node scripts/export-atlas.mjs`（服务启动时运行会带上真实请求量；写到 `atlas/`，可用 ZCode 的「业务能力版图」插件打开） |
+| 用容器跑（构建镜像 / 启动 / 停止） | `scripts/container.sh build`、`scripts/container.sh up`、`scripts/container.sh down` |
+| 从容器方式切回本机 jar | `scripts/container.sh down`，然后 `scripts/start.sh --local` |
 
 只需要本机的 Java 21、Maven、Node；没有 Docker 也能完整运行。
+
+两种运行方式用的是同一组端口，不能同时开。`container.sh up` 之后，`start.sh`、`stop.sh`、`reset.sh`、`status.sh` 和各验收脚本都会自动按容器方式操作（状态输出第一行写明当前是哪种方式）；要回本机 jar，用 `start.sh --local`。
 
 ## 端口与服务
 
@@ -61,26 +66,29 @@ Agent 是**本地模拟**的：结论来自真实的数据计算与沙盘实验�
 
 ## 数据、日志与配置
 
-- **数据**：每个服务一个独立数据库文件，在 `data/` 下（`common.db`、`gateway.db`、`learn.db`、`assess.db`）。重启不丢；`scripts/reset.sh` 删除后启动时自动写回初始账号、路由、字典、量规与挑战。
-- **日志**：`logs/<服务名>.log`；前端 `logs/frontend.log`。运行中的进程号在 `run/`。
+- **数据**：每个服务一个独立数据库文件。本机方式在 `data/` 下（`common.db`、`gateway.db`、`learn.db`、`assess.db`）；容器方式在每个后端各自的数据卷里（`atlas-lab-common-data` 等；container 的数据卷不能被多个容器同时挂载，所以不共用）。重启不丢；重置后启动时自动写回初始账号、路由、字典、量规与挑战。
+- **日志**：本机方式在 `logs/<服务名>.log`，前端 `logs/frontend.log`；容器方式用 `scripts/container.sh logs <服务名>`。运行中的进程号在 `run/`。
 - **配置**：密钥 `ATLAS_AUTH_SECRET`、服务间令牌 `ATLAS_INTERNAL_TOKEN`、数据目录 `ATLAS_DATA_DIR`；Agent 后端 `ATLAS_AGENT_BACKEND=local|remote`，`remote` 时再给 `ATLAS_AGENT_REMOTE_URL`、`ATLAS_AGENT_MODEL`、`ATLAS_AGENT_API_KEY`。
 - **接口清单**：[docs/api.md](docs/api.md)。
-- **容器**：`docker-compose.yml` 与 `deploy/docker/`，`docker compose up -d --build`（见下方「没验证的部分」）。
+- **容器**：`deploy/docker/` 下三个 Dockerfile；Docker 用 `docker-compose.yml`，本机的 Apple container 用 `scripts/container.sh`（它没有 compose 子命令），两边是同一套服务名、端口和数据卷。
 
-## 实测结果（2026-12-26，本机）
+## 实测结果（2026-12-26，本机 jar 与 Apple container 两种方式）
 
 | 验收 | 做了什么 | 结果 |
 | --- | --- | --- |
-| 接口级验收 `scripts/e2e.sh` | 六条旅程 + 21 项权限（含绕过网关直连、服务间令牌）+ 5 项 AI 边界 + 评估服务宕机时的失败分支 + 网关统计与请求追踪 + 动态路由与字典生效 + 重启后数据仍在 | 105 / 105 |
-| 浏览器六条旅程 `tests/ui-journeys.mjs` | 真实 Chrome 里点按钮、填表单走完六条旅程，每步用接口读数核对 | 33 / 33，页面零报错 |
-| 页面巡检 `tests/ui-tour.mjs` | 20 个关键页面截图、收集控制台错误与失败请求 | 0 问题 |
-| 工服界面 `tests/admin-tour.mjs` | 新增路由 5 秒内经网关可用、停用后不再转发；字典新增后教师可用、停用后学习服务拒绝；账号新建即可登录；教师进不了控制台 | 13 / 13 |
+| 接口级验收 `scripts/e2e.sh` | 六条旅程 + 21 项权限（含绕过网关直连、服务间令牌）+ 5 项 AI 边界 + 评估服务宕机时的失败分支 + 网关统计与请求追踪 + 动态路由与字典生效 + 重启后数据仍在 | 两种方式各跑一遍，均 105 / 105 |
+| 浏览器六条旅程 `tests/ui-journeys.mjs` | 真实 Chrome 里点按钮、填表单走完六条旅程，每步用接口读数核对 | 两种方式均 33 / 33，页面零报错 |
+| 页面巡检 `tests/ui-tour.mjs` | 20 个关键页面截图、收集控制台错误与失败请求 | 两种方式均 0 问题 |
+| 工服界面 `tests/admin-tour.mjs` | 新增路由 5 秒内经网关可用、停用后不再转发；字典新增后教师可用、停用后学习服务拒绝；账号新建即可登录；教师进不了控制台 | 两种方式均 13 / 13 |
+| 容器构建与启动 `scripts/container.sh` | 在 Apple container 1.5.0 上从源码构建五个镜像；五个容器启动到全部就绪；容器删除重建后数据仍在（接口验收的「重启后数据仍在」在容器方式下验的就是数据卷） | 镜像 5 / 5；首次构建前端 37 秒、工服 106 秒，依赖有缓存后重建 2–9 秒；启动 18–34 秒 |
 
-报告与截图：[docs/e2e-report.json](docs/e2e-report.json)、[docs/ui-journeys-report.json](docs/ui-journeys-report.json)、[docs/admin-tour-report.json](docs/admin-tour-report.json)、[docs/screenshots](docs/screenshots/)。
+两种方式各跑一遍时都核对过「到底是谁在提供服务」：容器方式下 5 个容器在运行、本机 jar 进程为 0，本机方式下相反。报告与截图来自最后一次运行（本机 jar）：[docs/e2e-report.json](docs/e2e-report.json)、[docs/ui-journeys-report.json](docs/ui-journeys-report.json)、[docs/admin-tour-report.json](docs/admin-tour-report.json)、[docs/screenshots](docs/screenshots/)。
 
 ## 没验证的部分与已知限制
 
-- **容器没有实际构建运行**：本机没装 Docker，`docker-compose.yml` 只校验了语法，Dockerfile 没有构建过。
+- **`docker-compose.yml` 没有在 Docker 上实际运行过**：本机用的是 Apple 的 container（没有 compose 子命令），这份文件只按官方结构定义校验过；同一套编排已经用 `scripts/container.sh` 实际构建、运行并验收。
+- **单独重启一个容器后，别的容器要 8–12 秒才能重新连上它**：容器重建后地址会变，名字解析的更新有延迟，之后自行恢复。用 `scripts/container.sh up`（或容器方式下的 `start.sh`）重启会自动等到容器之间能互通再返回；手动停、起单个容器会有这段空档。
+- **容器方式没有自动拉起**：container 不支持重启策略，服务挂了用 `start.sh` 重新启动。
 - **远程大模型 Agent 没验证**：`remote` 后端按 OpenAI 兼容接口写的，没有真实调用过；默认且验收用的是本地模拟。
 - **只在本机的 Chrome 上验证**（含无头模式），Safari、Firefox 没测。窄屏布局：学生端主要页面在 390 像素宽度下检查过没有横向溢出，教师端窄屏没有逐页检查，也没有在真实手机上试过。
 - **字典改动最多 30 秒后生效**：学习服务对字典有缓存；路由改动是 5 秒内。

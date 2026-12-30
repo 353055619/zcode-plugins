@@ -1,9 +1,10 @@
-# 容器编排：四个 Java 后端 + 业务前端，全部只发布到本机回环地址。
+# 容器编排（Docker Compose）：四个 Java 后端 + 业务前端，全部只发布到本机回环地址。
 #   启动：docker compose up -d --build
 #   入口：业务前端 http://127.0.0.1:18180  工服控制台 http://127.0.0.1:18110/admin/
 #   重置：docker compose down -v 后再 up（-v 会删除数据卷）
-# 数据保存在命名卷 atlas-lab-data（H2 文件），重建容器不丢。
-# 注意：本机没有安装 Docker，这份文件只做了 YAML 语法校验，没有实际构建运行过。
+# 数据每个后端一个命名卷（H2 文件，atlas-lab-<服务>-data），重建容器不丢。
+# 本机用的是 Apple 的 container（没有 compose 子命令），等价操作是 scripts/container.sh build / up / reset / down；
+# 服务名、容器名、端口、环境变量和数据卷两处保持一致，改动请同步。（container 的数据卷不能被多个容器同时挂载，所以不共用一个卷）
 name: atlas-lab
 
 x-java-env: &java-env
@@ -12,11 +13,11 @@ x-java-env: &java-env
   ATLAS_DATA_DIR: /data
   ATLAS_AUTH_SECRET: ${ATLAS_AUTH_SECRET:-atlas-lab-dev-secret-change-me}
   ATLAS_INTERNAL_TOKEN: ${ATLAS_INTERNAL_TOKEN:-atlas-lab-internal-token}
-  # 服务之间用 compose 里的主机名互访
-  ATLAS_COMMON_URL: http://common:18110
-  ATLAS_GATEWAY_URL: http://gateway:18100
-  ATLAS_LEARN_URL: http://learn:18120
-  ATLAS_ASSESS_URL: http://assess:18130
+  # 服务之间用容器名互访
+  ATLAS_COMMON_URL: http://atlas-common:18110
+  ATLAS_GATEWAY_URL: http://atlas-gateway:18100
+  ATLAS_LEARN_URL: http://atlas-learn:18120
+  ATLAS_ASSESS_URL: http://atlas-assess:18130
 
 x-java-health: &java-health
   interval: 15s
@@ -35,7 +36,7 @@ services:
       <<: *java-env
       ATLAS_PORT: "18110"
     volumes:
-      - atlas-lab-data:/data
+      - atlas-lab-common-data:/data
     ports:
       - "127.0.0.1:18110:18110"
     healthcheck:
@@ -55,7 +56,7 @@ services:
       <<: *java-env
       ATLAS_PORT: "18100"
     volumes:
-      - atlas-lab-data:/data
+      - atlas-lab-gateway-data:/data
     ports:
       - "127.0.0.1:18100:18100"
     depends_on:
@@ -83,7 +84,7 @@ services:
       ATLAS_AGENT_MODEL: ${ATLAS_AGENT_MODEL:-}
       ATLAS_AGENT_API_KEY: ${ATLAS_AGENT_API_KEY:-}
     volumes:
-      - atlas-lab-data:/data
+      - atlas-lab-learn-data:/data
     ports:
       - "127.0.0.1:18120:18120"
     depends_on:
@@ -106,7 +107,7 @@ services:
       <<: *java-env
       ATLAS_PORT: "18130"
     volumes:
-      - atlas-lab-data:/data
+      - atlas-lab-assess-data:/data
     ports:
       - "127.0.0.1:18130:18130"
     depends_on:
@@ -126,7 +127,7 @@ services:
     environment:
       ATLAS_PORT: "18180"
       ATLAS_BIND: 0.0.0.0
-      ATLAS_GATEWAY_URL: http://gateway:18100
+      ATLAS_GATEWAY_URL: http://atlas-gateway:18100
     ports:
       - "127.0.0.1:18180:18180"
     depends_on:
@@ -141,5 +142,11 @@ services:
     restart: unless-stopped
 
 volumes:
-  atlas-lab-data:
-    name: atlas-lab-data
+  atlas-lab-common-data:
+    name: atlas-lab-common-data
+  atlas-lab-gateway-data:
+    name: atlas-lab-gateway-data
+  atlas-lab-learn-data:
+    name: atlas-lab-learn-data
+  atlas-lab-assess-data:
+    name: atlas-lab-assess-data

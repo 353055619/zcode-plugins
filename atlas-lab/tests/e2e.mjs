@@ -276,7 +276,11 @@ const phases = {
     const timeline = await api('GET', `/api/learn/projects/${mine.data[0].id}/timeline`, { token: S });
     check('P-3', '重启后关键判断与 Agent 产出可回放', timeline.data.filter((e) => e.type === 'agent_verdict').length >= 1 && timeline.data.filter((e) => e.type === 'delegation').length >= 3, timeline.data.length);
     const miscon = await api('GET', '/api/assess/insights/misconceptions', { token: T });
-    check('P-4', '重启后误区与干预结果仍在', miscon.data.find((m) => m.code === 'blind-adopt').resolvedCount === 1);
+    const b4 = miscon.data.find((m) => m.code === 'blind-adopt');
+    // 学生三的误区明细：[编码, 命中次数, 最近命中时间, 消除时间]。命中次数应为 1 且带有消除时间；
+    // 若命中次数变大，说明又同步到一条他"不带证据采纳"的新判断（误区重犯会按设计变回"仍在"）
+    const s3rows = (await api('GET', '/api/assess/insights/students/s3', { token: T })).data.misconceptions.map((m) => [m.code, m.hitCount, m.lastSeen, m.addressedAt]);
+    check('P-4', '重启后误区与干预结果仍在', b4.activeCount === 0 && b4.resolvedCount === 1, { active: b4.activeCount, resolved: b4.resolvedCount, s3: s3rows });
     const daily = await api('GET', '/gateway/stats/daily', { token: T });
     check('P-5', '重启后网关访问日志仍在（按日调用量未清零）', daily.data.total > 100, daily.data.total);
     const trace = await api('GET', `/gateway/stats/requests/${seenRequestIds[0]}`, { token: T });

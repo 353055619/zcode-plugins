@@ -1,0 +1,186 @@
+{
+  "kind": "pages",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "pg_login",
+      "name": "登录",
+      "route": "/#/login",
+      "note": "可一键填入演示账号。"
+    },
+    {
+      "id": "pg_home",
+      "name": "首页",
+      "route": "/#/",
+      "note": "登录后按身份分流：学生进今日任务，教师进教学总览。"
+    },
+    {
+      "id": "pg_switch",
+      "name": "切换身份",
+      "route": "右上角头像 → 切换身份",
+      "note": "在学生和教师演示账号之间切换；后端按令牌里的角色校验，不是前端摆设。"
+    },
+    {
+      "id": "pg_trail",
+      "name": "请求链路",
+      "route": "右上角「请求链路」",
+      "note": "当前页面发出过的接口调用和请求编号，用来追踪与排错。"
+    },
+    {
+      "id": "pg_today",
+      "name": "今日任务",
+      "route": "/#/today",
+      "note": "学生的待办清单：学习计划任务、修改任务、教师微任务。"
+    },
+    {
+      "id": "pg_challenges",
+      "name": "挑战大厅",
+      "route": "/#/challenges",
+      "note": "按主题浏览已发布的挑战。"
+    },
+    {
+      "id": "pg_challenge_detail",
+      "name": "挑战详情",
+      "route": "/#/challenges/:id",
+      "note": "挑战背景、目标、量规、主题参数与情境；在这里领取。"
+    },
+    {
+      "id": "pg_diagnostic",
+      "name": "起点诊断",
+      "route": "/#/diagnostic/:id",
+      "note": "5 道起点题，对应量规的四个维度。"
+    },
+    {
+      "id": "pg_project",
+      "name": "项目概览",
+      "route": "/#/projects/:id",
+      "note": "项目工作台的「概览」页签：当前方案、假设、最近运行、过程记录。"
+    },
+    {
+      "id": "pg_collaborate",
+      "name": "Agent 协作",
+      "route": "/#/projects/:id/collaborate",
+      "note": "项目工作台页签：写假设，委托研究员、质疑者、策略师，做裁决。"
+    },
+    {
+      "id": "pg_sandbox",
+      "name": "沙盘实验",
+      "route": "/#/projects/:id/sandbox",
+      "note": "项目工作台页签：调参数运行，看浪费、排队、成本怎么联动。"
+    },
+    {
+      "id": "pg_plans",
+      "name": "方案版本",
+      "route": "/#/projects/:id/plan",
+      "note": "项目工作台页签：保存方案版本，两版并排对比。"
+    },
+    {
+      "id": "pg_submit",
+      "name": "提交与答辩",
+      "route": "/#/projects/:id/submit",
+      "note": "项目工作台页签：提交作品、看评审结果、开始答辩。"
+    },
+    {
+      "id": "pg_defense",
+      "name": "新情境答辩",
+      "route": "/#/defense/:id",
+      "note": "AI 全部关闭，在没见过的情境里作答。"
+    },
+    {
+      "id": "pg_micro",
+      "name": "教师微任务",
+      "route": "/#/micro/:id",
+      "note": "针对误区的选择题，答对才算完成。"
+    },
+    {
+      "id": "pg_profile",
+      "name": "能力档案",
+      "route": "/#/profile",
+      "note": "四个维度的起点、过程、答辩后表现与依据；能力凭证。"
+    },
+    {
+      "id": "pg_teaching",
+      "name": "教学总览",
+      "route": "/#/teaching",
+      "note": "参与学生、项目阶段分布、进行中的干预、已签发凭证。"
+    },
+    {
+      "id": "pg_t_challenges",
+      "name": "挑战与 AI 边界",
+      "route": "/#/teaching/challenges",
+      "note": "新建、修改、发布、归档挑战，为每个挑战设置 AI 使用边界。"
+    },
+    {
+      "id": "pg_t_rubrics",
+      "name": "评价量规",
+      "route": "/#/teaching/rubrics",
+      "note": "维度与四级水平；新建、修改、发布、归档。"
+    },
+    {
+      "id": "pg_t_insights",
+      "name": "学情与误区",
+      "route": "/#/teaching/insights",
+      "note": "共性误区及学生名单、发起微任务、干预前后对比。"
+    },
+    {
+      "id": "pg_t_reviews",
+      "name": "作品评审",
+      "route": "/#/teaching/reviews",
+      "note": "待评审作品的方案、证据与关键判断；退回或通过。"
+    },
+    {
+      "id": "pg_t_defenses",
+      "name": "答辩评审",
+      "route": "/#/teaching/defenses",
+      "note": "逐维调整评分后签发凭证。"
+    },
+    {
+      "id": "pg_t_students",
+      "name": "学生画像",
+      "route": "/#/teaching/students",
+      "note": "班级学生列表。"
+    },
+    {
+      "id": "pg_t_student",
+      "name": "学生回放",
+      "route": "/#/teaching/students/:id",
+      "note": "某个学生的完整判断记录与凭证。"
+    },
+    {
+      "id": "pg_t_trace",
+      "name": "调用追踪",
+      "route": "/#/teaching/trace",
+      "note": "按天统计、趋势、请求明细、单次请求链路。"
+    },
+    {
+      "id": "pg_admin_login",
+      "name": "控制台登录",
+      "route": "/admin/#/login",
+      "note": "工服控制台，仅管理员可进。"
+    },
+    {
+      "id": "pg_admin_overview",
+      "name": "控制台总览",
+      "route": "/admin/#/",
+      "note": "各服务健康、路由版本与同步状态、账号和字典数量。"
+    },
+    {
+      "id": "pg_admin_routes",
+      "name": "路由表",
+      "route": "/admin/#/routes",
+      "note": "网关路由的新增、修改、启停、删除，以及路由匹配测试。"
+    },
+    {
+      "id": "pg_admin_dicts",
+      "name": "数据字典",
+      "route": "/admin/#/dicts",
+      "note": "字典类型与字典项的维护、启停。"
+    },
+    {
+      "id": "pg_admin_users",
+      "name": "账号",
+      "route": "/admin/#/users",
+      "note": "账号新增、改名、改角色、重置密码。"
+    }
+  ]
+}

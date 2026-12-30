@@ -19,7 +19,8 @@ node "$ROOT/tests/e2e.mjs" down || fail=1
 
 echo; echo "#### 4/4 重启全部服务，验证数据仍在"
 "$here/stop.sh" >/dev/null
-"$here/start.sh" --no-frontend >/dev/null 2>&1
+"$here/start.sh" --no-frontend >/dev/null 2>&1 || { echo "重启失败"; "$here/status.sh"; exit 1; }
+"$here/status.sh"   # 写明运行方式：这一段验证的是谁的重启持久化（容器 / 本机 jar）
 node "$ROOT/tests/e2e.mjs" persist || fail=1
 
 echo; echo "#### 汇总"

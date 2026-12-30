@@ -1,6 +1,6 @@
 {
   "main": {
-    "ranAt": "2026-12-25T19:29:00.252Z",
+    "ranAt": "2026-12-26T00:50:44.187Z",
     "passed": 93,
     "failed": 0,
     "results": [
@@ -227,7 +227,7 @@
         "name": "教师发起针对性微任务，记录干预前基线",
         "ok": true,
         "detail": {
-          "at": 1798226889471,
+          "at": 1798246195389,
           "activeCount": 1,
           "studentCount": 1,
           "byStudent": {
@@ -391,7 +391,7 @@
         "id": "J6-6",
         "name": "教师签发能力凭证，编号可公开核验",
         "ok": true,
-        "detail": "FL-2026-0001-CDX"
+        "detail": "FL-2026-0001-RU9"
       },
       {
         "id": "J6-7",
@@ -671,7 +671,7 @@
           "notes": "本周练习：禁用策略师，裁决必须带证据。",
           "updatedBy": "t1",
           "updatedByName": "王慧",
-          "updatedAt": 1798226889966,
+          "updatedAt": 1798246195883,
           "default": false
         }
       },
@@ -750,10 +750,10 @@
         "ok": true,
         "detail": {
           "id": 111,
-          "request_id": "req-my3dv0dl-32zv7ae",
+          "request_id": "req-my3pcswz-7fffu1t",
           "log_day": "2026-12-26",
           "method": "GET",
-          "path": "/api/learn/projects/prj_s3edhres/timeline",
+          "path": "/api/learn/projects/prj_ueyebtqd/timeline",
           "path_tpl": "/api/learn/projects/{id}/timeline",
           "route_id": "rt_learn",
           "service": "learn",
@@ -762,7 +762,7 @@
           "status": 200,
           "duration_ms": 7,
           "error": null,
-          "created_at": 1798226889904
+          "created_at": 1798246195818
         }
       },
       {
@@ -782,7 +782,7 @@
         "name": "网关在轮询后动态加载新路由（无需重启）",
         "ok": true,
         "detail": {
-          "version": 1798226890070,
+          "version": 1798246195987,
           "prefixes": [
             "/api/assess",
             "/api/common",
@@ -798,7 +798,7 @@
         "detail": {
           "matched": true,
           "route": {
-            "id": "rt_7uxkw88c",
+            "id": "rt_9wmg6m5d",
             "name": "学习服务别名",
             "prefix": "/api/study",
             "targetService": "learn",
@@ -807,7 +807,7 @@
           },
           "targetPath": "/tasks/mine",
           "willForwardTo": "known-service:learn",
-          "tableVersion": 1798226890070
+          "tableVersion": 1798246195987
         }
       },
       {
@@ -866,7 +866,7 @@
     ]
   },
   "down": {
-    "ranAt": "2026-12-25T19:29:00.564Z",
+    "ranAt": "2026-12-26T00:50:44.526Z",
     "passed": 3,
     "failed": 0,
     "results": [
@@ -879,7 +879,7 @@
           "code": "UNAVAILABLE",
           "message": "评估服务暂不可用，无法核对 AI 使用边界，请稍后再试",
           "data": null,
-          "requestId": "req-my3dw3gl-2q3g2st"
+          "requestId": "req-my3pduhr-2727vcp"
         }
       },
       {
@@ -891,7 +891,7 @@
           "code": "BAD_GATEWAY",
           "message": "服务 assess 暂时无法访问（ConnectException），请稍后重试",
           "data": null,
-          "requestId": "req-my3dw3gs-3t6mbmo"
+          "requestId": "req-my3pduhy-3o3kwjl"
         }
       },
       {
@@ -903,7 +903,7 @@
     ]
   },
   "persist": {
-    "ranAt": "2026-12-25T19:29:10.767Z",
+    "ranAt": "2026-12-26T00:50:54.985Z",
     "passed": 9,
     "failed": 0,
     "results": [
@@ -912,7 +912,7 @@
         "name": "重启后能力凭证仍在",
         "ok": true,
         "detail": [
-          "FL-2026-0001-CDX"
+          "FL-2026-0001-RU9"
         ]
       },
       {
@@ -933,19 +933,42 @@
         "id": "P-4",
         "name": "重启后误区与干预结果仍在",
         "ok": true,
-        "detail": null
+        "detail": {
+          "active": 0,
+          "resolved": 1,
+          "s3": [
+            [
+              "blind-adopt",
+              1,
+              1798246195263,
+              1798246195422
+            ],
+            [
+              "surface-trust",
+              1,
+              1798246195263,
+              null
+            ],
+            [
+              "vague-hypothesis",
+              1,
+              1798246195141,
+              null
+            ]
+          ]
+        }
       },
       {
         "id": "P-5",
         "name": "重启后网关访问日志仍在（按日调用量未清零）",
         "ok": true,
-        "detail": 181
+        "detail": 182
       },
       {
         "id": "P-6",
         "name": "重启后仍可按请求 ID 追溯",
         "ok": true,
-        "detail": "req-my3dwb4h-2dh3yhn"
+        "detail": "req-my3pe2cj-1bsogsh"
       },
       {
         "id": "P-7",
@@ -962,7 +985,7 @@
         "name": "网关启动时重新从工服加载了路由表",
         "ok": true,
         "detail": {
-          "version": 1798226903429,
+          "version": 1798246207872,
           "n": 3
         }
       },

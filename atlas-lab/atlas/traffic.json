@@ -1,0 +1,261 @@
+{
+  "kind": "traffic",
+  "schemaVersion": 1,
+  "items": {
+    "ep_common_post_auth_login": {
+      "2026-12-26": {
+        "count": 13
+      }
+    },
+    "ep_learn_post_projects_id_agent_tasks": {
+      "2026-12-26": {
+        "count": 13
+      }
+    },
+    "ep_learn_post_sandbox_run": {
+      "2026-12-26": {
+        "count": 11
+      }
+    },
+    "ep_assess_get_rubrics": {
+      "2026-12-26": {
+        "count": 10
+      }
+    },
+    "ep_learn_get_tasks_mine": {
+      "2026-12-26": {
+        "count": 9
+      }
+    },
+    "ep_learn_get_projects_id": {
+      "2026-12-26": {
+        "count": 7
+      }
+    },
+    "ep_learn_get_challenges": {
+      "2026-12-26": {
+        "count": 6
+      }
+    },
+    "ep_learn_get_challenges_id": {
+      "2026-12-26": {
+        "count": 5
+      }
+    },
+    "ep_learn_post_projects_claim": {
+      "2026-12-26": {
+        "count": 5
+      }
+    },
+    "ep_learn_get_projects_mine": {
+      "2026-12-26": {
+        "count": 5
+      }
+    },
+    "ep_assess_get_diagnostics_id": {
+      "2026-12-26": {
+        "count": 4
+      }
+    },
+    "ep_assess_post_diagnostics_id_submit": {
+      "2026-12-26": {
+        "count": 4
+      }
+    },
+    "ep_learn_post_agent_tasks_id_verdict": {
+      "2026-12-26": {
+        "count": 4
+      }
+    },
+    "ep_learn_post_projects_id_plans": {
+      "2026-12-26": {
+        "count": 4
+      }
+    },
+    "ep_assess_post_defenses_start": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_assess_get_overview": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_assess_post_submissions": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_assess_post_submissions_id_review": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_common_get_dicts": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_common_post_routes": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_learn_post_projects_id_hypotheses": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_learn_get_projects_id_timeline": {
+      "2026-12-26": {
+        "count": 3
+      }
+    },
+    "ep_assess_put_ai_policies_challengeid": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_post_defenses_id_sign": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_get_insights_misconceptions": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_post_micro_tasks_id_complete": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_get_profile": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_get_students_studentid": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_common_put_dicts_items_id": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_common_post_routes_id_toggle": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_learn_post_challenges": {
+      "2026-12-26": {
+        "count": 2
+      }
+    },
+    "ep_assess_get_ai_policies_challengeid": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_credentials_verify": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_defenses": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_post_defenses_id_submit": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_insights_students_studentid": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_post_interventions": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_interventions_id": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_micro_tasks_id": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_post_rubrics_id_publish": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_submissions": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_submissions_mine": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_assess_get_submissions_id": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_common_post_dicts_code_items": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_common_delete_dicts_items_id": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_common_get_routes": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_common_delete_routes_id": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_learn_post_challenges_id_archive": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_learn_post_challenges_id_publish": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_learn_get_projects_id_plans_compare": {
+      "2026-12-26": {
+        "count": 1
+      }
+    },
+    "ep_learn_get_projects_id_runs": {
+      "2026-12-26": {
+        "count": 1
+      }
+    }
+  }
+}

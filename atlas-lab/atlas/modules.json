@@ -1,0 +1,979 @@
+{
+  "kind": "modules",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "dom_challenge",
+      "name": "挑战与学习引导",
+      "parentId": null,
+      "capabilityIds": [],
+      "description": "教师发布挑战并划定 AI 使用边界；学生领取挑战、完成起点诊断，学习计划落到今日任务。",
+      "pageIds": [],
+      "docs": [],
+      "icon": "flag",
+      "collapsed": false
+    },
+    {
+      "id": "m_challenge_admin",
+      "name": "挑战管理",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_challenge_admin_1",
+        "cap_challenge_admin_2"
+      ],
+      "description": "教师新建、修改、发布、归档挑战，为它选定主题和评价量规。",
+      "pageIds": [
+        "pg_t_challenges"
+      ],
+      "docs": [
+        {
+          "id": "m_challenge_admin_open1",
+          "title": "打开页面（本机运行时）：挑战与 AI 边界",
+          "url": "http://127.0.0.1:18180/#/teaching/challenges"
+        },
+        {
+          "id": "m_challenge_admin_view1",
+          "title": "页面源码：挑战与 AI 边界",
+          "url": "atlas-lab/frontend/src/views/teacher/ChallengeAdmin.vue"
+        },
+        {
+          "id": "m_challenge_admin_src1",
+          "title": "后端实现：ChallengeController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/ChallengeController.java"
+        }
+      ],
+      "icon": "pen",
+      "collapsed": false
+    },
+    {
+      "id": "m_ai_policy",
+      "name": "AI 使用边界",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_ai_policy_1"
+      ],
+      "description": "教师为每个挑战设定：哪些 Agent 可用、最多委托几次、裁决是否必须附证据。学习服务在每次委托前检查。",
+      "pageIds": [
+        "pg_t_challenges"
+      ],
+      "docs": [
+        {
+          "id": "m_ai_policy_open1",
+          "title": "打开页面（本机运行时）：挑战与 AI 边界",
+          "url": "http://127.0.0.1:18180/#/teaching/challenges"
+        },
+        {
+          "id": "m_ai_policy_view1",
+          "title": "页面源码：挑战与 AI 边界",
+          "url": "atlas-lab/frontend/src/views/teacher/ChallengeAdmin.vue"
+        },
+        {
+          "id": "m_ai_policy_src1",
+          "title": "后端实现：PolicyController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/PolicyController.java"
+        }
+      ],
+      "icon": "lock",
+      "collapsed": false
+    },
+    {
+      "id": "m_challenge_hall",
+      "name": "挑战大厅",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_challenge_hall_1"
+      ],
+      "description": "学生按主题浏览已发布的挑战，看背景、目标、量规和沙盘情境。",
+      "pageIds": [
+        "pg_challenges",
+        "pg_challenge_detail"
+      ],
+      "docs": [
+        {
+          "id": "m_challenge_hall_open1",
+          "title": "打开页面（本机运行时）：挑战大厅",
+          "url": "http://127.0.0.1:18180/#/challenges"
+        },
+        {
+          "id": "m_challenge_hall_view1",
+          "title": "页面源码：挑战大厅",
+          "url": "atlas-lab/frontend/src/views/Challenges.vue"
+        },
+        {
+          "id": "m_challenge_hall_view2",
+          "title": "页面源码：挑战详情",
+          "url": "atlas-lab/frontend/src/views/ChallengeDetail.vue"
+        },
+        {
+          "id": "m_challenge_hall_src1",
+          "title": "后端实现：ChallengeController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/ChallengeController.java"
+        }
+      ],
+      "icon": "library",
+      "collapsed": false
+    },
+    {
+      "id": "m_claim",
+      "name": "领取挑战",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_claim_1"
+      ],
+      "description": "领取后生成项目和起点诊断，项目进入「诊断中」。",
+      "pageIds": [
+        "pg_challenge_detail"
+      ],
+      "docs": [
+        {
+          "id": "m_claim_view1",
+          "title": "页面源码：挑战详情",
+          "url": "atlas-lab/frontend/src/views/ChallengeDetail.vue"
+        },
+        {
+          "id": "m_claim_src1",
+          "title": "后端实现：ProjectController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/ProjectController.java"
+        }
+      ],
+      "icon": "square-check",
+      "collapsed": false
+    },
+    {
+      "id": "m_diagnostic",
+      "name": "起点诊断",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_diagnostic_1"
+      ],
+      "description": "5 道起点题对应量规的四个维度；提交后得到分维度得分、小结和个性化学习计划。",
+      "pageIds": [
+        "pg_diagnostic"
+      ],
+      "docs": [
+        {
+          "id": "m_diagnostic_view1",
+          "title": "页面源码：起点诊断",
+          "url": "atlas-lab/frontend/src/views/student/Diagnostic.vue"
+        },
+        {
+          "id": "m_diagnostic_src1",
+          "title": "后端实现：DiagnosticController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DiagnosticController.java"
+        },
+        {
+          "id": "m_diagnostic_src2",
+          "title": "后端实现：DiagnosticService.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DiagnosticService.java"
+        }
+      ],
+      "icon": "list-checks",
+      "collapsed": false
+    },
+    {
+      "id": "m_today",
+      "name": "今日任务",
+      "parentId": "dom_challenge",
+      "capabilityIds": [
+        "cap_today_1"
+      ],
+      "description": "学生的待办清单，汇总学习计划任务、评审退回后的修改任务和教师下发的微任务。",
+      "pageIds": [
+        "pg_today"
+      ],
+      "docs": [
+        {
+          "id": "m_today_open1",
+          "title": "打开页面（本机运行时）：今日任务",
+          "url": "http://127.0.0.1:18180/#/today"
+        },
+        {
+          "id": "m_today_view1",
+          "title": "页面源码：今日任务",
+          "url": "atlas-lab/frontend/src/views/student/Today.vue"
+        },
+        {
+          "id": "m_today_src1",
+          "title": "后端实现：TaskController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/TaskController.java"
+        },
+        {
+          "id": "m_today_src2",
+          "title": "后端实现：TaskService.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/TaskService.java"
+        }
+      ],
+      "icon": "calendar",
+      "collapsed": false
+    },
+    {
+      "id": "dom_project",
+      "name": "项目实践",
+      "parentId": null,
+      "capabilityIds": [],
+      "description": "学生在项目里和 Agent 团队共事：写假设、委托与裁决，在沙盘里做实验，存出站得住的方案。",
+      "pageIds": [],
+      "docs": [],
+      "icon": "wrench",
+      "collapsed": false
+    },
+    {
+      "id": "m_project_overview",
+      "name": "项目概览",
+      "parentId": "dom_project",
+      "capabilityIds": [
+        "cap_project_overview_1",
+        "cap_project_overview_2"
+      ],
+      "description": "项目工作台入口：当前方案、假设、最近运行，以及按时间留痕的过程记录。",
+      "pageIds": [
+        "pg_project"
+      ],
+      "docs": [
+        {
+          "id": "m_project_overview_view1",
+          "title": "页面源码：项目概览",
+          "url": "atlas-lab/frontend/src/views/student/project/Overview.vue"
+        },
+        {
+          "id": "m_project_overview_src1",
+          "title": "后端实现：ProjectController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/ProjectController.java"
+        },
+        {
+          "id": "m_project_overview_src2",
+          "title": "后端实现：DecisionLog.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/DecisionLog.java"
+        }
+      ],
+      "icon": "map",
+      "collapsed": false
+    },
+    {
+      "id": "m_agent",
+      "name": "Agent 协作",
+      "parentId": "dom_project",
+      "capabilityIds": [
+        "cap_agent_1",
+        "cap_agent_2",
+        "cap_agent_3"
+      ],
+      "description": "写下可度量的假设，委托研究员分析、质疑者质疑、策略师寻优，再自己裁决：采纳，或附证据驳回。",
+      "pageIds": [
+        "pg_collaborate"
+      ],
+      "docs": [
+        {
+          "id": "m_agent_view1",
+          "title": "页面源码：Agent 协作",
+          "url": "atlas-lab/frontend/src/views/student/project/Collaborate.vue"
+        },
+        {
+          "id": "m_agent_src1",
+          "title": "后端实现：HypothesisController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/HypothesisController.java"
+        },
+        {
+          "id": "m_agent_src2",
+          "title": "后端实现：AgentController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/AgentController.java"
+        },
+        {
+          "id": "m_agent_src3",
+          "title": "后端实现：AgentService.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/agent/AgentService.java"
+        }
+      ],
+      "icon": "message-square",
+      "collapsed": false
+    },
+    {
+      "id": "m_sandbox",
+      "name": "沙盘实验",
+      "parentId": "dom_project",
+      "capabilityIds": [
+        "cap_sandbox_1",
+        "cap_sandbox_2"
+      ],
+      "description": "用合成数据模拟校园食堂、图书馆座位、宿舍热水三个场景，调参数看浪费、排队、成本怎么联动。",
+      "pageIds": [
+        "pg_sandbox"
+      ],
+      "docs": [
+        {
+          "id": "m_sandbox_view1",
+          "title": "页面源码：沙盘实验",
+          "url": "atlas-lab/frontend/src/views/student/project/Sandbox.vue"
+        },
+        {
+          "id": "m_sandbox_src1",
+          "title": "后端实现：SandboxController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/SandboxController.java"
+        },
+        {
+          "id": "m_sandbox_src2",
+          "title": "后端实现：Simulator.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/sim/Simulator.java"
+        },
+        {
+          "id": "m_sandbox_src3",
+          "title": "后端实现：Themes.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/theme/Themes.java"
+        }
+      ],
+      "icon": "bar-chart",
+      "collapsed": false
+    },
+    {
+      "id": "m_plans",
+      "name": "方案版本",
+      "parentId": "dom_project",
+      "capabilityIds": [
+        "cap_plans_1",
+        "cap_plans_2"
+      ],
+      "description": "把一组参数存为方案版本，服务端在三个情境下检查约束；可以并排对比两版。",
+      "pageIds": [
+        "pg_plans"
+      ],
+      "docs": [
+        {
+          "id": "m_plans_view1",
+          "title": "页面源码：方案版本",
+          "url": "atlas-lab/frontend/src/views/student/project/Plans.vue"
+        },
+        {
+          "id": "m_plans_src1",
+          "title": "后端实现：PlanController.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/api/PlanController.java"
+        }
+      ],
+      "icon": "layers",
+      "collapsed": false
+    },
+    {
+      "id": "dom_review",
+      "name": "作品与答辩",
+      "parentId": null,
+      "capabilityIds": [],
+      "description": "学生用证据交付作品，教师评审把关；再关掉 AI，在没见过的情境里证明能力真的留下来，由教师签发凭证。",
+      "pageIds": [],
+      "docs": [],
+      "icon": "shield-check",
+      "collapsed": false
+    },
+    {
+      "id": "m_submit",
+      "name": "提交作品",
+      "parentId": "dom_review",
+      "capabilityIds": [
+        "cap_submit_1"
+      ],
+      "description": "提交当前方案版本和该版本的沙盘运行作为证据；被退回后修订重交。",
+      "pageIds": [
+        "pg_submit"
+      ],
+      "docs": [
+        {
+          "id": "m_submit_view1",
+          "title": "页面源码：提交与答辩",
+          "url": "atlas-lab/frontend/src/views/student/project/Submit.vue"
+        },
+        {
+          "id": "m_submit_src1",
+          "title": "后端实现：SubmissionController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/SubmissionController.java"
+        }
+      ],
+      "icon": "send",
+      "collapsed": false
+    },
+    {
+      "id": "m_review",
+      "name": "作品评审",
+      "parentId": "dom_review",
+      "capabilityIds": [
+        "cap_review_1"
+      ],
+      "description": "教师查看方案、证据和关键判断，退回并写意见，或通过。",
+      "pageIds": [
+        "pg_t_reviews"
+      ],
+      "docs": [
+        {
+          "id": "m_review_open1",
+          "title": "打开页面（本机运行时）：作品评审",
+          "url": "http://127.0.0.1:18180/#/teaching/reviews"
+        },
+        {
+          "id": "m_review_view1",
+          "title": "页面源码：作品评审",
+          "url": "atlas-lab/frontend/src/views/teacher/Reviews.vue"
+        },
+        {
+          "id": "m_review_src1",
+          "title": "后端实现：SubmissionController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/SubmissionController.java"
+        }
+      ],
+      "icon": "file",
+      "collapsed": false
+    },
+    {
+      "id": "m_rubric",
+      "name": "评价量规",
+      "parentId": "dom_review",
+      "capabilityIds": [
+        "cap_rubric_1"
+      ],
+      "description": "问题界定、证据推理、约束权衡、迁移应用四个维度，各有四级水平；是起点诊断、答辩评分和能力凭证共用的评分口径。",
+      "pageIds": [
+        "pg_t_rubrics"
+      ],
+      "docs": [
+        {
+          "id": "m_rubric_open1",
+          "title": "打开页面（本机运行时）：评价量规",
+          "url": "http://127.0.0.1:18180/#/teaching/rubrics"
+        },
+        {
+          "id": "m_rubric_view1",
+          "title": "页面源码：评价量规",
+          "url": "atlas-lab/frontend/src/views/teacher/Rubrics.vue"
+        },
+        {
+          "id": "m_rubric_src1",
+          "title": "后端实现：RubricController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/RubricController.java"
+        }
+      ],
+      "icon": "book-marked",
+      "collapsed": false
+    },
+    {
+      "id": "m_defense",
+      "name": "新情境答辩",
+      "parentId": "dom_review",
+      "capabilityIds": [
+        "cap_defense_1"
+      ],
+      "description": "作品通过后开启答辩：AI 辅助全部关闭，学生在没见过的情境里作答，本地评分器按量规逐维评分。",
+      "pageIds": [
+        "pg_defense",
+        "pg_submit"
+      ],
+      "docs": [
+        {
+          "id": "m_defense_view1",
+          "title": "页面源码：新情境答辩",
+          "url": "atlas-lab/frontend/src/views/student/Defense.vue"
+        },
+        {
+          "id": "m_defense_view2",
+          "title": "页面源码：提交与答辩",
+          "url": "atlas-lab/frontend/src/views/student/project/Submit.vue"
+        },
+        {
+          "id": "m_defense_src1",
+          "title": "后端实现：DefenseController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DefenseController.java"
+        },
+        {
+          "id": "m_defense_src2",
+          "title": "后端实现：DefenseService.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DefenseService.java"
+        },
+        {
+          "id": "m_defense_src3",
+          "title": "后端实现：DefenseBank.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DefenseBank.java"
+        },
+        {
+          "id": "m_defense_src4",
+          "title": "后端实现：Grader.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/Grader.java"
+        }
+      ],
+      "icon": "lock",
+      "collapsed": false
+    },
+    {
+      "id": "m_defense_review",
+      "name": "答辩评审",
+      "parentId": "dom_review",
+      "capabilityIds": [
+        "cap_defense_review_1",
+        "cap_defense_review_2"
+      ],
+      "description": "教师核对自动评分，可逐维调整后签发能力凭证；凭证凭编号即可核验。",
+      "pageIds": [
+        "pg_t_defenses"
+      ],
+      "docs": [
+        {
+          "id": "m_defense_review_open1",
+          "title": "打开页面（本机运行时）：答辩评审",
+          "url": "http://127.0.0.1:18180/#/teaching/defenses"
+        },
+        {
+          "id": "m_defense_review_view1",
+          "title": "页面源码：答辩评审",
+          "url": "atlas-lab/frontend/src/views/teacher/Defenses.vue"
+        },
+        {
+          "id": "m_defense_review_src1",
+          "title": "后端实现：DefenseController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/DefenseController.java"
+        },
+        {
+          "id": "m_defense_review_src2",
+          "title": "后端实现：CredentialController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/CredentialController.java"
+        }
+      ],
+      "icon": "badge",
+      "collapsed": false
+    },
+    {
+      "id": "dom_insight",
+      "name": "学情与能力档案",
+      "parentId": null,
+      "capabilityIds": [],
+      "description": "平台记下学生的每个关键判断，教师据此掌握学情、识别误区、发起干预；学生看到自己的能力变化。",
+      "pageIds": [],
+      "docs": [],
+      "icon": "graduation",
+      "collapsed": false
+    },
+    {
+      "id": "m_teaching_overview",
+      "name": "教学总览",
+      "parentId": "dom_insight",
+      "capabilityIds": [
+        "cap_teaching_overview_1"
+      ],
+      "description": "参与学生数、项目处在各阶段的人数、进行中的干预、已签发的凭证。",
+      "pageIds": [
+        "pg_teaching"
+      ],
+      "docs": [
+        {
+          "id": "m_teaching_overview_open1",
+          "title": "打开页面（本机运行时）：教学总览",
+          "url": "http://127.0.0.1:18180/#/teaching"
+        },
+        {
+          "id": "m_teaching_overview_view1",
+          "title": "页面源码：教学总览",
+          "url": "atlas-lab/frontend/src/views/teacher/Overview.vue"
+        },
+        {
+          "id": "m_teaching_overview_src1",
+          "title": "后端实现：InsightController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/InsightController.java"
+        }
+      ],
+      "icon": "grid",
+      "collapsed": false
+    },
+    {
+      "id": "m_misconceptions",
+      "name": "学情与误区",
+      "parentId": "dom_insight",
+      "capabilityIds": [
+        "cap_misconceptions_1"
+      ],
+      "description": "系统从学生的关键判断里识别五类误区，按班级汇总并列出学生。",
+      "pageIds": [
+        "pg_t_insights"
+      ],
+      "docs": [
+        {
+          "id": "m_misconceptions_open1",
+          "title": "打开页面（本机运行时）：学情与误区",
+          "url": "http://127.0.0.1:18180/#/teaching/insights"
+        },
+        {
+          "id": "m_misconceptions_view1",
+          "title": "页面源码：学情与误区",
+          "url": "atlas-lab/frontend/src/views/teacher/Insights.vue"
+        },
+        {
+          "id": "m_misconceptions_src1",
+          "title": "后端实现：InsightController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/InsightController.java"
+        },
+        {
+          "id": "m_misconceptions_src2",
+          "title": "后端实现：MisconceptionService.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/MisconceptionService.java"
+        }
+      ],
+      "icon": "pie-chart",
+      "collapsed": false
+    },
+    {
+      "id": "m_intervention",
+      "name": "微任务干预",
+      "parentId": "dom_insight",
+      "capabilityIds": [
+        "cap_intervention_1",
+        "cap_intervention_2"
+      ],
+      "description": "教师从误区模板发起针对性微任务并下发；学生在今日任务里作答，答对才算完成；教师对比干预前后的变化。",
+      "pageIds": [
+        "pg_t_insights",
+        "pg_micro"
+      ],
+      "docs": [
+        {
+          "id": "m_intervention_open1",
+          "title": "打开页面（本机运行时）：学情与误区",
+          "url": "http://127.0.0.1:18180/#/teaching/insights"
+        },
+        {
+          "id": "m_intervention_view1",
+          "title": "页面源码：学情与误区",
+          "url": "atlas-lab/frontend/src/views/teacher/Insights.vue"
+        },
+        {
+          "id": "m_intervention_view2",
+          "title": "页面源码：教师微任务",
+          "url": "atlas-lab/frontend/src/views/student/MicroTask.vue"
+        },
+        {
+          "id": "m_intervention_src1",
+          "title": "后端实现：InterventionController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/InterventionController.java"
+        },
+        {
+          "id": "m_intervention_src2",
+          "title": "后端实现：MicroTaskController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/MicroTaskController.java"
+        },
+        {
+          "id": "m_intervention_src3",
+          "title": "后端实现：MisconceptionService.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/MisconceptionService.java"
+        }
+      ],
+      "icon": "megaphone",
+      "collapsed": false
+    },
+    {
+      "id": "m_students",
+      "name": "学生画像",
+      "parentId": "dom_insight",
+      "capabilityIds": [
+        "cap_students_1"
+      ],
+      "description": "班级学生列表，以及每个学生的项目、误区、凭证和完整的判断记录。",
+      "pageIds": [
+        "pg_t_students",
+        "pg_t_student"
+      ],
+      "docs": [
+        {
+          "id": "m_students_open1",
+          "title": "打开页面（本机运行时）：学生画像",
+          "url": "http://127.0.0.1:18180/#/teaching/students"
+        },
+        {
+          "id": "m_students_view1",
+          "title": "页面源码：学生画像",
+          "url": "atlas-lab/frontend/src/views/teacher/Students.vue"
+        },
+        {
+          "id": "m_students_view2",
+          "title": "页面源码：学生回放",
+          "url": "atlas-lab/frontend/src/views/teacher/StudentDetail.vue"
+        },
+        {
+          "id": "m_students_src1",
+          "title": "后端实现：ProfileController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/ProfileController.java"
+        }
+      ],
+      "icon": "users",
+      "collapsed": false
+    },
+    {
+      "id": "m_profile",
+      "name": "能力档案",
+      "parentId": "dom_insight",
+      "capabilityIds": [
+        "cap_profile_1"
+      ],
+      "description": "四个维度在起点、过程中、答辩后的表现与依据，以及已签发的能力凭证。",
+      "pageIds": [
+        "pg_profile"
+      ],
+      "docs": [
+        {
+          "id": "m_profile_open1",
+          "title": "打开页面（本机运行时）：能力档案",
+          "url": "http://127.0.0.1:18180/#/profile"
+        },
+        {
+          "id": "m_profile_view1",
+          "title": "页面源码：能力档案",
+          "url": "atlas-lab/frontend/src/views/student/Profile.vue"
+        },
+        {
+          "id": "m_profile_src1",
+          "title": "后端实现：ProfileController.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/ProfileController.java"
+        },
+        {
+          "id": "m_profile_src2",
+          "title": "后端实现：ProfileService.java",
+          "url": "atlas-lab/assess-service/src/main/java/com/godw/atlas/assess/ProfileService.java"
+        }
+      ],
+      "icon": "trophy",
+      "collapsed": false
+    },
+    {
+      "id": "dom_platform",
+      "name": "平台与运维",
+      "parentId": null,
+      "capabilityIds": [],
+      "description": "登录与身份、网关路由、调用追踪、数据字典和账号管理；业务前端承载全部页面。",
+      "pageIds": [],
+      "docs": [],
+      "icon": "server",
+      "collapsed": false
+    },
+    {
+      "id": "m_login",
+      "name": "登录与身份",
+      "parentId": "dom_platform",
+      "capabilityIds": [
+        "cap_login_1"
+      ],
+      "description": "登录签发带签名和角色的令牌，各服务独立验签；可在演示账号之间切换身份。",
+      "pageIds": [
+        "pg_login",
+        "pg_home",
+        "pg_switch",
+        "pg_admin_login"
+      ],
+      "docs": [
+        {
+          "id": "m_login_open1",
+          "title": "打开页面（本机运行时）：登录",
+          "url": "http://127.0.0.1:18180/#/login"
+        },
+        {
+          "id": "m_login_view1",
+          "title": "页面源码：登录",
+          "url": "atlas-lab/frontend/src/views/Login.vue"
+        },
+        {
+          "id": "m_login_open2",
+          "title": "打开页面（本机运行时）：首页",
+          "url": "http://127.0.0.1:18180/#/"
+        },
+        {
+          "id": "m_login_view2",
+          "title": "页面源码：首页",
+          "url": "atlas-lab/frontend/src/views/Home.vue"
+        },
+        {
+          "id": "m_login_view3",
+          "title": "页面源码：切换身份",
+          "url": "atlas-lab/frontend/src/App.vue"
+        },
+        {
+          "id": "m_login_open4",
+          "title": "打开页面（本机运行时）：控制台登录",
+          "url": "http://127.0.0.1:18110/admin/#/login"
+        },
+        {
+          "id": "m_login_view4",
+          "title": "页面源码：控制台登录",
+          "url": "atlas-lab/admin-ui/src/views/Login.vue"
+        },
+        {
+          "id": "m_login_src1",
+          "title": "后端实现：AuthController.java",
+          "url": "atlas-lab/common-service/src/main/java/com/godw/atlas/commonsvc/AuthController.java"
+        },
+        {
+          "id": "m_login_src2",
+          "title": "后端实现：AuthInterceptor.java",
+          "url": "atlas-lab/atlas-core/src/main/java/com/godw/atlas/core/AuthInterceptor.java"
+        }
+      ],
+      "icon": "user",
+      "collapsed": false
+    },
+    {
+      "id": "m_gateway",
+      "name": "网关与路由",
+      "parentId": "dom_platform",
+      "capabilityIds": [
+        "cap_gateway_1",
+        "cap_gateway_2"
+      ],
+      "description": "工服维护路由表，网关每 5 秒读取并按最长前缀转发；每个请求分配请求编号并写访问日志。",
+      "pageIds": [
+        "pg_admin_routes",
+        "pg_admin_overview"
+      ],
+      "docs": [
+        {
+          "id": "m_gateway_open1",
+          "title": "打开页面（本机运行时）：路由表",
+          "url": "http://127.0.0.1:18110/admin/#/routes"
+        },
+        {
+          "id": "m_gateway_view1",
+          "title": "页面源码：路由表",
+          "url": "atlas-lab/admin-ui/src/views/Routes.vue"
+        },
+        {
+          "id": "m_gateway_open2",
+          "title": "打开页面（本机运行时）：控制台总览",
+          "url": "http://127.0.0.1:18110/admin/#/"
+        },
+        {
+          "id": "m_gateway_view2",
+          "title": "页面源码：控制台总览",
+          "url": "atlas-lab/admin-ui/src/views/Overview.vue"
+        },
+        {
+          "id": "m_gateway_src1",
+          "title": "后端实现：RouteController.java",
+          "url": "atlas-lab/common-service/src/main/java/com/godw/atlas/commonsvc/RouteController.java"
+        },
+        {
+          "id": "m_gateway_src2",
+          "title": "后端实现：AdminController.java",
+          "url": "atlas-lab/common-service/src/main/java/com/godw/atlas/commonsvc/AdminController.java"
+        },
+        {
+          "id": "m_gateway_src3",
+          "title": "后端实现：ProxyFilter.java",
+          "url": "atlas-lab/gateway/src/main/java/com/godw/atlas/gateway/ProxyFilter.java"
+        },
+        {
+          "id": "m_gateway_src4",
+          "title": "后端实现：RouteRefresher.java",
+          "url": "atlas-lab/gateway/src/main/java/com/godw/atlas/gateway/RouteRefresher.java"
+        }
+      ],
+      "icon": "route",
+      "collapsed": false
+    },
+    {
+      "id": "m_trace",
+      "name": "调用追踪",
+      "parentId": "dom_platform",
+      "capabilityIds": [
+        "cap_trace_1"
+      ],
+      "description": "按天看调用量、错误数和耗时，按服务与接口汇总；用请求编号追踪单次请求的完整链路。",
+      "pageIds": [
+        "pg_t_trace",
+        "pg_trail"
+      ],
+      "docs": [
+        {
+          "id": "m_trace_open1",
+          "title": "打开页面（本机运行时）：调用追踪",
+          "url": "http://127.0.0.1:18180/#/teaching/trace"
+        },
+        {
+          "id": "m_trace_view1",
+          "title": "页面源码：调用追踪",
+          "url": "atlas-lab/frontend/src/views/teacher/Trace.vue"
+        },
+        {
+          "id": "m_trace_view2",
+          "title": "页面源码：请求链路",
+          "url": "atlas-lab/frontend/src/components/base.js"
+        },
+        {
+          "id": "m_trace_src1",
+          "title": "后端实现：StatsController.java",
+          "url": "atlas-lab/gateway/src/main/java/com/godw/atlas/gateway/StatsController.java"
+        },
+        {
+          "id": "m_trace_src2",
+          "title": "后端实现：AccessLogService.java",
+          "url": "atlas-lab/gateway/src/main/java/com/godw/atlas/gateway/AccessLogService.java"
+        }
+      ],
+      "icon": "history",
+      "collapsed": false
+    },
+    {
+      "id": "m_dicts",
+      "name": "数据字典",
+      "parentId": "dom_platform",
+      "capabilityIds": [
+        "cap_dicts_1"
+      ],
+      "description": "挑战状态、主题、难度、项目状态、任务类型、Agent 角色、裁决、误区、提交状态、答辩情境等字典。",
+      "pageIds": [
+        "pg_admin_dicts"
+      ],
+      "docs": [
+        {
+          "id": "m_dicts_open1",
+          "title": "打开页面（本机运行时）：数据字典",
+          "url": "http://127.0.0.1:18110/admin/#/dicts"
+        },
+        {
+          "id": "m_dicts_view1",
+          "title": "页面源码：数据字典",
+          "url": "atlas-lab/admin-ui/src/views/Dicts.vue"
+        },
+        {
+          "id": "m_dicts_src1",
+          "title": "后端实现：DictController.java",
+          "url": "atlas-lab/common-service/src/main/java/com/godw/atlas/commonsvc/DictController.java"
+        },
+        {
+          "id": "m_dicts_src2",
+          "title": "后端实现：DictClient.java",
+          "url": "atlas-lab/learn-service/src/main/java/com/godw/atlas/learn/client/DictClient.java"
+        }
+      ],
+      "icon": "database",
+      "collapsed": false
+    },
+    {
+      "id": "m_accounts",
+      "name": "账号管理",
+      "parentId": "dom_platform",
+      "capabilityIds": [
+        "cap_accounts_1"
+      ],
+      "description": "维护演示账号：新增、改名、改角色和班级、重置密码。",
+      "pageIds": [
+        "pg_admin_users"
+      ],
+      "docs": [
+        {
+          "id": "m_accounts_open1",
+          "title": "打开页面（本机运行时）：账号",
+          "url": "http://127.0.0.1:18110/admin/#/users"
+        },
+        {
+          "id": "m_accounts_view1",
+          "title": "页面源码：账号",
+          "url": "atlas-lab/admin-ui/src/views/Users.vue"
+        },
+        {
+          "id": "m_accounts_src1",
+          "title": "后端实现：UserController.java",
+          "url": "atlas-lab/common-service/src/main/java/com/godw/atlas/commonsvc/UserController.java"
+        }
+      ],
+      "icon": "briefcase",
+      "collapsed": false
+    }
+  ]
+}

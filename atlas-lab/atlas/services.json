@@ -1,0 +1,108 @@
+{
+  "kind": "services",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "svc_frontend",
+      "name": "业务前端（18180）",
+      "code": "frontend",
+      "repo": "https://github.com/353055619/zcode-plugins/tree/main/atlas-lab/frontend",
+      "moduleIds": [
+        "m_challenge_admin",
+        "m_ai_policy",
+        "m_challenge_hall",
+        "m_claim",
+        "m_diagnostic",
+        "m_today",
+        "m_project_overview",
+        "m_agent",
+        "m_sandbox",
+        "m_plans",
+        "m_submit",
+        "m_review",
+        "m_rubric",
+        "m_defense",
+        "m_defense_review",
+        "m_teaching_overview",
+        "m_misconceptions",
+        "m_intervention",
+        "m_students",
+        "m_profile",
+        "m_login",
+        "m_gateway",
+        "m_trace",
+        "m_dicts",
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "svc_gateway",
+      "name": "API 网关（18100）",
+      "code": "gateway",
+      "repo": "https://github.com/353055619/zcode-plugins/tree/main/atlas-lab/gateway",
+      "moduleIds": [
+        "m_gateway",
+        "m_trace"
+      ]
+    },
+    {
+      "id": "svc_common",
+      "name": "工服（18110）",
+      "code": "common-service",
+      "repo": "https://github.com/353055619/zcode-plugins/tree/main/atlas-lab/common-service",
+      "moduleIds": [
+        "m_gateway",
+        "m_login",
+        "m_dicts",
+        "m_accounts"
+      ]
+    },
+    {
+      "id": "svc_learn",
+      "name": "学习任务与智能协作（18120）",
+      "code": "learn-service",
+      "repo": "https://github.com/353055619/zcode-plugins/tree/main/atlas-lab/learn-service",
+      "moduleIds": [
+        "m_agent",
+        "m_challenge_admin",
+        "m_challenge_hall",
+        "m_submit",
+        "m_review",
+        "m_defense",
+        "m_students",
+        "m_misconceptions",
+        "m_diagnostic",
+        "m_intervention",
+        "m_plans",
+        "m_claim",
+        "m_today",
+        "m_project_overview",
+        "m_sandbox"
+      ]
+    },
+    {
+      "id": "svc_assess",
+      "name": "实践评估与能力档案（18130）",
+      "code": "assess-service",
+      "repo": "https://github.com/353055619/zcode-plugins/tree/main/atlas-lab/assess-service",
+      "moduleIds": [
+        "m_defense_review",
+        "m_profile",
+        "m_defense",
+        "m_diagnostic",
+        "m_project_overview",
+        "m_teaching_overview",
+        "m_misconceptions",
+        "m_intervention",
+        "m_ai_policy",
+        "m_agent",
+        "m_challenge_admin",
+        "m_claim",
+        "m_students",
+        "m_rubric",
+        "m_submit",
+        "m_review"
+      ]
+    }
+  ]
+}

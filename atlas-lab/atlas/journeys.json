@@ -1,0 +1,939 @@
+{
+  "kind": "journeys",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "j_publish_to_plan",
+      "name": "从教师发布挑战到学生拿到学习计划",
+      "goal": "教师发布一个挑战，学生领取并完成起点诊断，学习计划落到今日任务。",
+      "roles": [
+        {
+          "id": "j_publish_to_plan_role1",
+          "name": "教师",
+          "icon": "teacher"
+        },
+        {
+          "id": "j_publish_to_plan_role2",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_publish_to_plan_role3",
+          "name": "平台",
+          "icon": "system"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_publish_to_plan_phase1",
+          "name": "发布挑战"
+        },
+        {
+          "id": "j_publish_to_plan_phase2",
+          "name": "浏览领取"
+        },
+        {
+          "id": "j_publish_to_plan_phase3",
+          "name": "起点诊断"
+        },
+        {
+          "id": "j_publish_to_plan_phase4",
+          "name": "学习计划"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_publish_to_plan_step1",
+          "moduleId": "m_challenge_admin",
+          "roleId": "j_publish_to_plan_role1",
+          "phaseId": "j_publish_to_plan_phase1",
+          "title": "新建并发布挑战",
+          "action": "填写背景、目标和难度，选好评价量规，发布到挑战大厅。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step2",
+          "moduleId": "m_ai_policy",
+          "roleId": "j_publish_to_plan_role1",
+          "phaseId": "j_publish_to_plan_phase1",
+          "title": "设定 AI 使用边界",
+          "action": "决定这个挑战里哪些 Agent 可用、最多委托几次。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step3",
+          "moduleId": "m_rubric",
+          "roleId": "j_publish_to_plan_role1",
+          "phaseId": "j_publish_to_plan_phase1",
+          "title": "发布评价量规",
+          "action": "挑战关联的量规必须已发布，否则挑战不能发布。系统已预置一份可直接使用。",
+          "note": "",
+          "kind": "system",
+          "optional": true
+        },
+        {
+          "id": "j_publish_to_plan_step4",
+          "moduleId": "m_challenge_hall",
+          "roleId": "j_publish_to_plan_role2",
+          "phaseId": "j_publish_to_plan_phase2",
+          "title": "在挑战大厅找到它",
+          "action": "按主题浏览已发布的挑战，看背景、目标和情境。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step5",
+          "moduleId": "m_claim",
+          "roleId": "j_publish_to_plan_role2",
+          "phaseId": "j_publish_to_plan_phase2",
+          "title": "领取挑战",
+          "action": "在挑战详情页领取。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step6",
+          "moduleId": "m_claim",
+          "roleId": "j_publish_to_plan_role3",
+          "phaseId": "j_publish_to_plan_phase2",
+          "title": "生成项目与起点诊断",
+          "action": "领取的同时生成起点诊断和项目，项目进入「诊断中」。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step7",
+          "moduleId": "m_diagnostic",
+          "roleId": "j_publish_to_plan_role2",
+          "phaseId": "j_publish_to_plan_phase3",
+          "title": "答 5 道起点题",
+          "action": "全部答完后提交。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step8",
+          "moduleId": "m_diagnostic",
+          "roleId": "j_publish_to_plan_role3",
+          "phaseId": "j_publish_to_plan_phase3",
+          "title": "按薄弱维度生成学习计划",
+          "action": "给出四个维度的起点得分和小结，计划项变成任务。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_publish_to_plan_step9",
+          "moduleId": "m_today",
+          "roleId": "j_publish_to_plan_role2",
+          "phaseId": "j_publish_to_plan_phase4",
+          "title": "任务出现在今日任务",
+          "action": "学习计划的任务进入今日任务，按顺序推进。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        }
+      ],
+      "connections": []
+    },
+    {
+      "id": "j_hypothesis_verdict",
+      "name": "从提出假设到裁决 Agent 建议",
+      "goal": "学生写下假设，委托三个 Agent，用沙盘证据驳回站不住的建议。",
+      "roles": [
+        {
+          "id": "j_hypothesis_verdict_role1",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_hypothesis_verdict_role2",
+          "name": "Agent 团队",
+          "icon": "external"
+        },
+        {
+          "id": "j_hypothesis_verdict_role3",
+          "name": "平台",
+          "icon": "system"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_hypothesis_verdict_phase1",
+          "name": "提出假设"
+        },
+        {
+          "id": "j_hypothesis_verdict_phase2",
+          "name": "委托分析"
+        },
+        {
+          "id": "j_hypothesis_verdict_phase3",
+          "name": "寻优与验证"
+        },
+        {
+          "id": "j_hypothesis_verdict_phase4",
+          "name": "裁决"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_hypothesis_verdict_step1",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase1",
+          "title": "写一条假设",
+          "action": "写下可度量的假设：带指标和目标值。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step2",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase2",
+          "title": "委托研究员分析假设",
+          "action": "点「分析我的假设」。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step3",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase2",
+          "title": "委托质疑者质疑假设",
+          "action": "点「质疑这条假设」。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step4",
+          "moduleId": "m_ai_policy",
+          "roleId": "j_hypothesis_verdict_role3",
+          "phaseId": "j_hypothesis_verdict_phase2",
+          "title": "检查 AI 使用边界",
+          "action": "每次委托前核对：答辩中、该 Agent 被关闭、委托次数用完，都会被拒绝。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step5",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase3",
+          "title": "委托策略师方案寻优",
+          "action": "点「方案寻优」，得到一组建议参数。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step6",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role2",
+          "phaseId": "j_hypothesis_verdict_phase3",
+          "title": "给出分析、质疑与建议",
+          "action": "结论由本地规则和真实沙盘计算生成，每条依据可点开核对。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step7",
+          "moduleId": "m_sandbox",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase3",
+          "title": "在突发情境运行策略师方案",
+          "action": "把策略师的参数放到突发情境里跑一次，拿到证据。",
+          "note": "",
+          "kind": "system",
+          "optional": true
+        },
+        {
+          "id": "j_hypothesis_verdict_step8",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase4",
+          "title": "附证据驳回",
+          "action": "回到裁决，写明理由并附上这次运行作为证据，驳回策略师。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_hypothesis_verdict_step9",
+          "moduleId": "m_agent",
+          "roleId": "j_hypothesis_verdict_role1",
+          "phaseId": "j_hypothesis_verdict_phase4",
+          "title": "直接采纳",
+          "action": "另一条路：不看证据直接采纳，会被识别为「未验证即采纳」误区，见旅程「从发现误区到微任务干预」。",
+          "note": "",
+          "kind": "system",
+          "optional": true
+        }
+      ],
+      "connections": [
+        {
+          "id": "j_hypothesis_verdict_conn1",
+          "from": "j_hypothesis_verdict_step6",
+          "to": "j_hypothesis_verdict_step7",
+          "kind": "optional",
+          "label": "先验证"
+        },
+        {
+          "id": "j_hypothesis_verdict_conn2",
+          "from": "j_hypothesis_verdict_step7",
+          "to": "j_hypothesis_verdict_step8",
+          "kind": "optional",
+          "label": "作为证据"
+        },
+        {
+          "id": "j_hypothesis_verdict_conn3",
+          "from": "j_hypothesis_verdict_step6",
+          "to": "j_hypothesis_verdict_step9",
+          "kind": "optional",
+          "label": "直接采纳"
+        }
+      ]
+    },
+    {
+      "id": "j_sandbox_plans",
+      "name": "从沙盘实验到方案对比",
+      "goal": "在沙盘里看清浪费、排队、成本的此消彼长，存出两版方案并对比。",
+      "roles": [
+        {
+          "id": "j_sandbox_plans_role1",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_sandbox_plans_role2",
+          "name": "平台",
+          "icon": "system"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_sandbox_plans_phase1",
+          "name": "沙盘实验"
+        },
+        {
+          "id": "j_sandbox_plans_phase2",
+          "name": "存出第一版"
+        },
+        {
+          "id": "j_sandbox_plans_phase3",
+          "name": "调整重存"
+        },
+        {
+          "id": "j_sandbox_plans_phase4",
+          "name": "对比方案"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_sandbox_plans_step1",
+          "moduleId": "m_sandbox",
+          "roleId": "j_sandbox_plans_role1",
+          "phaseId": "j_sandbox_plans_phase1",
+          "title": "调参数运行沙盘",
+          "action": "调参数，看浪费、排队、成本怎么联动。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_sandbox_plans_step2",
+          "moduleId": "m_plans",
+          "roleId": "j_sandbox_plans_role1",
+          "phaseId": "j_sandbox_plans_phase2",
+          "title": "存为方案 v1",
+          "action": "写清方案说明和依据。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_sandbox_plans_step3",
+          "moduleId": "m_plans",
+          "roleId": "j_sandbox_plans_role2",
+          "phaseId": "j_sandbox_plans_phase2",
+          "title": "三个情境检查约束",
+          "action": "保存时服务端在三个情境下跑一遍，指出哪些约束没过、哪些情境还没跑过。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_sandbox_plans_step4",
+          "moduleId": "m_sandbox",
+          "roleId": "j_sandbox_plans_role1",
+          "phaseId": "j_sandbox_plans_phase3",
+          "title": "调好参数再跑",
+          "action": "针对没过的情境调整参数，重新运行。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_sandbox_plans_step5",
+          "moduleId": "m_plans",
+          "roleId": "j_sandbox_plans_role1",
+          "phaseId": "j_sandbox_plans_phase3",
+          "title": "存为方案 v2",
+          "action": "必须写修订原因：上一版哪里不行、改了什么。v2 成为当前方案。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_sandbox_plans_step6",
+          "moduleId": "m_plans",
+          "roleId": "j_sandbox_plans_role1",
+          "phaseId": "j_sandbox_plans_phase4",
+          "title": "并排对比两版",
+          "action": "两版在三个情境下的指标并排对比。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        }
+      ],
+      "connections": []
+    },
+    {
+      "id": "j_submit_review",
+      "name": "从提交作品到评审通过",
+      "goal": "学生附证据提交作品；教师退回后学生修订重交，教师复核通过。",
+      "roles": [
+        {
+          "id": "j_submit_review_role1",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_submit_review_role2",
+          "name": "教师",
+          "icon": "teacher"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_submit_review_phase1",
+          "name": "提交作品"
+        },
+        {
+          "id": "j_submit_review_phase2",
+          "name": "教师评审"
+        },
+        {
+          "id": "j_submit_review_phase3",
+          "name": "修改重交"
+        },
+        {
+          "id": "j_submit_review_phase4",
+          "name": "复核通过"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_submit_review_step1",
+          "moduleId": "m_submit",
+          "roleId": "j_submit_review_role1",
+          "phaseId": "j_submit_review_phase1",
+          "title": "附运行证据提交作品",
+          "action": "选当前方案版本，附上至少一条该版本的沙盘运行。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step2",
+          "moduleId": "m_review",
+          "roleId": "j_submit_review_role2",
+          "phaseId": "j_submit_review_phase2",
+          "title": "查看待评审作品",
+          "action": "看方案、证据和关键判断。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step3",
+          "moduleId": "m_today",
+          "roleId": "j_submit_review_role1",
+          "phaseId": "j_submit_review_phase3",
+          "title": "收到修改任务",
+          "action": "作品被退回，今日任务出现修改任务，能看到教师的意见。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step4",
+          "moduleId": "m_plans",
+          "roleId": "j_submit_review_role1",
+          "phaseId": "j_submit_review_phase3",
+          "title": "修订方案",
+          "action": "在方案版本里修订，存出新版本。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step5",
+          "moduleId": "m_submit",
+          "roleId": "j_submit_review_role1",
+          "phaseId": "j_submit_review_phase3",
+          "title": "重新提交",
+          "action": "用新版本重新提交作品。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step6",
+          "moduleId": "m_review",
+          "roleId": "j_submit_review_role2",
+          "phaseId": "j_submit_review_phase4",
+          "title": "复核通过",
+          "action": "教师通过，项目进入「评审通过」，可以开始答辩。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_submit_review_step7",
+          "moduleId": "m_review",
+          "roleId": "j_submit_review_role2",
+          "phaseId": "j_submit_review_phase2",
+          "title": "直接通过",
+          "action": "作品没有问题时一次通过，无需修改。",
+          "note": "",
+          "kind": "system",
+          "optional": true
+        }
+      ],
+      "connections": [
+        {
+          "id": "j_submit_review_conn1",
+          "from": "j_submit_review_step2",
+          "to": "j_submit_review_step3",
+          "kind": "return",
+          "label": "退回修改"
+        },
+        {
+          "id": "j_submit_review_conn2",
+          "from": "j_submit_review_step2",
+          "to": "j_submit_review_step7",
+          "kind": "pass",
+          "label": "通过"
+        },
+        {
+          "id": "j_submit_review_conn3",
+          "from": "j_submit_review_step5",
+          "to": "j_submit_review_step2",
+          "kind": "return",
+          "label": "重交再审"
+        }
+      ]
+    },
+    {
+      "id": "j_misconception_micro",
+      "name": "从发现误区到微任务干预",
+      "goal": "教师从共性误区里发现问题，下发微任务，学生完成后看到变化。",
+      "roles": [
+        {
+          "id": "j_misconception_micro_role1",
+          "name": "教师",
+          "icon": "teacher"
+        },
+        {
+          "id": "j_misconception_micro_role2",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_misconception_micro_role3",
+          "name": "平台",
+          "icon": "system"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_misconception_micro_phase1",
+          "name": "发现误区"
+        },
+        {
+          "id": "j_misconception_micro_phase2",
+          "name": "发起干预"
+        },
+        {
+          "id": "j_misconception_micro_phase3",
+          "name": "完成微任务"
+        },
+        {
+          "id": "j_misconception_micro_phase4",
+          "name": "查看变化"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_misconception_micro_step1",
+          "moduleId": "m_misconceptions",
+          "roleId": "j_misconception_micro_role3",
+          "phaseId": "j_misconception_micro_phase1",
+          "title": "识别共性误区",
+          "action": "从学生的关键判断里识别五类误区，按班级汇总。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step2",
+          "moduleId": "m_misconceptions",
+          "roleId": "j_misconception_micro_role1",
+          "phaseId": "j_misconception_micro_phase1",
+          "title": "在误区下看到学生",
+          "action": "学情与误区页，某个误区下列出学生名单。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step3",
+          "moduleId": "m_intervention",
+          "roleId": "j_misconception_micro_role1",
+          "phaseId": "j_misconception_micro_phase2",
+          "title": "发起针对性微任务",
+          "action": "从模板生成微任务，选择学生，下发。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step4",
+          "moduleId": "m_intervention",
+          "roleId": "j_misconception_micro_role3",
+          "phaseId": "j_misconception_micro_phase3",
+          "title": "微任务进入今日任务",
+          "action": "微任务出现在学生的今日任务里。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step5",
+          "moduleId": "m_intervention",
+          "roleId": "j_misconception_micro_role2",
+          "phaseId": "j_misconception_micro_phase3",
+          "title": "完成微任务",
+          "action": "在今日任务里打开作答，答对才算完成。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step6",
+          "moduleId": "m_intervention",
+          "roleId": "j_misconception_micro_role1",
+          "phaseId": "j_misconception_micro_phase4",
+          "title": "看干预前 / 现在",
+          "action": "回到同一页，对比干预前后的判断表现。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_misconception_micro_step7",
+          "moduleId": "m_intervention",
+          "roleId": "j_misconception_micro_role1",
+          "phaseId": "j_misconception_micro_phase4",
+          "title": "结束干预",
+          "action": "确认改善后结束这次干预。",
+          "note": "",
+          "kind": "system",
+          "optional": true
+        }
+      ],
+      "connections": []
+    },
+    {
+      "id": "j_defense_credential",
+      "name": "关闭 AI 的新情境答辩与凭证签发",
+      "goal": "学生关掉 AI，在没见过的情境里证明能力留下来了；教师复核并签发能力凭证。",
+      "roles": [
+        {
+          "id": "j_defense_credential_role1",
+          "name": "学生",
+          "icon": "student"
+        },
+        {
+          "id": "j_defense_credential_role2",
+          "name": "平台",
+          "icon": "system"
+        },
+        {
+          "id": "j_defense_credential_role3",
+          "name": "教师",
+          "icon": "teacher"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_defense_credential_phase1",
+          "name": "开启答辩"
+        },
+        {
+          "id": "j_defense_credential_phase2",
+          "name": "独立作答"
+        },
+        {
+          "id": "j_defense_credential_phase3",
+          "name": "自动评分"
+        },
+        {
+          "id": "j_defense_credential_phase4",
+          "name": "复核签发"
+        },
+        {
+          "id": "j_defense_credential_phase5",
+          "name": "查看凭证"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_defense_credential_step1",
+          "moduleId": "m_defense",
+          "roleId": "j_defense_credential_role1",
+          "phaseId": "j_defense_credential_phase1",
+          "title": "开始答辩",
+          "action": "作品评审通过后，在「提交与答辩」里开始答辩。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step2",
+          "moduleId": "m_defense",
+          "roleId": "j_defense_credential_role2",
+          "phaseId": "j_defense_credential_phase1",
+          "title": "关闭 AI 辅助",
+          "action": "之后委托按钮变灰，绕过界面直接请求也会被拒绝。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step3",
+          "moduleId": "m_defense",
+          "roleId": "j_defense_credential_role1",
+          "phaseId": "j_defense_credential_phase2",
+          "title": "在新情境里作答并提交",
+          "action": "题目来自没见过的情境。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step4",
+          "moduleId": "m_rubric",
+          "roleId": "j_defense_credential_role2",
+          "phaseId": "j_defense_credential_phase3",
+          "title": "按量规逐维评分",
+          "action": "本地评分器按量规给出四个维度的得分和等级。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step5",
+          "moduleId": "m_defense_review",
+          "roleId": "j_defense_credential_role3",
+          "phaseId": "j_defense_credential_phase4",
+          "title": "逐维调整后签发",
+          "action": "在答辩评审里核对评分，可逐维调整后签发。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step6",
+          "moduleId": "m_defense_review",
+          "roleId": "j_defense_credential_role2",
+          "phaseId": "j_defense_credential_phase4",
+          "title": "生成能力凭证",
+          "action": "凭证带编号，任何人可凭编号核验。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_defense_credential_step7",
+          "moduleId": "m_profile",
+          "roleId": "j_defense_credential_role1",
+          "phaseId": "j_defense_credential_phase5",
+          "title": "在能力档案看到凭证",
+          "action": "能力档案里出现凭证，项目进入「已签发」。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        }
+      ],
+      "connections": []
+    },
+    {
+      "id": "j_ops_route_dict",
+      "name": "从工服改配置到网关生效",
+      "goal": "管理员在工服控制台新增并停用一条路由、新增并停用一个字典项，看网关和学习服务如何生效。",
+      "roles": [
+        {
+          "id": "j_ops_route_dict_role1",
+          "name": "管理员",
+          "icon": "admin"
+        },
+        {
+          "id": "j_ops_route_dict_role2",
+          "name": "网关",
+          "icon": "system"
+        },
+        {
+          "id": "j_ops_route_dict_role3",
+          "name": "教师",
+          "icon": "teacher"
+        }
+      ],
+      "phases": [
+        {
+          "id": "j_ops_route_dict_phase1",
+          "name": "新增路由"
+        },
+        {
+          "id": "j_ops_route_dict_phase2",
+          "name": "网关生效"
+        },
+        {
+          "id": "j_ops_route_dict_phase3",
+          "name": "停用路由"
+        },
+        {
+          "id": "j_ops_route_dict_phase4",
+          "name": "维护字典"
+        }
+      ],
+      "steps": [
+        {
+          "id": "j_ops_route_dict_step1",
+          "moduleId": "m_gateway",
+          "roleId": "j_ops_route_dict_role1",
+          "phaseId": "j_ops_route_dict_phase1",
+          "title": "新增一条路由",
+          "action": "在路由表里新增前缀和目标服务，路由版本号递增。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step2",
+          "moduleId": "m_gateway",
+          "roleId": "j_ops_route_dict_role2",
+          "phaseId": "j_ops_route_dict_phase2",
+          "title": "拉取最新路由表",
+          "action": "网关每 5 秒去工服拉路由表；也可以在路由表页手动刷新。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step3",
+          "moduleId": "m_gateway",
+          "roleId": "j_ops_route_dict_role2",
+          "phaseId": "j_ops_route_dict_phase2",
+          "title": "按最长前缀转发",
+          "action": "新前缀的请求经网关去掉前缀后转发到目标服务；路由匹配测试能看命中哪条。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step4",
+          "moduleId": "m_gateway",
+          "roleId": "j_ops_route_dict_role1",
+          "phaseId": "j_ops_route_dict_phase3",
+          "title": "停用路由",
+          "action": "停用后版本号再次递增。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step5",
+          "moduleId": "m_gateway",
+          "roleId": "j_ops_route_dict_role2",
+          "phaseId": "j_ops_route_dict_phase3",
+          "title": "不再转发该前缀",
+          "action": "5 秒内，该前缀的请求不再被转发。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step6",
+          "moduleId": "m_dicts",
+          "roleId": "j_ops_route_dict_role1",
+          "phaseId": "j_ops_route_dict_phase4",
+          "title": "新增字典项",
+          "action": "例如给挑战难度加一档。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step7",
+          "moduleId": "m_challenge_admin",
+          "roleId": "j_ops_route_dict_role3",
+          "phaseId": "j_ops_route_dict_phase4",
+          "title": "教师可以选它",
+          "action": "最多 30 秒后，教师在挑战里可以选这个新选项。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step8",
+          "moduleId": "m_dicts",
+          "roleId": "j_ops_route_dict_role1",
+          "phaseId": "j_ops_route_dict_phase4",
+          "title": "停用字典项",
+          "action": "不再允许使用的选项停用掉。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        },
+        {
+          "id": "j_ops_route_dict_step9",
+          "moduleId": "m_dicts",
+          "roleId": "j_ops_route_dict_role2",
+          "phaseId": "j_ops_route_dict_phase4",
+          "title": "学习服务拒绝已停用项",
+          "action": "学习服务的字典缓存最多 30 秒，之后拒绝使用已停用的字典项。",
+          "note": "",
+          "kind": "system",
+          "optional": false
+        }
+      ],
+      "connections": []
+    }
+  ]
+}
