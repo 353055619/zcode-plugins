@@ -1,0 +1,29 @@
+[
+  {
+    "name": "查询个人学习记录",
+    "platform": "API Gateway",
+    "type": "人机接口",
+    "provider": "SETW",
+    "method": "GET",
+    "path": "/api/learning/records",
+    "yaml": ""
+  },
+  {
+    "name": "同步实验任务",
+    "platform": "API Gateway",
+    "type": "机器接口",
+    "provider": "LAB",
+    "method": "POST",
+    "path": "/api/labs/tasks",
+    "yaml": ""
+  },
+  {
+    "name": "查询组织信息",
+    "platform": "API Mall",
+    "type": "机器接口",
+    "provider": "ORG",
+    "method": "GET",
+    "path": "/organization/v1/groups/{id}",
+    "yaml": ""
+  }
+]

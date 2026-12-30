@@ -7,7 +7,8 @@
 - `plugins/<name>/`：可直接安装的插件产物，含清单、构建结果和说明。
 - `ui-plugins/<name>/`：插件源码。修改后在仓库根目录运行 `pnpm build`，产物同步到 `plugins/<name>/`。
 - `scripts/`：`validate.py` 检查插件能否安装，`build_dist.py` 检查并打包到 `out/`。
-- `atlas-prototype/`：业务能力版图的交互原型，作为设计对照，不参与插件构建。
+- `atlas-prototype/`：业务能力版图的交互原型，作为设计对照，不参与插件构建。其中的 4A 架构看板可以从 Excalidraw 图稿同步「架构图」视图，见 [atlas-prototype/architecture/README.md](atlas-prototype/architecture/README.md)。
+- `.agents/skills/diagram-to-atlas/`：把 Excalidraw 架构图转换成上述看板数据的 Skill，ZCode 在本仓库里自动发现。
 - `atlas-lab/`：独立运行的实验系统「第二课堂之外 · 未来学习工坊」（Spring Boot 微服务加两个前端），有自己的构建和启动方式，见 [atlas-lab/README.md](atlas-lab/README.md)。
 
 已收录：业务能力版图工作台（business-atlas）——功能版图、用户旅程，以及模块、微服务、接口之间的双向反查，详见 [plugins/business-atlas/README.md](plugins/business-atlas/README.md)。

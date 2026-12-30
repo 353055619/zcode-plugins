@@ -1,3 +1,4 @@
+import { deploymentConfig } from "./config.js";
 import {
   Blocks,
   Workflow,
@@ -42,10 +43,10 @@ export const areas = [
     "应用",
     Workflow,
     "#2564d6",
-    ["应用架构", "接口调用", "代码仓库", "服务依赖"],
+    ["应用架构", "接口调用", "开发者视图", "服务依赖", "页面挂载"],
   ],
   ["数据", Database, "#008475", ["数据实体", "数据表"]],
-  ["技术", Server, "#ba5916", ["部署拓扑", "技术组件", "环境路由"]],
+  ["技术", Server, "#ba5916", ["部署拓扑", "技术组件", "接口清单"]],
   ["场景", ScanLine, "#8337cc", ["跨层追溯"]],
 ];
 export const nodes = {},
@@ -256,36 +257,9 @@ const actions = [
     11,
   ],
 ];
-export const serviceNames = [
-    "学习协作服务",
-    "实践评估服务",
-    "公共服务",
-    "智能体服务",
-    "沙盘服务",
-    "认证签发服务",
-    "文件服务",
-    "消息服务",
-    "身份服务",
-    "学情服务",
-    "实验调度服务",
-    "课程服务",
-    "教务集成服务",
-  ],
-  codes = [
-    "learning",
-    "assessment",
-    "common",
-    "agent",
-    "simulation",
-    "credential",
-    "asset",
-    "message",
-    "identity",
-    "analytics",
-    "compute",
-    "course",
-    "campus",
-  ];
+export const { serviceNames, zones, units, layers, web, access } =
+  deploymentConfig;
+export const codes = serviceNames.map((n) => n.toLowerCase().replace(" ", "-"));
 lanes.push(
   ["校园与课程", GraduationCap, "#4361c9"],
   ["资源与实验", Cloud, "#077b91"],
@@ -298,41 +272,112 @@ actions[11][6] = 5;
   put("web" + i, n, "Vue 3 · " + (i ? "教师" : "学生"), Monitor, 1),
 );
 put("gw", "API 网关", "统一入口 · 路由转发", Waypoints, 1);
-put("ing", "入口代理", "Ingress · HTTPS", Cloud, 3);
+put("ing", access.ing, "用户入口", Monitor, 3);
+put("albF", access.albF, "静态资源", Network, 3);
+put("albB", access.albB, "按 APP ID 分发", Network, 3);
+export const unitFor = (s) => units.findIndex((u) => u.services.includes(s));
+units.forEach((u, i) => put("unit" + i, u.id + " Gateway", u.id, Waypoints, 3));
+export const mainHost = "developer.huawei.com";
+put("siteRoot", "开发者门户", mainHost, Cloud, 1, 4);
+put("siteTalent", "Talent 人才站", mainHost + "/cn/talent", Cloud, 1, 4);
+put("sitePartner", "合作方门户", "partner.example", Cloud, 1, 4);
+put("owner0", "Talent 前端", "本团队 · talent-web", CodeXml, 1, 4);
+put("owner1", "实验平台前端", "实验团队 · lab-web", CodeXml, 1, 4);
+put("owner2", "课程中心前端", "课程团队 · course-web", CodeXml, 1, 4);
+lanes.forEach(([name, icon], i) =>
+  put("domain" + i, name, "业务域", icon, 1, 4),
+);
+const slugs =
+  "publish challenge diagnose plan notes workspace sandbox compare submit review defense credentials login courses classes schedule upload search labs archive analytics alerts notifications credits".split(
+    " ",
+  );
+export const mounts = actions.map((_, i) => {
+  const owner = [6, 18].includes(i)
+    ? "owner1"
+    : [13, 15].includes(i)
+      ? "owner2"
+      : "owner0";
+  const sites =
+    i === 11
+      ? ["siteRoot", "siteTalent"]
+      : i === 1
+        ? ["siteRoot"]
+        : i === 8
+          ? ["sitePartner"]
+          : ["siteTalent"];
+  return {
+    page: "page" + i,
+    domain: "domain" + Math.floor(i / 4),
+    owner,
+    sites,
+    paths: sites.map((id) => nodes[id].sub + "/" + slugs[i]),
+  };
+});
 put("vue", "Vue 3", "前端框架", CodeXml, 3, 1);
-put("java", "Java 21", "应用运行时", Box, 3, 1);
+put("java", "Java", "版本见开发者视图", Box, 3, 1);
 put("sql", "PostgreSQL", "持久化存储", HardDrive, 3, 1);
 put("ng", "Nginx", "静态资源与代理", Network, 3, 1);
 put("k8s", "Kubernetes", "容器编排", Container, 3, 1);
-put("uiRepo", "学习门户", "learning-web", FolderGit2, 1, 2);
-put("gatewayRepo", "网关工程", "api-gateway", FolderGit2, 1, 2);
-put("front", "门户实例", "web · 2 副本", Container, 3);
-put("proxy", "网关实例", "gateway · 2 副本", Container, 3);
+export const { modules, repos } = deploymentConfig;
+for (const repo of repos.values())
+  put(
+    repo.id,
+    repo.name,
+    repo.branch + " · " + repo.members.length + " 个模块",
+    FolderGit2,
+    1,
+    2,
+  );
+export function stackFields({ language, runtime, framework, build }) {
+  return [language, runtime, framework, build];
+}
+for (const m of modules.values()) {
+  const [language, runtime, framework, build] = stackFields(m.profile);
+  m.components = stackFields(m.profile).map((value, i) => {
+    const id = "component:" + i + ":" + value;
+    if (!nodes[id]) {
+      put(
+        id,
+        value,
+        ["开发语言", "运行时", "框架", "构建工具"][i],
+        CodeXml,
+        1,
+        2,
+      );
+      nodes[id].targets = [];
+    }
+    nodes[id].targets.push(m.id);
+    return id;
+  });
+  put(
+    "stack:" + m.id,
+    language + " · " + runtime,
+    framework + " · " + build,
+    CodeXml,
+    1,
+    2,
+  );
+}
+for (const n of web) put(n.id, n.name, zones[n.zone], FolderGit2, 3);
+put("proxy", access.proxy, "gateway · 2 副本", Container, 3);
 for (let i = 0; i < codes.length; i++) {
   put("svc" + i, serviceNames[i], codes[i] + "-service", Box, 1);
-  put("repo" + i, serviceNames[i], codes[i] + "-service", FolderGit2, 1, 2);
   put(
     "pod" + i,
-    serviceNames[i].replace("服务", "") + "实例",
+    serviceNames[i],
     codes[i] + " · " + (i === 2 ? 1 : 2) + " 副本",
     Container,
     3,
   );
   put(
     "db" + i,
-    serviceNames[i].replace("服务", "库"),
+    codes[i].replace("-", "_") + "_db",
     codes[i] + "_db",
     Database,
     2,
     1,
   );
-  put(
-    "store" + i,
-    serviceNames[i].replace("服务", "数据卷"),
-    codes[i] + "-pvc",
-    HardDrive,
-    3,
-  );
+  put("store" + i, codes[i] + "-pvc", codes[i] + "-pvc", HardDrive, 3);
 }
 [
   ["教学挑战", "challenge"],
@@ -356,6 +401,22 @@ for (let i = 0; i < codes.length; i++) {
   put("tbl" + i, n + "表", c, Table2, 2, 1);
 });
 put("proof", "获取研究证据", "GET /evidence", CodeXml, 1, 1);
+put(
+  "setDict",
+  units[unitFor(13)].id + " Settings",
+  "GET /" + units[unitFor(13)].id.toLowerCase() + "/config",
+  CodeXml,
+  1,
+  1,
+);
+put(
+  "labDict",
+  units[unitFor(14)].id + " Settings",
+  "GET /" + units[unitFor(14)].id.toLowerCase() + "/config",
+  CodeXml,
+  1,
+  1,
+);
 put("dict", "读取字典", "GET /dicts", CodeXml, 1, 1);
 put("notify", "发送通知", "POST /notifications", Send, 1, 1);
 function record(i, api, s, e, usage) {
@@ -369,9 +430,6 @@ function record(i, api, s, e, usage) {
     "ent" + e,
     "tbl" + e,
     "db" + s,
-    "uiRepo",
-    "gatewayRepo",
-    "repo" + s,
     "ing",
     "front",
     "proxy",
@@ -389,9 +447,11 @@ function record(i, api, s, e, usage) {
 }
 actions.forEach(([name, desc, icon, actor, page, api, s, e], i) => {
   put("b" + i, name, desc, icon, 0);
-  put("page" + i, page, actor + "端", Monitor, 4);
+  put("page" + i, page, actor + "端", Monitor, 1, 4);
   put("api" + i, name, api, CodeXml, 1, 1);
   record(i, "api" + i, s, e, api.startsWith("GET") ? "读取" : "写入");
+  if ([0, 1, 3].includes(i)) record(i, "setDict", 13, 6, "读取");
+  if ([5, 6, 18].includes(i)) record(i, "labDict", 14, 6, "读取");
   if ([0, 1, 6].includes(i)) record(i, "dict", 2, 6, "读取");
   if ([0, 8, 9, 11].includes(i)) record(i, "notify", 7, 7, "写入");
   if (i === 8) {
@@ -411,10 +471,23 @@ export const flows = [
 export const byRows = (id, rows) =>
   nodes[id].rows.some((r) => rows.includes(r));
 export const traceRows = (ids) => [
-  ...new Set(ids.flatMap((id) => nodes[id].rows)),
+  ...new Set(
+    ids.flatMap((id) => {
+      if (!id.startsWith("stack:")) return nodes[id].rows;
+      const { stack } = modules.get(id.slice(6));
+      return [...modules.values()]
+        .filter((m) => m.stack === stack)
+        .flatMap((m) => nodes["stack:" + m.id].rows);
+    }),
+  ),
 ];
-export const byPrefix = (prefix, rows) =>
-  Object.keys(nodes).filter((id) => id.startsWith(prefix) && byRows(id, rows));
+export const byPrefix = (prefix, rows) => {
+  const selected = new Set(rows);
+  return Object.keys(nodes).filter(
+    (id) =>
+      id.startsWith(prefix) && nodes[id].rows.some((r) => selected.has(r)),
+  );
+};
 export const lookup = (i) => actions[i][3];
 
 export const envs = ["DEV", "SIT", "PROD"];
@@ -431,23 +504,17 @@ export const profile = (env) => {
     k,
   };
 };
-export const versions = (s, env) => {
-  const { k, ns } = profile(env);
+export function workload(id, env) {
+  const v = deploymentConfig.workloads[id.replace(/^pod/, "svc")][env];
+  const { ns, cluster } = profile(env);
   return {
-    image:
-      "v" +
-      (2 + (s % 3)) +
-      "." +
-      (8 - k) +
-      "." +
-      ((s % 5) + 1) +
-      (k === 0 ? "-dev" : k === 1 ? "-rc" : ""),
-    replicas:
-      k === 0 ? 1 : k === 1 ? 2 : [6, 8, 4, 10, 8, 3, 4, 6, 5, 4, 3, 6, 3][s],
-    host: codes[s] + "-service." + ns + ".svc.cluster.local",
-    route: "/api/" + codes[s] + "/**",
+    ...v,
+    ns,
+    cluster,
+    host: v.code + "-service." + ns + ".svc.cluster.local",
   };
-};
+}
+export const versions = (s, env) => workload("svc" + s, env);
 export const types = {
   svc: ["微服务", "#3064d7", Box],
   mw: ["中间件", "#087f72", Database],
@@ -474,7 +541,7 @@ for (const [id, [type, name, desc]] of Object.entries(deps)) {
   put(id, name, desc, types[type][2], 1, 3);
   nodes[id].kind = type;
 }
-export const common = [2, 6, 7, 8, 12];
+export const common = [2, 6, 7, 8, 12, 13, 14];
 export const serviceIds = codes.map((_, i) => "svc" + i);
 for (const [s, id] of serviceIds.entries()) {
   nodes[id].kind = "svc";
@@ -487,7 +554,10 @@ export function graphFor(env) {
   const k = profile(env).k;
   const graph = [
     ["svc0", "svc8", "HTTP"],
-    ["svc0", "svc2", "gRPC"],
+    ["svc0", "svc13", "gRPC"],
+    ["svc13", "redis", "缓存"],
+    ["svc14", "audit", "SDK"],
+    ["svc3", "svc14", "HTTP"],
     ["svc0", "redis", "缓存"],
     ["svc1", "svc6", "HTTP"],
     ["svc1", "svc7", "事件"],
@@ -495,7 +565,7 @@ export function graphFor(env) {
     ["svc3", "svc6", "HTTP"],
     ["svc3", "vector", "检索"],
     ["svc3", "ai", "HTTPS"],
-    ["svc4", "svc2", "gRPC"],
+    ["svc4", "svc14", "gRPC"],
     ["svc4", "mq", "发布"],
     ["svc5", "svc8", "HTTP"],
     ["svc5", "sign", "SDK"],
@@ -535,19 +605,39 @@ export function graphFor(env) {
   if (!k) graph.push(["svc4", "redis", "缓存"]);
   return graph;
 }
+// Documentation-only addresses. No credential is retrieved from a real system.
+export function database(s, env) {
+  const k = envs.indexOf(env),
+    name = nodes["db" + s].name;
+  const host = ["192.0.2.", "198.51.100.", "203.0.113."][k] + (20 + s);
+  const address = host + ":5432",
+    user = codes[s].replace("-", "_") + "_" + env.toLowerCase();
+  return {
+    name,
+    address,
+    host,
+    port: 5432,
+    user,
+    engine: "PostgreSQL 16",
+    url: "jdbc:postgresql://" + address + "/" + name,
+    password: "DEMO_ONLY_" + env + "_" + (s + 1),
+  };
+}
 export function applyEnv(env) {
   currentEnv = env;
   const { k, cluster, ns, admin, portal, gateway } = profile(env);
   for (const n of Object.values(nodes)) n.rows = [];
   nodes.web0.sub = portal;
   nodes.web1.sub = admin;
-  nodes.ing.sub = gateway;
+  nodes.ing.sub = "HTTPS";
   nodes.gw.sub = gateway;
   nodes.k8s.sub = cluster;
-  nodes.front.sub = "web · " + [1, 2, 6][k] + " 副本";
-  nodes.proxy.sub = "gateway · " + [1, 2, 8][k] + " 副本";
+  for (const n of web) nodes[n.id].sub = zones[n.zone] + " · " + env;
+  units.forEach((u, i) => (nodes["unit" + i].sub = u.id + " · " + env));
+  nodes.proxy.sub = gateway;
   for (const [s, id] of serviceIds.entries()) {
     const { image, replicas, route } = versions(s, env);
+    nodes["db" + s].sub = database(s, env).address;
     nodes["pod" + s].sub = image + " · " + replicas + " 副本";
     nodes["store" + s].sub = ns + "/" + codes[s];
     nodes["dns" + s].sub = route;
@@ -557,20 +647,37 @@ export function applyEnv(env) {
   }
   edges = graphFor(env).map(([a, b, mode]) => ({ a, b, mode, rows: [] }));
   records.forEach((r, i) => {
-    const ids = new Set([...base[i], "dns" + r.s]);
+    const m = mounts[r.i];
+    const ids = new Set([
+      ...base[i],
+      "dns" + r.s,
+      "frontIn",
+      "albF",
+      "albB",
+      "unit" + unitFor(r.s),
+      m.domain,
+      m.owner,
+      ...m.sites,
+    ]);
     function visit(id) {
       for (const edge of edges.filter((e) => e.a === id)) {
         if (!edge.rows.includes(i)) edge.rows.push(i);
         if (ids.has(edge.b)) continue;
         ids.add(edge.b);
         if (edge.b.startsWith("svc")) {
-          for (const pre of ["repo", "pod", "db", "store"])
+          for (const pre of ["pod", "db", "store"])
             ids.add(pre + edge.b.slice(3));
           visit(edge.b);
         }
       }
     }
     visit("svc" + r.s);
+    for (const target of [r.ids[2], "svc" + r.s, "unit" + unitFor(r.s)]) {
+      ids.add(modules.get(target).repo);
+      ids.add("stack:" + target);
+      for (const component of modules.get(target).components)
+        ids.add(component);
+    }
     r.ids = [...ids];
     for (const id of ids) nodes[id].rows.push(i);
   });
@@ -591,7 +698,7 @@ export function relatedServices(focus, scope) {
         }
       }
     } else
-      for (const r of nodes[id].rows)
+      for (const r of traceRows([id]))
         for (const key of records[r].ids)
           if (serviceIds.includes(key)) result.add(key);
   }

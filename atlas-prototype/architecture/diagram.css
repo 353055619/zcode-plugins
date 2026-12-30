@@ -1,0 +1,355 @@
+/* 架构图视图：图稿里的分区、说明文字、连线标签和编辑工具 */
+.label.note {
+  transform: none;
+  font-size: inherit;
+  font-weight: 420;
+  letter-spacing: 0;
+  white-space: pre-line;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.label.edgeLabel {
+  transform: translate(-50%, -50%);
+  width: auto;
+  font-size: 13px;
+  font-weight: 520;
+  color: #50566a;
+  background: #fff;
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.label.edgeLabel:hover {
+  color: var(--theme);
+}
+.zone.diagramZone {
+  text-align: left;
+  padding: 0;
+  font-size: 15px;
+  border-width: 1px;
+  border-color: var(--zone-stroke, #dce4f1);
+  background: var(--zone-fill, #eef3fa);
+  border-radius: 12px;
+  letter-spacing: 0;
+}
+.zoneLabel {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 650;
+  color: #4c617e;
+  white-space: nowrap;
+}
+.node.diagramNode {
+  border-color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+}
+/* 原图的浅色底色只用在平常状态，选中、关联和悬停时仍沿用看板自己的底色 */
+.node.diagramNode:not(.anchor):not(.related):not(:hover) {
+  background: var(--fill, white);
+}
+.node.diagramNode:active {
+  cursor: grabbing;
+}
+.node.diagramNode.dashed {
+  border-style: dashed;
+}
+.node.linkable:hover {
+  cursor: crosshair;
+}
+.node.pending {
+  outline: 3px dashed var(--theme);
+  outline-offset: 3px;
+}
+.tabs .groupLabel {
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--grey);
+  letter-spacing: 0.04em;
+  margin: 0 4px 0 10px;
+  white-space: nowrap;
+}
+.tabs .groupLabel:first-child {
+  margin-left: 0;
+}
+.diagramToolbar {
+  height: auto;
+  flex-wrap: nowrap;
+}
+/* 展开找实体的那一行时浮在画布上方 */
+.diagramToolbar.picking {
+  flex-wrap: wrap;
+  z-index: 5;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow);
+}
+.pickerRow {
+  flex-basis: 100%;
+}
+.picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 2px;
+  color: var(--grey);
+}
+.picker > input {
+  font: inherit;
+  font-size: 13px;
+  color: #1b1c2b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #fff;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.picker .chips {
+  /* 工具栏里的按钮是块级的 flex，候选要横着排才会换行铺开 */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+.diagramDetails .picker {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0;
+}
+.diagramDetails .picker > svg {
+  display: none;
+}
+.diagramDetails .picker > input {
+  flex: 0 0 auto;
+}
+.diagramDetails .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.diagramDetails .row button {
+  flex: 1 1 auto;
+  justify-content: center;
+  color: #5b6478;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+}
+.diagramDetails .row button.danger {
+  color: #b3261e;
+  border-color: #f0c9c6;
+}
+.diagramDetails .row button:hover {
+  background: #fff1f0;
+}
+.diagramDetails .row button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.diagramDetails .chips .elsewhere {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.diagramDetails .chips small.group {
+  flex-basis: 100%;
+  color: var(--grey);
+}
+.diagramDetails .chips button small {
+  color: var(--grey);
+  margin-left: 2px;
+}
+.diagramDetails .chips button.icon {
+  padding: 3px 4px;
+  border-style: dashed;
+  border-color: transparent;
+  background: transparent;
+}
+.diagramDetails .chips button.icon svg {
+  width: 12px;
+  height: 12px;
+}
+.diagramDetails .chips button.icon:hover {
+  border-color: #e6e6f0;
+  background: #f5f4fa;
+}
+.diagramDetails .chips button.current {
+  color: #225bc1;
+  border-color: #a9c2f3;
+  background: #eef4ff;
+}
+.diagramToolbar button {
+  font-size: 13px;
+  color: #50566a;
+  padding: 7px 10px;
+  gap: 6px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.diagramToolbar button svg {
+  width: 16px;
+  height: 16px;
+}
+.diagramToolbar button.current,
+.diagramToolbar button:hover {
+  color: #225bc1;
+  border-color: #a9c2f3;
+  background: #eef4ff;
+}
+.diagramToolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: white;
+  color: #50566a;
+  border-color: var(--line);
+}
+.diagramToolbar .count {
+  margin-left: auto;
+  font-weight: 450;
+  font-size: 12px;
+  color: #7b8197;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.diagramDetails {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+}
+.diagramDetails h2 {
+  margin: 0;
+}
+.diagramDetails label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #5b6478;
+  font-size: 12px;
+}
+.diagramDetails label.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #394a63;
+}
+.diagramDetails input:not([type="checkbox"]),
+.diagramDetails select {
+  font: inherit;
+  font-size: 14px;
+  color: #1b1c2b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #fff;
+  min-width: 0;
+}
+.diagramDetails input.name {
+  font-size: 18px;
+  font-weight: 630;
+}
+.diagramDetails input:focus,
+.diagramDetails select:focus {
+  outline: 2px solid #baa3ff;
+  border-color: transparent;
+}
+.diagramDetails .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.diagramDetails b {
+  color: #273d62;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.diagramDetails .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.diagramDetails .chips button {
+  font-size: 12px;
+  padding: 4px 8px;
+  background: #f5f4fa;
+  border: 1px solid #e6e6f0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.diagramDetails .chips button:hover {
+  background: #eef4ff;
+  color: #225bc1;
+}
+.diagramDetails .chips .unresolved {
+  color: #c2323f;
+  border-color: #f0c9c6;
+}
+.diagramDetails .props p,
+.diagramDetails .props form {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+}
+.diagramDetails .props p span {
+  min-width: 70px;
+  color: #5b6478;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.diagramDetails .props input {
+  flex: 1;
+}
+.diagramDetails .props button {
+  padding: 6px;
+  color: var(--grey);
+}
+.diagramDetails .danger {
+  color: #b3261e;
+  border: 1px solid #f0c9c6;
+  padding: 7px 10px;
+  justify-content: flex-start;
+}
+.diagramDetails .jump {
+  color: #2557b2;
+  border: 1px solid #c9d7f5;
+  background: #f3f7ff;
+  padding: 8px 10px;
+  justify-content: flex-start;
+}
+.diagramDetails .danger:hover {
+  background: #fff1f0;
+  color: #b3261e;
+}
+.diagramDetails .warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #9a5b16;
+  background: #fff7e9;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.diagramDetails .path {
+  margin: 0;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.diagramDetails .path .arrow {
+  color: var(--theme);
+}

@@ -1,0 +1,400 @@
+.registry {
+  position: absolute;
+  inset: 22px 24px 88px 110px;
+  border-radius: 16px;
+  border: 1px solid #dce1eb;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 13px;
+  color: #27334b;
+  box-shadow: 0 4px 18px #29355606;
+}
+.registry svg,
+.regModal svg {
+  width: 16px;
+  height: 16px;
+}
+.regTop,
+.regTabs,
+.regFilters,
+.regFooter,
+.modalTitle,
+.regButtons,
+.regPath,
+.specTitle,
+.fileAction,
+.regFilters label,
+.registry td > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.regTop {
+  padding: 20px 22px 12px;
+}
+.regTop h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.regTop > span {
+  margin-right: auto;
+  color: #748199;
+  font-size: 12px;
+}
+.registry button,
+.regModal button,
+.fileAction {
+  gap: 5px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #445577;
+  white-space: nowrap;
+}
+.regTop button,
+.regButtons button {
+  padding: 8px 11px;
+  border: 1px solid #dfe4ee;
+}
+.registry button:hover,
+.regModal button:hover,
+.fileAction:hover {
+  background: #f0f5ff;
+  color: #2555ae;
+}
+.registry .primary,
+.regModal .primary {
+  color: white;
+  background: #2d5fd4;
+  border: 1px solid #2456c9;
+}
+.registry .primary:hover,
+.regModal .primary:hover {
+  background: #184ec6;
+  color: white;
+}
+.registry button:disabled,
+.regModal button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.regTabs {
+  padding: 0 22px;
+  border-bottom: 1px solid #e4e9f2;
+  gap: 24px;
+}
+.regTabs button {
+  padding: 10px 0 12px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+  gap: 7px;
+}
+.regTabs button span {
+  background: #f0f2f7;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.regTabs button[aria-pressed="true"] {
+  border-color: #3064db;
+  font-weight: 650;
+  color: #285bc8;
+}
+.regTabs button[aria-pressed="true"] span {
+  background: #e8efff;
+}
+.regFilters {
+  padding: 14px 22px;
+}
+.regFilters label,
+.regFilters select,
+.regFooter input,
+.regModal input:not([hidden]),
+.regModal select,
+.regModal textarea {
+  background: white;
+  border: 1px solid #dbe1ed;
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: #354562;
+  min-width: 0;
+  font: inherit;
+}
+.regFilters select {
+  max-width: 20%;
+}
+.regFilters label {
+  flex: 1;
+  gap: 8px;
+  color: #8591a7;
+}
+.regFilters input {
+  min-width: 0;
+  flex: 1;
+  outline: 0;
+}
+.regFilters label:focus-within {
+  border-color: #7195eb;
+}
+.regFilters button {
+  padding: 7px;
+}
+.regScroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+.registry table {
+  width: 100%;
+  min-width: 805px;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+.registry th {
+  position: sticky;
+  top: 0;
+  background: #f4f6fb;
+  font-weight: 550;
+  color: #62718a;
+  z-index: 1;
+  font-size: 12px;
+}
+.registry td,
+.registry th {
+  padding: 11px 7px;
+  border-bottom: 1px solid #edf0f6;
+  overflow-wrap: anywhere;
+}
+.registry td:first-child,
+.registry th:first-child {
+  width: 16%;
+  padding-left: 22px;
+}
+.registry td:first-child button {
+  font-weight: 600;
+  text-align: left;
+  color: #253049;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: start;
+  max-width: 100%;
+}
+.registry th:nth-child(3) {
+  width: 110px;
+}
+.registry th:nth-child(4) {
+  width: 90px;
+}
+.registry th:nth-child(5) {
+  width: 108px;
+}
+.registry th:nth-child(6) {
+  width: 76px;
+}
+.registry th:last-child {
+  width: 39px;
+}
+.registry td:last-child button {
+  color: #8390a9;
+}
+.registry tbody tr {
+  cursor: pointer;
+}
+.registry tbody tr:hover {
+  background: #f7faff;
+}
+.registry code {
+  font:
+    12px/1.45 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  color: #465770;
+}
+.registry td > div {
+  align-items: baseline;
+  gap: 8px;
+}
+.verb {
+  flex: none;
+  font-size: 10px;
+  border-radius: 5px;
+  padding: 3px 5px;
+  background: #f8efd9;
+  color: #a16608;
+}
+.vGET {
+  background: #e5f7f1;
+  color: #0a8064;
+}
+.vPOST {
+  background: #eaf1ff;
+  color: #295cc4;
+}
+.vDELETE {
+  background: #ffebeb;
+  color: #b63434;
+}
+.machine,
+.human {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.machine:before,
+.human:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 0 6px 2px 0;
+  background: #8066ce;
+}
+.human:before {
+  background: #3596ce;
+}
+.registry .specBtn {
+  color: #4567ad;
+  font-size: 12px;
+  padding: 3px;
+}
+.regFooter {
+  padding: 10px 20px;
+  color: #68778f;
+  border-top: 1px solid #e2e8f1;
+}
+.regFooter button {
+  padding: 5px;
+  border: 1px solid #dfe4ed;
+}
+.regFooter button:first-of-type {
+  margin-left: auto;
+}
+.regFooter input {
+  padding: 5px;
+  width: 52px;
+  text-align: center;
+  appearance: textfield;
+}
+.regFooter input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.regEmpty {
+  text-align: center;
+  padding: 42px;
+  color: #7a8294;
+}
+.regError,
+.regModal p[role="alert"] {
+  color: #a53e32;
+  padding: 8px 18px;
+  background: #fff3eb;
+}
+.regModal {
+  width: min(600px, 94vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  color: #20304a;
+  box-shadow: 0 16px 60px #151d3a33;
+  font-size: 14px;
+  max-height: 92dvh;
+}
+.regModal::backdrop {
+  background: #1b2b4852;
+}
+.modalTitle {
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 20px;
+  justify-content: space-between;
+}
+.modalTitle button {
+  padding: 5px;
+}
+.regFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.regModal label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.regPath,
+.specTitle {
+  margin-top: 14px;
+}
+.regPath label:last-child {
+  flex: 1;
+}
+.regModal textarea {
+  width: 100%;
+  height: clamp(105px, 21vh, 230px);
+  resize: vertical;
+  margin-top: 7px;
+  background: #f8faff;
+  font: 13px/1.55 monospace;
+}
+.regModal .fileAction {
+  margin-left: auto;
+  display: flex;
+  cursor: pointer;
+  color: #2c5cb7;
+}
+.regButtons {
+  margin-top: 20px;
+  justify-content: end;
+}
+.regModal .danger,
+.regButtons b {
+  color: #b73737;
+  margin-right: auto;
+}
+.regModal .removeConfirm {
+  background: #be3333;
+  color: white;
+}
+@media (max-width: 1130px) {
+  .registry {
+    left: 88px;
+    right: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .registry {
+    inset: 10px 10px 121px;
+  }
+  .regFilters,
+  .regTop {
+    flex-wrap: wrap;
+    padding: 10px 13px;
+  }
+  .regFilters label {
+    min-width: 185px;
+  }
+  .regTop h2 {
+    font-size: 17px;
+  }
+  .regTop button {
+    padding: 6px;
+  }
+  .regTabs {
+    gap: 12px;
+    padding: 0 12px;
+  }
+}
+
+.regTemplate {
+  font-size: 12px;
+  color: #385fba;
+  text-decoration: none;
+}
+.regTemplate:hover {
+  text-decoration: underline;
+}

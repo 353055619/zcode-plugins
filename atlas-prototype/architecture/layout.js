@@ -1,3 +1,6 @@
+import { developerLayout } from "./developer.js";
+import { routingLayout } from "./routing.js";
+import { deployment, ownership } from "./topology.js";
 import {
   nodes,
   records,
@@ -21,14 +24,23 @@ export function layout(
   route = 0,
   kind = "all",
   focus = [],
+  match = null,
 ) {
+  if (area === 3 && tab === 2)
+    return routingLayout(scope, compact, focus, match);
+  if (area === 1 && tab === 2) return developerLayout(scope, compact, focus);
   const cards = [],
     labels = [],
     links = [],
     scenes = area === 4;
+  const selectedRows = new Set(scope),
+    seenLinks = new Set();
   const serviceSet = relatedServices(focus, scope);
+  if (area === 3 && tab === 0)
+    return deployment(scope, compact, kind, focus, serviceSet);
+  if (area === 1 && tab === 4) return ownership(scope, compact, kind, focus);
   const hits = (id) => {
-    const key = id.match(/^(svc|pod|db|store|repo)(\d+)$/);
+    const key = id.match(/^(svc|pod|db|store)(\d+)$/);
     if (
       key &&
       focus.length &&
@@ -39,15 +51,18 @@ export function layout(
       return serviceSet.has("svc" + key[2]);
     return nodes[id].rows.some(
       (r) =>
-        scope.includes(r) && (!key || "svc" + records[r].s === "svc" + key[2]),
+        selectedRows.has(r) &&
+        (!key || "svc" + records[r].s === "svc" + key[2]),
     );
   };
   const include = (id) => !compact || hits(id);
   const add = (id, x, y, w = 196, h = 78, extra = {}) =>
     cards.push({ id, x, y, w, h, hit: hits(id), ...extra });
   const line = (a, b, live = true, returning = false) => {
-    if (!links.some((e) => e.a === a && e.b === b && e.live === live))
-      links.push({ a, b, live, returning });
+    const key = a + "|" + b + "|" + live;
+    if (seenLinks.has(key)) return;
+    seenLinks.add(key);
+    links.push({ a, b, live, returning });
   };
   let H = 550;
   if (area === 0 && tab === 1) {
@@ -122,7 +137,7 @@ export function layout(
         kind === "all" ||
         nodes[id].kind === kind ||
         focus.includes(id));
-    const active = (e) => e.rows.some((r) => scope.includes(r));
+    const active = (e) => e.rows.some((r) => selectedRows.has(r));
     const isComp = (id) => !!deps[id];
     const direct = focus.filter((id) => isComp(id) || id.startsWith("svc"));
     const lit = new Set();
@@ -196,14 +211,16 @@ export function layout(
     const services = serviceIds.filter(include);
     const columns = services.length <= 3 ? services.length : 3;
     const heights = Array(columns).fill(7);
+    const apiIndex = new Map();
+    for (const n of Object.values(nodes)) {
+      if (n.area !== 1 || n.tab !== 1 || !include(n.id)) continue;
+      for (const service of new Set(n.rows.map((r) => "svc" + records[r].s))) {
+        if (!apiIndex.has(service)) apiIndex.set(service, []);
+        apiIndex.get(service).push(n);
+      }
+    }
     for (const id of services) {
-      const apis = Object.values(nodes).filter(
-        (n) =>
-          n.area === 1 &&
-          n.tab === 1 &&
-          include(n.id) &&
-          n.rows.some((r) => records[r].s === +id.slice(3)),
-      );
+      const apis = apiIndex.get(id) || [];
       const col = heights.indexOf(Math.min(...heights)),
         x = 520 + (col - (columns - 1) / 2) * 345;
       add(id, x, heights[col] + 30, 314, 60, {
@@ -232,9 +249,6 @@ export function layout(
     } else if (area === 1 && tab === 0) {
       heads = ["客户端", "接入层", "服务层", "数据存储"];
       relation = (r) => [r.ids[2], "gw", "svc" + r.s, "db" + r.s];
-    } else if (area === 1) {
-      heads = ["前端仓库", "网关仓库", "服务仓库", "构建服务"];
-      relation = (r) => ["uiRepo", "gatewayRepo", "repo" + r.s, "svc" + r.s];
     } else if (area === 2) {
       heads = tab
         ? ["访问服务", "数据库", "物理表"]
@@ -243,12 +257,6 @@ export function layout(
         tab
           ? ["svc" + r.s, "db" + r.s, "tbl" + r.e]
           : ["b" + r.i, "ent" + r.e, "db" + r.s];
-    } else if (tab === 2) {
-      heads = ["前端域名", "网关域名", "路由规则", "目标服务"];
-      relation = (r) => [r.ids[2], "gw", "dns" + r.s, "svc" + r.s];
-    } else if (tab === 0) {
-      heads = ["集群入口", "前端与网关", "应用实例", "持久化"];
-      relation = (r) => ["ing", "proxy", "pod" + r.s, "store" + r.s];
     } else {
       heads = ["运行组件", "支撑对象", "编排平台"];
       relation = (r) => [
@@ -259,70 +267,66 @@ export function layout(
       ];
     }
     columns = heads.map(() => []);
+    const present = heads.map(() => new Set());
+    function insert(k, id) {
+      if (!present[k].has(id)) {
+        present[k].add(id);
+        columns[k].push(id);
+      }
+    }
     const multi = area === 3 && tab === 1;
     const selected = compact || scenes ? scope : all;
     selected.forEach((i) => {
       const path = relation(records[i]);
       for (const row of multi ? path : [path])
         row.forEach((id, k) => {
-          if (!columns[k].includes(id)) columns[k].push(id);
-          if (k) line(row[k - 1], id, scope.includes(i));
+          insert(k, id);
+          if (k) line(row[k - 1], id, selectedRows.has(i));
         });
     });
-    if ((area === 3 && tab === 0) || (area === 1 && tab === 0)) {
-      const deployment = area === 3;
+    if (area === 1 && tab === 0) {
       for (const i of selected)
         for (const id of records[i].ids.filter((s) => s.startsWith("svc"))) {
           if (!serviceSet.has(id)) continue;
           const n = id.slice(3),
-            a = deployment ? "proxy" : "gw",
-            b = deployment ? "pod" + n : id,
-            c = (deployment ? "store" : "db") + n;
-          if (!columns[2].includes(b)) columns[2].push(b);
-          if (!columns[3].includes(c)) columns[3].push(c);
-          line(a, b, scope.includes(i));
-          line(b, c, scope.includes(i));
+            a = "gw",
+            b = id,
+            c = "db" + n;
+          insert(2, b);
+          insert(3, c);
+          line(a, b, selectedRows.has(i));
+          line(b, c, selectedRows.has(i));
         }
     }
-    if ((area === 1 && tab === 2) || (area === 3 && tab === 1)) {
+    if (area === 3 && tab === 1) {
       for (const id of serviceSet) {
         const n = id.slice(3);
-        if (area === 1) {
-          for (const [k, key] of [
-            [2, "repo" + n],
-            [3, id],
-          ])
-            if (!columns[k].includes(key)) columns[k].push(key);
-          line("gatewayRepo", "repo" + n);
-          line("repo" + n, id);
-        } else
-          for (const [src, dst] of [
-            ["java", id],
-            ["sql", "db" + n],
-          ]) {
-            if (!columns[1].includes(dst)) columns[1].push(dst);
-            line(src, dst);
-            line(dst, "k8s");
-          }
+        for (const [src, dst] of [
+          ["java", id],
+          ["sql", "db" + n],
+        ]) {
+          insert(1, dst);
+          line(src, dst);
+          line(dst, "k8s");
+        }
       }
     }
-    if (area === 3 && !tab) {
-      columns[1].unshift("front");
-      for (const l of links) if (l.a === "ing") l.b = "front";
-      line("front", "proxy");
-    }
     if (scenes) {
+      const ranks = new Map(columns[3].map((id, i) => [id, i])),
+        order = new Map();
+      for (const { a, b } of links) {
+        const svc = ranks.has(a) ? a : b,
+          other = svc === a ? b : a;
+        if (ranks.has(svc))
+          order.set(
+            other,
+            Math.min(order.get(other) ?? Infinity, ranks.get(svc)),
+          );
+      }
       for (const index of [2, 4])
-        columns[index].sort((a, b) => {
-          const rank = (id) =>
-            columns[3].findIndex((svc) =>
-              links.some(
-                (l) =>
-                  (l.a === id && l.b === svc) || (l.a === svc && l.b === id),
-              ),
-            );
-          return rank(a) - rank(b);
-        });
+        columns[index].sort(
+          (a, b) => (order.get(a) ?? -1) - (order.get(b) ?? -1),
+        );
     }
     const max = Math.max(...columns.map((c) => c.length));
     H = Math.max(550, 66 + max * (scenes ? 69 : 57));

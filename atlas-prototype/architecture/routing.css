@@ -1,0 +1,211 @@
+.routeBar {
+  position: absolute;
+  top: 13px;
+  left: 26px;
+  right: 26px;
+  z-index: 3;
+}
+.routeInputs,
+.urlField,
+.routeStatus,
+.routeStatus button,
+.routeTrace > div,
+.routeTrace footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.routeInputs {
+  height: 44px;
+}
+.urlField,
+.sampleMenu {
+  background: white;
+  border: 1px solid #d6ddeb;
+  box-shadow: 0 2px 5px #22366107;
+  border-radius: 11px;
+  height: 100%;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.urlField {
+  flex: 1;
+  min-width: 0;
+  color: #4069b7;
+}
+.urlField:focus-within {
+  border-color: #6491ed;
+  box-shadow: 0 0 0 3px #3c7df117;
+}
+.urlField select {
+  background: white;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #32569a;
+  cursor: pointer;
+}
+.urlField input {
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid #dde4ef;
+  padding-left: 12px;
+  outline: none;
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+  color: #203250;
+}
+.sampleMenu {
+  width: 116px;
+  color: #334d7d;
+  cursor: pointer;
+}
+.routeStatus {
+  font-size: 13px;
+  margin: 7px 2px;
+  color: #646f84;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.routeStatus span {
+  margin-left: auto;
+  color: #737f95;
+  font-size: 12px;
+}
+.routeStatus button {
+  color: #2a59bc;
+  gap: 4px;
+}
+.routeStatus.success {
+  color: #0a795b;
+}
+.routeStatus.notice {
+  color: #985312;
+}
+.routePulse {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.routePulse circle {
+  filter: drop-shadow(0 0 3px #427bf6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .routePulse circle {
+    display: none;
+  }
+}
+.routePlane .label {
+  font-size: 18px;
+  font-weight: 600;
+}
+.enterprise .routePlane .node.topo b {
+  font-size: 18px;
+}
+.enterprise .routePlane .node.topo small {
+  font-size: 16px;
+}
+.enterprise .routePlane .node.topo {
+  border-radius: 10px;
+}
+.enterprise .routePlane .node.topo.small {
+  justify-content: center;
+}
+.routeTrace {
+  position: absolute;
+  left: 10px;
+  width: 558px;
+  border: 1px solid #d4dfef;
+  background: #ffffffed;
+  border-radius: 16px;
+  padding: 20px 22px;
+  color: #2c426c;
+  box-shadow: 0 4px 14px #28368106;
+  font-size: 17px;
+  cursor: default;
+}
+.routeTrace > div,
+.routeTrace footer {
+  justify-content: space-between;
+}
+.routeTrace strong {
+  font-size: 19px;
+}
+.routeTrace span {
+  font-size: 16px;
+  color: #677899;
+}
+.routeTrace dl {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 12px 6px;
+  margin: 20px 0;
+}
+.routeTrace dd {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font:
+    16px/1.45 ui-monospace,
+    monospace;
+  color: #245ab0;
+}
+.routeTrace footer {
+  border-top: 1px solid #e3e9f3;
+  padding-top: 12px;
+  color: #7149ac;
+}
+@media (max-width: 880px) {
+  .routeBar {
+    left: 12px;
+    right: 12px;
+  }
+  .routeStatus span {
+    display: none;
+  }
+  .urlField svg {
+    display: none;
+  }
+  .urlField {
+    padding: 0 6px;
+  }
+  .sampleMenu {
+    width: 100px;
+  }
+}
+.enterprise .routePlane .label {
+  white-space: nowrap;
+}
+.enterprise .routePlane .node.litRoute {
+  border: 1.7px solid #4486de;
+  background: #ecf5ff;
+  color: #154da8;
+  box-shadow: 0 2px 9px #3f81dc18;
+}
+.enterprise .routePlane .node.litRoute small {
+  color: #3262a4;
+}
+.enterprise .routePlane .node.litRoute.routeEnd {
+  background: #007e70;
+  border-color: #007e70;
+  color: #fff;
+}
+.enterprise .routePlane .node.litRoute.anchor {
+  background: #265ec5;
+  border-color: #265ec5;
+  color: #fff;
+}
+.enterprise .routePlane .node.litRoute:is(.routeEnd, .anchor) small {
+  color: white;
+}
+.enterprise .routePlane .node.topo.small small {
+  font-size: 15px;
+}
+.routeTrace {
+  user-select: text;
+}

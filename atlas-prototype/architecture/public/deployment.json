@@ -1,0 +1,560 @@
+{
+  "development": {
+    "stacks": {
+      "web": {
+        "language": "TypeScript",
+        "runtime": "Node.js 20",
+        "framework": "Vue 3",
+        "build": "Vite 6"
+      },
+      "standard": {
+        "language": "Java",
+        "runtime": "JDK 21",
+        "framework": "Jalor 3.2",
+        "build": "Maven 3.9"
+      },
+      "transition": {
+        "language": "Java",
+        "runtime": "JDK 17",
+        "framework": "Jalor 3.2",
+        "build": "Maven 3.9"
+      },
+      "legacy": {
+        "language": "Java",
+        "runtime": "JDK 17",
+        "framework": "Jalor 2.8",
+        "build": "Maven 3.8"
+      },
+      "compute": {
+        "language": "Java",
+        "runtime": "JDK 21",
+        "framework": "Jalor 3.2",
+        "build": "Gradle 8"
+      }
+    },
+    "repositories": [
+      {
+        "name": "learning-web",
+        "url": "https://git.example/academy/learning-web.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "web0",
+            "path": "apps/student",
+            "stack": "web"
+          },
+          {
+            "key": "web1",
+            "path": "apps/console",
+            "stack": "web"
+          }
+        ]
+      },
+      {
+        "name": "setw-platform",
+        "url": "https://git.example/academy/setw-platform.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "gateway:SETW",
+            "path": "services/gateway",
+            "stack": "standard"
+          },
+          {
+            "key": "setwAdmin",
+            "path": "services/admin",
+            "stack": "standard"
+          },
+          {
+            "key": "ubms",
+            "path": "services/ubms",
+            "stack": "standard"
+          }
+        ]
+      },
+      {
+        "name": "setw-assessment",
+        "url": "https://git.example/academy/setw-assessment.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "assess",
+            "path": "services/assess",
+            "stack": "standard"
+          },
+          {
+            "key": "cert",
+            "path": "services/cert",
+            "stack": "legacy"
+          }
+        ]
+      },
+      {
+        "name": "setw-learning",
+        "url": "https://git.example/academy/setw-learning.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "report",
+            "path": "services/report",
+            "stack": "transition"
+          },
+          {
+            "key": "course",
+            "path": "services/course",
+            "stack": "standard"
+          }
+        ]
+      },
+      {
+        "name": "lab-platform",
+        "url": "https://git.example/academy/lab-platform.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "gateway:LAB",
+            "path": "services/gateway",
+            "stack": "standard"
+          },
+          {
+            "key": "labAdmin",
+            "path": "services/admin",
+            "stack": "standard"
+          }
+        ]
+      },
+      {
+        "name": "lab-agent",
+        "url": "https://git.example/academy/lab-agent.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "agent",
+            "path": ".",
+            "stack": "standard"
+          }
+        ]
+      },
+      {
+        "name": "lab-runtime",
+        "url": "https://git.example/academy/lab-runtime.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "sandbox",
+            "path": "services/sandbox",
+            "stack": "compute"
+          },
+          {
+            "key": "compute",
+            "path": "services/compute",
+            "stack": "compute"
+          }
+        ]
+      },
+      {
+        "name": "base-platform",
+        "url": "https://git.example/academy/base-platform.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "gateway:BASE",
+            "path": "services/gateway",
+            "stack": "standard"
+          },
+          {
+            "key": "baseAdmin",
+            "path": "services/admin",
+            "stack": "standard"
+          },
+          {
+            "key": "iam",
+            "path": "services/iam",
+            "stack": "standard"
+          }
+        ]
+      },
+      {
+        "name": "base-integration",
+        "url": "https://git.example/academy/base-integration.git",
+        "branch": "main",
+        "modules": [
+          {
+            "key": "file",
+            "path": "services/file",
+            "stack": "standard"
+          },
+          {
+            "key": "notify",
+            "path": "services/notify",
+            "stack": "standard"
+          },
+          {
+            "key": "sync",
+            "path": "services/sync",
+            "stack": "legacy"
+          }
+        ]
+      }
+    ]
+  },
+  "layers": {
+    "access": "接入层",
+    "persistence": "持久层",
+    "web": "前端资源",
+    "api": "后端资源",
+    "database": "数据库"
+  },
+  "zones": {
+    "dmz": "DMZ · 外网",
+    "trusted": "通用区 · 内网"
+  },
+  "access": {
+    "ing": "浏览器",
+    "albF": "前端 ALB",
+    "proxy": "统一网关",
+    "albB": "后端 ALB"
+  },
+  "web": [
+    {
+      "id": "front",
+      "name": "WCM · DMZ",
+      "zone": "dmz"
+    },
+    {
+      "id": "frontIn",
+      "name": "WCM · Internal",
+      "zone": "trusted"
+    }
+  ],
+  "units": [
+    {
+      "id": "SETW",
+      "zone": "dmz",
+      "name": "人才培养",
+      "services": ["setwAdmin", "ubms", "assess", "cert", "report", "course"]
+    },
+    {
+      "id": "LAB",
+      "zone": "trusted",
+      "name": "智能实验",
+      "services": ["labAdmin", "agent", "sandbox", "compute"]
+    },
+    {
+      "id": "BASE",
+      "zone": "trusted",
+      "name": "公共能力",
+      "services": ["baseAdmin", "file", "notify", "iam", "sync"]
+    }
+  ],
+  "services": {
+    "ubms": "UBMS",
+    "assess": "Assess",
+    "baseAdmin": "Admin",
+    "agent": "Agent",
+    "sandbox": "Sandbox",
+    "cert": "Cert",
+    "file": "File",
+    "notify": "Notify",
+    "iam": "IAM",
+    "report": "Report",
+    "compute": "Compute",
+    "course": "Course",
+    "sync": "Sync",
+    "setwAdmin": "Admin",
+    "labAdmin": "Admin"
+  },
+  "runtime": {
+    "defaults": {
+      "port": 8080,
+      "healthPath": "/actuator/health",
+      "cpu": 1,
+      "memoryMiB": 1024,
+      "canarySupported": true,
+      "repository": "registry.example/talent/{service}"
+    },
+    "environments": {
+      "DEV": {
+        "replicas": 1,
+        "tag": "v2.8.1-dev"
+      },
+      "SIT": {
+        "replicas": 2,
+        "tag": "v2.7.1-rc"
+      },
+      "PROD": {
+        "replicas": 4,
+        "tag": "v2.6.1",
+        "cpu": 2,
+        "memoryMiB": 2048
+      }
+    },
+    "workloads": {
+      "ubms": {
+        "contextRoot": "/ubms",
+        "port": 8081,
+        "environments": {
+          "DEV": {
+            "tag": "v2.8.1-dev"
+          },
+          "SIT": {
+            "tag": "v2.7.1-rc",
+            "canary": {
+              "tag": "v2.7.2-rc",
+              "replicas": 1,
+              "percent": 20
+            }
+          },
+          "PROD": {
+            "tag": "v2.6.1",
+            "replicas": 6,
+            "canary": {
+              "tag": "v2.6.2",
+              "replicas": 1,
+              "percent": 10
+            }
+          }
+        }
+      },
+      "assess": {
+        "contextRoot": "/assess",
+        "environments": {
+          "DEV": {
+            "tag": "v3.8.2-dev"
+          },
+          "SIT": {
+            "tag": "v3.7.2-rc"
+          },
+          "PROD": {
+            "tag": "v3.6.2",
+            "replicas": 8
+          }
+        }
+      },
+      "baseAdmin": {
+        "contextRoot": "/admin",
+        "canarySupported": false,
+        "environments": {
+          "DEV": {
+            "tag": "v4.8.3-dev"
+          },
+          "SIT": {
+            "tag": "v4.7.3-rc"
+          },
+          "PROD": {
+            "tag": "v4.6.3",
+            "replicas": 4
+          }
+        }
+      },
+      "agent": {
+        "contextRoot": "/agent",
+        "environments": {
+          "DEV": {
+            "tag": "v2.8.4-dev"
+          },
+          "SIT": {
+            "tag": "v2.7.4-rc"
+          },
+          "PROD": {
+            "tag": "v2.6.4",
+            "replicas": 10
+          }
+        }
+      },
+      "sandbox": {
+        "contextRoot": "/sandbox",
+        "environments": {
+          "DEV": {
+            "tag": "v3.8.5-dev"
+          },
+          "SIT": {
+            "tag": "v3.7.5-rc",
+            "ready": 1
+          },
+          "PROD": {
+            "tag": "v3.6.5",
+            "replicas": 8
+          }
+        }
+      },
+      "cert": {
+        "contextRoot": "/cert",
+        "environments": {
+          "DEV": {
+            "tag": "v4.8.1-dev"
+          },
+          "SIT": {
+            "tag": "v4.7.1-rc"
+          },
+          "PROD": {
+            "tag": "v4.6.1",
+            "replicas": 3
+          }
+        }
+      },
+      "file": {
+        "contextRoot": "/file",
+        "environments": {
+          "DEV": {
+            "tag": "v2.8.2-dev"
+          },
+          "SIT": {
+            "tag": "v2.7.2-rc"
+          },
+          "PROD": {
+            "tag": "v2.6.2",
+            "replicas": 4
+          }
+        }
+      },
+      "notify": {
+        "contextRoot": "/notify",
+        "environments": {
+          "DEV": {
+            "tag": "v3.8.3-dev"
+          },
+          "SIT": {
+            "tag": "v3.7.3-rc"
+          },
+          "PROD": {
+            "tag": "v3.6.3",
+            "replicas": 6
+          }
+        }
+      },
+      "iam": {
+        "contextRoot": "/iam",
+        "environments": {
+          "DEV": {
+            "tag": "v4.8.4-dev"
+          },
+          "SIT": {
+            "tag": "v4.7.4-rc"
+          },
+          "PROD": {
+            "tag": "v4.6.4",
+            "replicas": 5
+          }
+        }
+      },
+      "report": {
+        "contextRoot": "/report",
+        "environments": {
+          "DEV": {
+            "tag": "v2.8.5-dev"
+          },
+          "SIT": {
+            "tag": "v2.7.5-rc"
+          },
+          "PROD": {
+            "tag": "v2.6.5",
+            "replicas": 4
+          }
+        }
+      },
+      "compute": {
+        "contextRoot": "/compute",
+        "cpu": 4,
+        "memoryMiB": 8192,
+        "environments": {
+          "DEV": {
+            "tag": "v3.8.1-dev"
+          },
+          "SIT": {
+            "tag": "v3.7.1-rc"
+          },
+          "PROD": {
+            "tag": "v3.6.1",
+            "replicas": 3
+          }
+        }
+      },
+      "course": {
+        "contextRoot": "/course",
+        "environments": {
+          "DEV": {
+            "tag": "v4.8.2-dev"
+          },
+          "SIT": {
+            "tag": "v4.7.2-rc"
+          },
+          "PROD": {
+            "tag": "v4.6.2",
+            "replicas": 6
+          }
+        }
+      },
+      "sync": {
+        "contextRoot": "/sync",
+        "environments": {
+          "DEV": {
+            "tag": "v2.8.3-dev"
+          },
+          "SIT": {
+            "tag": "v2.7.3-rc"
+          },
+          "PROD": {
+            "tag": "v2.6.3",
+            "replicas": 3
+          }
+        }
+      },
+      "setwAdmin": {
+        "contextRoot": "/admin",
+        "canarySupported": false,
+        "environments": {
+          "DEV": {
+            "tag": "v3.8.4-dev"
+          },
+          "SIT": {
+            "tag": "v3.7.4-rc"
+          },
+          "PROD": {
+            "tag": "v3.6.4",
+            "replicas": 4
+          }
+        }
+      },
+      "labAdmin": {
+        "contextRoot": "/admin",
+        "canarySupported": false,
+        "environments": {
+          "DEV": {
+            "tag": "v4.8.5-dev"
+          },
+          "SIT": {
+            "tag": "v4.7.5-rc"
+          },
+          "PROD": {
+            "tag": "v4.6.5",
+            "replicas": 3
+          }
+        }
+      },
+      "gateway:SETW": {
+        "contextRoot": "/",
+        "port": 8090,
+        "route": "/api/setw/**"
+      },
+      "gateway:LAB": {
+        "contextRoot": "/",
+        "port": 8090,
+        "route": "/api/lab/**"
+      },
+      "gateway:BASE": {
+        "contextRoot": "/",
+        "port": 8090,
+        "route": "/api/base/**"
+      }
+    }
+  },
+  "routing": {
+    "defaultAuth": "Bearer Token",
+    "auth": {
+      "SETW": "统一身份认证 · JWT",
+      "LAB": "实验平台 · JWT",
+      "BASE": "服务令牌"
+    }
+  }
+}
