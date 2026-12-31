@@ -538,7 +538,7 @@ small {
   font-size: 12px;
 }
 aside {
-  width: clamp(274px, 23vw, 360px);
+  width: clamp(300px, 23vw, 360px);
   background: white;
   border-left: 1px solid var(--line);
   padding: 20px;

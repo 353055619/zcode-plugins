@@ -129,6 +129,23 @@
 .diagramDetails .picker > input {
   flex: 0 0 auto;
 }
+.connectOffer {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.connectOffer .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.connectOffer .chip button {
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+}
 .diagramDetails .row {
   display: flex;
   gap: 8px;
@@ -262,10 +279,33 @@
   outline: 2px solid #baa3ff;
   border-color: transparent;
 }
+/* 类型 / 分区两个下拉：侧栏够宽就并排，不够就各占一行，分区名不被截断 */
 .diagramDetails .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
+}
+.diagramDetails .pair select,
+.diagramDetails .pair input {
+  width: 100%;
+  min-width: 0;
+}
+.diagramDetails > .row.actions {
+  position: sticky;
+  bottom: -1px;
+  z-index: 1;
+  margin: 0 0 -2px;
+  padding: 10px 2px 6px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.diagramDetails button.more {
+  font-size: 12px;
+  color: #315eb2;
+  background: none;
+  border: 0;
+  padding: 0;
+  justify-self: start;
 }
 .diagramDetails b {
   color: #273d62;
@@ -343,6 +383,14 @@
   padding: 8px 10px;
   border-radius: 8px;
 }
+.diagramDetails .basis {
+  color: var(--grey);
+  line-height: 1.4;
+}
+.diagramDetails .basis button {
+  margin-left: 6px;
+  color: inherit;
+}
 .diagramDetails .path {
   margin: 0;
   font-size: 14px;
@@ -352,4 +400,280 @@
 }
 .diagramDetails .path .arrow {
   color: var(--theme);
+}
+
+/* ---- 默认入口只看架构图：没有左侧导航和演示控件。
+   顶栏下面一行是操作栏（窄屏时自动换行，右端不会被切掉），画布铺满余下的高度和宽度，
+   底栏（缩放 | 标签页 | 提示）只有 44 高、贴着画布下沿，不再占掉一截画布 ---- */
+.app.graph nav {
+  display: none;
+}
+.app.graph .work {
+  display: flex;
+  flex-direction: column;
+}
+.app.graph .diagramToolbar {
+  position: static;
+  flex: none;
+  height: auto;
+  margin: 8px 12px 4px;
+  max-width: none;
+  overflow: visible;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.app.graph .board {
+  position: relative;
+  inset: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 12px 52px;
+  touch-action: none;
+}
+.app.graph .bottom {
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 44px;
+  gap: 10px;
+}
+.app.graph .tabs button {
+  height: 36px;
+}
+.app.graph .zoom button.back {
+  padding: 0 10px;
+  color: #315eb2;
+  font-weight: 560;
+}
+.app.graph.compact .tabSelect {
+  height: 36px;
+}
+.app.graph .zoom,
+.app.graph .tip {
+  flex: none;
+}
+.app.graph .tabs {
+  position: static;
+  transform: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  scrollbar-width: none;
+}
+.app.graph .tabs::-webkit-scrollbar {
+  display: none;
+}
+.app.graph .tabRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto;
+  width: max-content;
+}
+.app.graph .tabSelect {
+  display: none;
+}
+.app.graph.compact .tabs {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+.app.graph.compact .tabSelect {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 320px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 8px;
+  background: #fff;
+  font-size: 13px;
+  color: inherit;
+}
+/* 标签页三档：全名 → 旅程短名（S1…S5，全名在顶栏和悬停提示里）→ 下拉。
+   第二行（measure）藏起来，只用来量短名的宽度 */
+.app.graph .tabRow.measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+.app.graph .tabs .code,
+.app.graph .tabRow.measure .full {
+  display: none;
+}
+.app.graph .tabRow.measure .code,
+.app.graph.shortTabs .tabs .code {
+  display: inline;
+}
+.app.graph.shortTabs .tabs .full {
+  display: none;
+}
+/* 第三档：分组名也省掉（分组和全名在顶栏里） */
+.app.graph.bareTabs .tabs .groupLabel {
+  display: none;
+}
+/* 绑定了实体的分区（泳道、代码仓）：标题能点，点了选中实体 */
+.zone button.zoneLabel,
+.zone button.zoneTitle {
+  pointer-events: auto;
+}
+.zone button.zoneLabel {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.zone button.zoneLabel:hover {
+  color: var(--theme);
+  text-decoration: underline;
+}
+.zone button.zoneTitle {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+.zone button.zoneTitle:hover {
+  color: var(--theme);
+  text-decoration: underline;
+}
+/* 十个标签页收紧一点，1440 宽放得下就不换成下拉 */
+.app.graph .tabs button {
+  padding: 0 11px;
+}
+.app.graph .tabs .groupLabel {
+  margin: 0 2px 0 6px;
+}
+/* 图稿转来的图缩小看时，字不跟着缩到看不清：屏幕上标题 ≥ 11.5px、说明 ≥ 9.5px、连线标签 ≥ 10px、分区标题 ≥ 10.5px
+   （换算成图稿单位的值由画板按比例算好放在 --t-* 里；放大到够大时就是原字号） */
+/* 标题：不小于最小可读字号，也不撑出卡片（每张卡片能放多大由画板算在 --fit-b 里） */
+.app.graph .plane .node.diagramNode.compact b,
+.app.graph .plane .node.diagramNode b {
+  font-size: min(max(18px, var(--t-b, 0px)), var(--fit-b, 999px));
+}
+.app.graph .plane .node.diagramNode.long b {
+  font-size: min(max(15px, var(--t-b, 0px)), var(--fit-b, 999px));
+}
+.app.graph .plane .node.diagramNode.long.small b {
+  font-size: min(max(14px, var(--t-b, 0px)), var(--fit-b, 999px));
+}
+.app.graph .plane .node.diagramNode small {
+  font-size: min(max(13px, var(--t-small, 0px)), var(--fit-small, 999px));
+}
+.app.graph .plane .node.diagramNode.long small {
+  font-size: min(max(12px, var(--t-small, 0px)), var(--fit-small, 999px));
+}
+.app.graph .plane .label.edgeLabel {
+  font-size: max(13px, var(--t-label, 0px));
+}
+/* 分区框在屏幕上也不比 1px 细 */
+.app.graph .plane .zone.diagramZone {
+  border-width: max(1px, calc(1px / var(--s, 1)));
+}
+/* 关系详情：两端各是一个按钮，点了跳到那一端 */
+.diagramDetails .path {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.diagramDetails .path .end {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+button.end:hover {
+  color: var(--theme);
+}
+.diagramDetails .path .end small {
+  font-weight: 450;
+  color: var(--grey);
+}
+.diagramDetails .path .end:not(button) {
+  color: var(--grey);
+  cursor: default;
+}
+@media (max-width: 980px) {
+  /* 窄屏顶栏只留视图名（项目名在图标后面省掉，分组不写） */
+  .app.graph .crumb {
+    display: flex;
+    padding-left: 0;
+    border-left: 0;
+    flex: none;
+    max-width: 40vw;
+  }
+  .app.graph .crumb .group,
+  .app.graph .crumb svg {
+    display: none;
+  }
+  .app.graph .crumb strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app.graph .diagramToolbar {
+    margin: 6px 6px 2px;
+  }
+  .app.graph .board {
+    margin: 0 6px 52px;
+  }
+}
+@media (max-width: 740px) {
+  .app.graph .zoom {
+    display: flex;
+  }
+  .app.graph .tabSelect {
+    max-width: none;
+    flex: 1 1 auto;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  .app.graph .bottom {
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+  .app.graph .diagramToolbar button {
+    padding: 6px 8px;
+  }
+}
+
+/* 保存出了问题 / 重名提示 */
+.diagramToolbar button.notice {
+  color: #b4531f;
+  border-color: #f1cdb3;
+  background: #fff7ef;
+}
+.diagramDetails .hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.diagramDetails .hint button {
+  padding: 2px 8px;
+  font-size: 12px;
 }

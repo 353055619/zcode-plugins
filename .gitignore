@@ -11,3 +11,6 @@ __pycache__/
 .video_agent/
 ui-plugins/*/dist/
 ui-plugins/*/dist-preview/
+
+# 架构图整包写回时换下来的旧文件备份（convert.mjs --apply-bundle），是本机数据，不进仓库
+.diagrams-backup/

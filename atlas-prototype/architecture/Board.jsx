@@ -1,5 +1,11 @@
 import { RouteTrace, RoutePulse } from "./RouteView";
-import React, { useRef, useState, useMemo, useLayoutEffect, useEffect } from "react";
+import React, {
+  useRef,
+  useState,
+  useMemo,
+  useLayoutEffect,
+  useEffect,
+} from "react";
 import { indexRows, visibleRange } from "./windowing";
 import { nodes, lanes, flows, records } from "./model";
 import { anchorPoint } from "./diagram.js";
@@ -30,16 +36,22 @@ const motion = {
 };
 // 架构图的连线：按原图的端点和中间点画折线，带箭头，支持虚线和双向。
 // 待确认的连线用红线画出原始折线，等人在侧栏里接上节点。
-function drawDiagram(ctx, l, data, hover, narrowed, theme) {
+function drawDiagram(ctx, l, data, hover, narrowed, theme, scale = 1) {
+  // 缩得再小，屏幕上的线也不比 1.25px 细、箭头不比 7px 小；小比例时颜色不打折
+  const screen = (w) => Math.max(w, 1.25 / scale);
   const pts = l.points?.length >= 2 ? l.points.slice() : [];
   // 接在生命线上的消息：中间点就是原来的两个端点，只画它们之间的横线
-  if (!pts.length && l.stem && l.via?.length >= 2) pts.push(...l.via.map(({ x, y }) => ({ x, y })));
+  if (!pts.length && l.stem && l.via?.length >= 2)
+    pts.push(...l.via.map(({ x, y }) => ({ x, y })));
   if (!pts.length) {
     const a = data.map.get(l.a),
       b = data.map.get(l.b);
     if (!a || !b || !l.from || !l.to) return;
     pts.push(
-      anchorPoint({ x: a.x - a.w / 2, y: a.y - a.h / 2, w: a.w, h: a.h }, l.from),
+      anchorPoint(
+        { x: a.x - a.w / 2, y: a.y - a.h / 2, w: a.w, h: a.h },
+        l.from,
+      ),
       ...(l.via ?? []).map(({ x, y }) => ({ x, y })),
       anchorPoint({ x: b.x - b.w / 2, y: b.y - b.h / 2, w: b.w, h: b.h }, l.to),
     );
@@ -57,8 +69,8 @@ function drawDiagram(ctx, l, data, hover, narrowed, theme) {
     stroke = "#e2e2eb";
     width = 1.1;
   } else {
-    stroke = l.stroke ? l.stroke + "cc" : theme + "99";
-    width = l.width || 1.9;
+    stroke = l.stroke ? l.stroke + (scale < 0.7 ? "e6" : "cc") : theme + "99";
+    width = screen(l.width || 1.9);
   }
   ctx.beginPath();
   pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
@@ -69,19 +81,27 @@ function drawDiagram(ctx, l, data, hover, narrowed, theme) {
   ctx.setLineDash([]);
   const head = (p, q) => {
     const angle = Math.atan2(p.y - q.y, p.x - q.x),
-      size = 9;
+      size = Math.max(9, 7 / scale);
     ctx.beginPath();
     ctx.moveTo(p.x, p.y);
-    ctx.lineTo(p.x - size * Math.cos(angle - 0.42), p.y - size * Math.sin(angle - 0.42));
-    ctx.lineTo(p.x - size * Math.cos(angle + 0.42), p.y - size * Math.sin(angle + 0.42));
+    ctx.lineTo(
+      p.x - size * Math.cos(angle - 0.42),
+      p.y - size * Math.sin(angle - 0.42),
+    );
+    ctx.lineTo(
+      p.x - size * Math.cos(angle + 0.42),
+      p.y - size * Math.sin(angle + 0.42),
+    );
     ctx.closePath();
     ctx.fillStyle = stroke;
     ctx.fill();
   };
   const last = pts.length - 1;
   const longEnough = (p, q) => Math.hypot(p.x - q.x, p.y - q.y) > 1;
-  if (l.arrow !== false && last && longEnough(pts[last], pts[last - 1])) head(pts[last], pts[last - 1]);
-  if (l.bidirectional && last && longEnough(pts[0], pts[1])) head(pts[0], pts[1]);
+  if (l.arrow !== false && last && longEnough(pts[last], pts[last - 1]))
+    head(pts[last], pts[last - 1]);
+  if (l.bidirectional && last && longEnough(pts[0], pts[1]))
+    head(pts[0], pts[1]);
 }
 export function Board({
   data,
@@ -93,6 +113,7 @@ export function Board({
   rev,
   zoom,
   setZoom,
+  onScale,
   view,
   highlight,
   home,
@@ -127,21 +148,38 @@ export function Board({
     data.H > 2400 ||
     (rev === "1:4" && data.H > 1050);
   const width = data.W || 1040;
-  const scale =
-    (large
-      ? Math.max(0.64, Math.min(1, w / (width + 10)))
-      : Math.min(w / (width + 10), h / (data.H + 10), 1.32)) * zoom;
+  // 图稿转来的图：适应画布就是整张图（含页脚、说明）都在画布里，四周留 10px；字和线另外有屏幕上的最小可读尺寸兜底
+  const pad = data.diagram ? 20 : 10;
+  const fitScale = large
+    ? Math.max(0.64, Math.min(1, w / (width + 10)))
+    : Math.min(w / (width + pad), h / (data.H + pad), 1.32);
+  const floor = data.diagram ? 1 : 0.5;
+  const scale = fitScale * zoom;
+  // 图稿转来的图拖不离屏：缩放后比画布大就贴边，比画布小就居中
+  const room = (span, box) =>
+    Math.max(0, (box - span) / 2) - Math.min(0, box - span);
+  const settle = (o, sc) =>
+    data.diagram
+      ? [
+          Math.max(Math.min(o[0], room(width * sc, w)), -room(width * sc, w)),
+          Math.max(Math.min(o[1], room(data.H * sc, h)), -room(data.H * sc, h)),
+        ]
+      : o;
   const target = data.map.get(focus[0]);
   const base = large
     ? Math.min(
         0,
         Math.max(h - data.H * scale, h / 2 - (target?.y || 0) * scale),
       )
-    : (h - data.H * scale) / 2;
-  const left = (w - width * scale) / 2 + offset[0],
+    : // 图稿转来的图比画布还高时贴着上边（先看到标题和头几条泳道），不居中裁掉两头
+      Math.max(0, (h - data.H * scale) / 2);
+  const [ox, oy] = settle(offset, scale);
+  const left = (w - width * scale) / 2 + ox,
     top = large
-      ? Math.min(0, Math.max(Math.min(0, h - data.H * scale), base + offset[1]))
-      : base + offset[1];
+      ? Math.min(0, Math.max(Math.min(0, h - data.H * scale), base + oy))
+      : base + oy;
+  // 比画布还宽时贴着左边（先看到图的起点），不居中裁掉两头
+  const origin = Math.max(0, left - ox) + ox;
   const [start, end] = large
     ? visibleRange(top, h, scale, data.H)
     : [0, data.H + 20];
@@ -190,7 +228,10 @@ export function Board({
     observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
-  useLayoutEffect(() => move((o) => (grab.current || o[0] || o[1] ? o : [0, 0])), [data.diagram ? rev : data, home]);
+  useLayoutEffect(
+    () => move((o) => (grab.current || o[0] || o[1] ? o : [0, 0])),
+    [data.diagram ? rev : data, home],
+  );
   useLayoutEffect(() => {
     const canvas = surface.current,
       ctx = canvas.getContext("2d");
@@ -201,7 +242,15 @@ export function Board({
     ctx.translate(0, -start);
     for (const l of data.links) {
       if (l.diagram) {
-        drawDiagram(ctx, l, data, highlight || over, focus.length > 0, scopeColor);
+        drawDiagram(
+          ctx,
+          l,
+          data,
+          highlight || over,
+          focus.length > 0,
+          scopeColor,
+          scale,
+        );
         continue;
       }
       const a = data.map.get(l.a),
@@ -294,22 +343,31 @@ export function Board({
     for (const s of data.stems ?? []) {
       const c = data.map.get(s.a);
       if (!c) continue;
-      const p = anchorPoint({ x: c.x - c.w / 2, y: c.y - c.h / 2, w: c.w, h: c.h }, s);
+      const p = anchorPoint(
+        { x: c.x - c.w / 2, y: c.y - c.h / 2, w: c.w, h: c.h },
+        s,
+      );
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       ctx.lineTo(
-        p.x + (s.side === "left" ? -s.length : s.side === "right" ? s.length : 0),
-        p.y + (s.side === "top" ? -s.length : s.side === "bottom" ? s.length : 0),
+        p.x +
+          (s.side === "left" ? -s.length : s.side === "right" ? s.length : 0),
+        p.y +
+          (s.side === "top" ? -s.length : s.side === "bottom" ? s.length : 0),
       );
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = Math.max(1.2, 1 / scale);
       ctx.strokeStyle = "#9aaebf";
       ctx.setLineDash(s.dashed ? [4, 4] : []);
       ctx.stroke();
       ctx.setLineDash([]);
     }
-  }, [data, focus, scopeColor, highlight, over, start, end, channels]);
+  }, [data, focus, scopeColor, highlight, over, start, end, channels, scale]);
   useLayoutEffect(() => {
-    if (large || data.diagram || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      large ||
+      data.diagram ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       prev.current = null;
       return;
     }
@@ -423,7 +481,7 @@ export function Board({
     };
   }, [data, rev, w, h, zoom, offset]);
   function magnify(n, event) {
-    const next = Math.min(2.6, Math.max(0.5, n));
+    const next = Math.min(2.6, Math.max(floor, n));
     if (
       (rev === "3:0" || rev === "1:2" || routing) &&
       !large &&
@@ -436,12 +494,103 @@ export function Board({
         x - ((x - offset[0]) * next) / zoom,
         y - ((y - offset[1]) * next) / zoom,
       ]);
+    } else if (data.diagram && next !== zoom) {
+      // 鼠标（或两指中点）下面那一点在图稿里的位置不动
+      const f = frame.current;
+      const bounds = box.current.getBoundingClientRect();
+      if (event)
+        anchor(
+          (event.clientX - bounds.left - f.left) / f.scale,
+          (event.clientY - bounds.top - f.top) / f.scale,
+          fitScale * next,
+        );
+      else move(settle(offset, fitScale * next));
     }
     setZoom(next);
   }
+  // 把图稿里的某一点放到画布正中，并按给定的比例算偏移
+  function anchor(px, py, sc) {
+    move(
+      settle(
+        [
+          w / 2 - px * sc - Math.max(0, (w - width * sc) / 2),
+          h / 2 - py * sc - Math.max(0, (h - data.H * sc) / 2),
+        ],
+        sc,
+      ),
+    );
+  }
+  // 双击 / 双指轻点一张卡片或一个分区：放大到看得清、居中；再点「返回全图」回来
+  function zoomTo(r) {
+    if (!data.diagram) return;
+    const sc = Math.max(
+      fitScale,
+      Math.min((w - 80) / (r.w + 120), (h - 80) / (r.h + 120), 1.4),
+    );
+    move(
+      settle(
+        [
+          w / 2 - (r.x + r.w / 2) * sc - Math.max(0, (w - width * sc) / 2),
+          h / 2 - (r.y + r.h / 2) * sc - Math.max(0, (h - data.H * sc) / 2),
+        ],
+        sc,
+      ),
+    );
+    setZoom(sc / fitScale);
+  }
+  // 双指捏合：两指距离的比例就是缩放，两指中点下面那一点不动
+  const pointers = useRef(new Map()),
+    pinch = useRef(null),
+    tap = useRef(null),
+    touched = useRef(0),
+    pendingTap = useRef(null),
+    zoomedByTap = useRef(false);
+  // 触屏上选中晚 280ms：连点两下是在放大，不是选中（侧栏一打开就盖住卡片，第二下就点不到了）；鼠标照常
+  const tapSelect = (e, select) => {
+    const touch =
+      e.nativeEvent?.pointerType === "touch" ||
+      performance.now() - touched.current < 400;
+    if (!touch) return select();
+    if (zoomedByTap.current) {
+      zoomedByTap.current = false;
+      return;
+    }
+    clearTimeout(pendingTap.current);
+    pendingTap.current = setTimeout(select, 280);
+  };
+  const rectOf = (el) => ({
+    x: el.offsetLeft,
+    y: el.offsetTop,
+    w: el.offsetWidth,
+    h: el.offsetHeight,
+  });
+  useEffect(() => onScale?.(Math.round(scale * 100)), [scale, onScale]);
   // 架构图：把屏幕坐标换回图稿坐标
   const frame = useRef({});
-  frame.current = { left, top, scale, w, h };
+  frame.current = { left: origin, top, scale, w, h, fitScale };
+  // 屏幕上的最小可读字号换算成图稿单位：标题 11.5px、说明 9.5px、连线标签 10px、分区标题 10.5px、说明文字 10px；
+  // 缩到 0.3 以下（手机上的全图）就不硬撑（给 0），靠放大看。样式里用 max(原字号, 这个值)
+  const least = (px) => (scale >= 0.3 ? px / scale : 0);
+  // 字放多大也不撑出卡片 / 说明框：按字数估宽度（中文 1em、其他 0.56em），框宽 ÷ 最长一行
+  const em = (t) =>
+    [...String(t ?? "")].reduce(
+      (sum, ch) => sum + (ch.charCodeAt(0) > 255 ? 1 : 0.56),
+      0,
+    ) || 1;
+  const fitIn = (box, text) =>
+    (box - 2) /
+    Math.max(
+      ...String(text ?? "")
+        .split("\n")
+        .map(em),
+    );
+  const minText = {
+    "--t-b": least(11.5) + "px",
+    "--t-small": least(9.5) + "px",
+    "--t-label": least(10) + "px",
+    "--t-zone": least(10.5) + "px",
+    "--t-note": least(10) + "px",
+  };
   const toDiagram = (e) => {
     const r = plane.current.getBoundingClientRect();
     return { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale };
@@ -453,12 +602,24 @@ export function Board({
   }, [addRequest]);
   function startGrab(e, id) {
     if (e.button !== 0) return;
-    grab.current = { id, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    grab.current = {
+      id,
+      x: e.clientX,
+      y: e.clientY,
+      x0: e.clientX,
+      y0: e.clientY,
+      moved: false,
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* 指针已经抬起（合成事件）：忽略 */
+    }
   }
   function dragNode(e) {
     const g = grab.current;
-    if (!g || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    if (!g || pinch.current || !e.currentTarget.hasPointerCapture(e.pointerId))
+      return;
     if (!g.moved && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 3) return;
     if (!g.moved) {
       g.moved = true;
@@ -487,6 +648,19 @@ export function Board({
       }
       ref={box}
       onPointerDown={(e) => {
+        if (e.pointerType === "touch") {
+          pointers.current.set(e.pointerId, e);
+          if (pointers.current.size === 2) {
+            // 第二根手指落下：进入捏合，正在拖的画布停下来
+            const [a, b] = [...pointers.current.values()];
+            pinch.current = {
+              dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+              zoom,
+            };
+            drag.current = null;
+            grab.current = null;
+          }
+        }
         if (e.target.closest("button")) return;
         if (onPick) {
           const p = toDiagram(e),
@@ -502,15 +676,61 @@ export function Board({
           e.clientX,
           e.clientY,
         ];
-        e.currentTarget.setPointerCapture(e.pointerId);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          /* 指针已经抬起（合成事件）：忽略 */
+        }
       }}
       onPointerMove={(e) => {
+        if (pointers.current.has(e.pointerId))
+          pointers.current.set(e.pointerId, e);
+        const pin = pinch.current;
+        if (pin && pointers.current.size >= 2) {
+          const [a, b] = [...pointers.current.values()];
+          const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+          if (pin.dist > 0)
+            magnify((pin.zoom * dist) / pin.dist, {
+              clientX: (a.clientX + b.clientX) / 2,
+              clientY: (a.clientY + b.clientY) / 2,
+            });
+          return;
+        }
         const d = drag.current;
         if (!d) return;
         if (Math.hypot(e.clientX - d[2], e.clientY - d[3]) > 4) d.moved = true;
-        if (d.moved) move([e.clientX - d[0], e.clientY - d[1]]);
+        if (d.moved) move(settle([e.clientX - d[0], e.clientY - d[1]], scale));
       }}
       onPointerUp={(e) => {
+        const wasPinch = !!pinch.current;
+        if (e.pointerType === "touch") pointers.current.delete(e.pointerId);
+        if (pointers.current.size < 2) pinch.current = null;
+        if (wasPinch) {
+          drag.current = null;
+          return;
+        }
+        // 触屏：同一处 320ms 内连点两下 = 双击（卡片、分区放大到它，空白处放大看这一点）
+        if (e.pointerType === "touch") {
+          touched.current = performance.now();
+          if (data.diagram) {
+            const now = { t: performance.now(), x: e.clientX, y: e.clientY };
+            const last = tap.current;
+            tap.current = now;
+            if (
+              last &&
+              now.t - last.t < 320 &&
+              Math.hypot(now.x - last.x, now.y - last.y) < 28
+            ) {
+              tap.current = null;
+              // 第一下的选中还没发出去：收回来，这次是放大
+              clearTimeout(pendingTap.current);
+              zoomedByTap.current = true;
+              const el = e.target.closest(".node, .zone");
+              if (el && !e.target.closest(".label")) return zoomTo(rectOf(el));
+              return magnify(zoom * 1.6, e);
+            }
+          }
+        }
         if (
           e.button === 0 &&
           drag.current &&
@@ -519,8 +739,18 @@ export function Board({
         )
           clear();
       }}
+      onPointerCancel={(e) => {
+        pointers.current.delete(e.pointerId);
+        if (pointers.current.size < 2) pinch.current = null;
+      }}
       onDoubleClick={(e) => {
-        if (!onBlank || e.target.closest("button, .label")) return;
+        // 触屏的双击上面按指针事件处理过了（放大），这里不再当成加节点
+        if (
+          !onBlank ||
+          e.target.closest("button, .label") ||
+          performance.now() - touched.current < 500
+        )
+          return;
         const p = toDiagram(e);
         onBlank(p.x, p.y);
       }}
@@ -552,7 +782,9 @@ export function Board({
           width,
           height: data.H,
           transform:
-            "translate(" + left + "px," + top + "px) scale(" + scale + ")",
+            "translate(" + origin + "px," + top + "px) scale(" + scale + ")",
+          "--s": scale,
+          ...minText,
         }}
       >
         {journey && (
@@ -583,21 +815,81 @@ export function Board({
               width: r.w,
               height: r.h,
               ...(r.stroke
-                ? { "--zone-stroke": r.stroke, "--zone-fill": r.fill ?? "transparent" }
+                ? {
+                    "--zone-stroke": r.stroke,
+                    "--zone-fill": r.fill ?? "transparent",
+                  }
                 : {}),
             }}
           >
             {r.label ? (
-              <span
-                className="zoneLabel"
-                style={{
-                  left: r.label.x - r.x,
-                  top: r.label.y - r.y,
-                  ...(r.label.size ? { fontSize: r.label.size } : {}),
+              // 绑定了实体的分区（泳道、代码仓）：标题能点，点了就选中这个实体
+              r.focus ? (
+                <button
+                  className="zoneLabel"
+                  aria-label={"选中 " + r.text}
+                  title={"选中「" + r.text + "」"}
+                  style={{
+                    left: r.label.x - r.x,
+                    top: r.label.y - r.y,
+                    ...(r.label.size
+                      ? {
+                          fontSize: Math.min(
+                            Math.max(
+                              r.label.size,
+                              parseFloat(minText["--t-zone"]),
+                            ),
+                            fitIn(r.label.w, r.text),
+                          ),
+                        }
+                      : {}),
+                  }}
+                  onClick={(e) =>
+                    tapSelect(e, () => toggle(r.focus, e.shiftKey))
+                  }
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    zoomTo({ x: r.x, y: r.y, w: r.w, h: r.h });
+                  }}
+                >
+                  {r.text}
+                </button>
+              ) : (
+                <span
+                  className="zoneLabel"
+                  style={{
+                    left: r.label.x - r.x,
+                    top: r.label.y - r.y,
+                    ...(r.label.size
+                      ? {
+                          fontSize: Math.min(
+                            Math.max(
+                              r.label.size,
+                              parseFloat(minText["--t-zone"]),
+                            ),
+                            fitIn(r.label.w, r.text),
+                          ),
+                        }
+                      : {}),
+                  }}
+                >
+                  {r.text}
+                </span>
+              )
+            ) : r.focus ? (
+              // 没有单独标题框的泳道（生成出来的旅程图）：左上角的标题文字能点
+              <button
+                className="zoneTitle"
+                aria-label={"选中 " + r.text}
+                title={"选中「" + r.text + "」"}
+                onClick={(e) => tapSelect(e, () => toggle(r.focus, e.shiftKey))}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  zoomTo({ x: r.x, y: r.y, w: r.w, h: r.h });
                 }}
               >
                 {r.text}
-              </span>
+              </button>
             ) : r.action ? (
               <button
                 aria-label={"聚焦 " + r.text}
@@ -644,8 +936,21 @@ export function Board({
               style={{
                 left: l.x,
                 top: l.y,
-                color: l.note ? l.color : l.wide ? lanes[l.domain][2] : undefined,
-                ...(l.note ? { width: l.w, fontSize: l.size, textAlign: l.align } : {}),
+                color: l.note
+                  ? l.color
+                  : l.wide
+                    ? lanes[l.domain][2]
+                    : undefined,
+                ...(l.note
+                  ? {
+                      width: l.w,
+                      fontSize: Math.min(
+                        Math.max(l.size, parseFloat(minText["--t-note"])),
+                        fitIn(l.w, l.text),
+                      ),
+                      textAlign: l.align,
+                    }
+                  : {}),
               }}
               onClick={
                 l.edge
@@ -698,6 +1003,19 @@ export function Board({
                 (draggable && linkMode ? "linkable " : "") +
                 (highlight === c.id ? "peek" : "")
               }
+              onDoubleClick={
+                draggable && data.diagram
+                  ? (e) => {
+                      e.stopPropagation();
+                      zoomTo({
+                        x: c.x - c.w / 2,
+                        y: c.y - c.h / 2,
+                        w: c.w,
+                        h: c.h,
+                      });
+                    }
+                  : undefined
+              }
               onPointerDown={draggable ? (e) => startGrab(e, c.id) : undefined}
               onPointerMove={draggable ? dragNode : undefined}
               onPointerUp={draggable ? endGrab : undefined}
@@ -719,6 +1037,14 @@ export function Board({
               aria-pressed={c.fields ? undefined : anchor}
               style={{
                 "--ink": color,
+                "--fit-b":
+                  fitIn(c.w - (c.fields ? 4 : 48), c.title || n.name) + "px",
+                // 说明一行放得下才放大；放不下就按能放下的大小来，不省略
+                "--fit-small":
+                  fitIn(
+                    c.w - (c.fields ? 4 : 48),
+                    c.caption || c.journey || n.sub || "",
+                  ) + "px",
                 left: c.x - c.w / 2,
                 top: c.y - c.h / 2,
                 width: c.w,
@@ -737,7 +1063,7 @@ export function Board({
                         suppress.current = false;
                         return;
                       }
-                      toggle(c.id, e.shiftKey);
+                      tapSelect(e, () => toggle(c.id, e.shiftKey));
                     }
               }
             >

@@ -8,9 +8,16 @@
     "dev:4a": "vite architecture --host 127.0.0.1 --port 5194 --strictPort",
     "build:4a": "vite build architecture",
     "test:4a": "node architecture/verify.mjs",
+    "check:4a:browser": "node architecture/browser-check.mjs",
+    "check:4a:sync": "node architecture/browser-check-sync.mjs",
+    "check:4a:layout": "node architecture/browser-check-layout.mjs",
+    "check:4a:protect": "node architecture/browser-check-protect.mjs",
+    "check:4a:integrity": "node architecture/browser-check-integrity.mjs",
     "build": "vite build && node scripts/prepare-sites-build.mjs",
     "preview": "vite preview",
-    "test:sites": "node --test tests/sites-worker.test.mjs"
+    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "check:4a:visual": "node architecture/browser-check-visual.mjs",
+    "check:4a:archive": "node architecture/browser-check-archive.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.4",
